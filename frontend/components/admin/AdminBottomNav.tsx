@@ -89,7 +89,9 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
     activeSection === "users" ||
     activeSection === "allocation" ||
     activeSection === "semesters" ||
+    activeSection === "component-points" ||
     activeSection === "submissions" ||
+    activeSection === "events" ||
     activeSection === "storage" ||
     activeSection === "system";
 

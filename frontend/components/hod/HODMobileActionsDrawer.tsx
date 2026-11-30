@@ -12,7 +12,7 @@ interface HODMobileActionsDrawerProps {
   hodEmail: string;
   department: string;
   studentCount: number;
-  onSelectTab: (tab: "submissions" | "students" | "overview" | "messages" | "excel-import" | "pgpa-grades") => void;
+  onSelectTab: (tab: "submissions" | "students" | "overview" | "messages" | "excel-import" | "pgpa-grades" | "events") => void;
   onSwitchToMentor: () => void;
   onExportClick: () => void;
   onRefreshClick: () => void;
@@ -147,6 +147,31 @@ export const HODMobileActionsDrawer: React.FC<HODMobileActionsDrawerProps> = ({
               <div className="text-left">
                 <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">PGPA Grades Matrix</p>
                 <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">5-Component calculation &amp; credits breakdown</p>
+              </div>
+            </div>
+            <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* CCE Events & Forms */}
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onSelectTab("events");
+            }}
+            className="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200/90 dark:border-[#292929] bg-slate-50/60 dark:bg-[#181818] hover:bg-slate-100 dark:hover:bg-[#222222] text-slate-800 dark:text-[#F5F5F5] transition-all font-semibold text-xs active:scale-98 cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-600 text-white">
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div className="text-left">
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">CCE Events &amp; Forms</p>
+                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Create events, design forms &amp; track responses</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>

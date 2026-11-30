@@ -34,6 +34,19 @@ import { AdminBottomNav } from "@/components/admin/AdminBottomNav";
 import { useBodyLock } from "@/lib/use-body-lock";
 import { formatSemester } from "@/lib/format-semester";
 import { AdminEventsConsole } from "@/components/events/AdminEventsConsole";
+import {
+  Calendar,
+  CalendarPlus,
+  Cloud,
+  Database,
+  FileText,
+  KeyRound,
+  Lock,
+  Mail,
+  Plus,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 type AdminNavigationSection =
   | "overview"
@@ -550,10 +563,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("overview")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "overview"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Dashboard Overview"
                   >
@@ -566,10 +579,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("students")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "students"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Student Management"
                   >
@@ -590,10 +603,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("mentors")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "mentors"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Faculty Mentor Management"
                   >
@@ -613,10 +626,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("hods")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "hods"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Department HOD Management"
                   >
@@ -636,10 +649,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("users")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "users"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="User & Login Accounts"
                   >
@@ -662,10 +675,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("allocation")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "allocation"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Mentor Allocation Directory"
                   >
@@ -685,10 +698,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("semesters")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "semesters"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Academic Semesters & Drive Folders"
                   >
@@ -708,10 +721,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("components")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "components"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="14 PGPA Components & Availability Matrix"
                   >
@@ -732,10 +745,10 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => setActiveSection("component-points")}
                     id="admin-nav-component-points"
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "component-points"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Official Semester-Wise PGPA Component Points & Scoring Configuration"
                   >
@@ -755,10 +768,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("submissions")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "submissions"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="PGPA Components & Submissions"
                   >
@@ -780,10 +793,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("events")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "events"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="CCE Events & Dynamic Registration Forms"
                   >
@@ -813,10 +826,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("storage")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "storage"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="Evidence & Google Drive"
                   >
@@ -838,10 +851,10 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveSection("system")}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                       activeSection === "system"
-                        ? "bg-[#0a192f] text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                     title="RBAC Architecture & Security"
                   >
@@ -912,6 +925,7 @@ export default function AdminDashboardPage() {
                     { id: "components", label: "PGPA Components & Matrix" },
                     { id: "component-points", label: "PGPA Component Points" },
                     { id: "submissions", label: "PGPA Submissions" },
+                    { id: "events", label: "CCE Events & Forms" },
                     { id: "storage", label: "Evidence Storage" },
                     { id: "system", label: "Security & RBAC" },
                   ].map((item) => (
@@ -921,10 +935,10 @@ export default function AdminDashboardPage() {
                         setActiveSection(item.id as AdminNavigationSection);
                         setMobileMenuOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer active:scale-98 transition-all ${
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold border cursor-pointer active:scale-98 transition-all ${
                         activeSection === item.id
-                          ? "bg-[#0a192f] text-white"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40"
+                          : "border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                       }`}
                     >
                       {item.label}
@@ -1165,7 +1179,7 @@ export default function AdminDashboardPage() {
                       }}
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
                     >
-                      <span>+</span>
+                      <Plus className="w-3.5 h-3.5" />
                       <span>Add New Student</span>
                     </button>
 
@@ -1177,7 +1191,7 @@ export default function AdminDashboardPage() {
                       }}
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
                     >
-                      <span>+</span>
+                      <Plus className="w-3.5 h-3.5" />
                       <span>Add Faculty Mentor</span>
                     </button>
 
@@ -1189,52 +1203,61 @@ export default function AdminDashboardPage() {
                       }}
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
                     >
-                      <span>🔑</span>
+                      <KeyRound className="w-3.5 h-3.5" />
                       <span>Bulk Login Provisioning</span>
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => setActiveSection("submissions")}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
+                      onClick={() => setActiveSection("events")}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-pink-200 dark:border-pink-900/60 bg-pink-50/60 dark:bg-pink-950/30 hover:bg-pink-100 dark:hover:bg-pink-900/40 text-pink-700 dark:text-pink-300 text-xs font-semibold transition cursor-pointer"
                     >
-                      <span>📄</span>
+                      <CalendarPlus className="w-3.5 h-3.5" />
+                      <span>CCE Events &amp; Forms</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveSection("submissions")}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
                       <span>Inspect Submissions Queue</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setActiveSection("allocation")}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
                     >
-                      <span>👥</span>
+                      <Users className="w-3.5 h-3.5" />
                       <span>Manage Mentor Allocations</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setActiveSection("storage")}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
                     >
-                      <span>☁️</span>
+                      <Cloud className="w-3.5 h-3.5" />
                       <span>Google Drive Storage Sync</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setActiveSection("semesters")}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-cyan-200 dark:border-cyan-800 bg-cyan-50/50 dark:bg-cyan-950/40 hover:bg-cyan-100 text-cyan-700 dark:text-cyan-300 text-xs font-semibold transition cursor-pointer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-cyan-200 dark:border-cyan-800 bg-cyan-50/50 dark:bg-cyan-950/40 hover:bg-cyan-100 dark:hover:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 text-xs font-semibold transition cursor-pointer"
                     >
-                      <span>📅</span>
+                      <Calendar className="w-3.5 h-3.5" />
                       <span>Manage Semesters (1–8)</span>
                     </button>
 
                     <Link
                       href="/verify-email"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-blue-200 dark:border-[#337418] bg-blue-50/60 dark:bg-[#337418]/25 hover:bg-blue-100 text-blue-700 dark:text-[#5DD62C] text-xs font-semibold transition cursor-pointer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-blue-200 dark:border-[#337418] bg-blue-50/60 dark:bg-[#337418]/25 hover:bg-blue-100 dark:hover:bg-[#337418]/40 text-blue-700 dark:text-[#5DD62C] text-xs font-semibold transition cursor-pointer"
                       title="Open Email Verification Portal"
                     >
-                      <span>✉️</span>
+                      <Mail className="w-3.5 h-3.5" />
                       <span>Open Email Verification Portal</span>
                     </Link>
                   </div>
@@ -1342,7 +1365,7 @@ export default function AdminDashboardPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
-                      <span className="text-base text-blue-600">🛡️</span>
+                      <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-[#5DD62C] shrink-0" />
                       <span>Strict Role Governance</span>
                     </div>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -1352,7 +1375,7 @@ export default function AdminDashboardPage() {
 
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
-                      <span className="text-base text-emerald-600">🔐</span>
+                      <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span>Fernet Binary Encryption</span>
                     </div>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -1362,7 +1385,7 @@ export default function AdminDashboardPage() {
 
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
-                      <span className="text-base text-amber-600">📊</span>
+                      <Database className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                       <span>Cloudflare D1 Preservation</span>
                     </div>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">

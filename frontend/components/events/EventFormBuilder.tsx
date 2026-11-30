@@ -18,7 +18,43 @@ import {
 } from "@/types/events";
 import { SemesterResponse } from "@/types/achievement";
 import { api, getStoredToken } from "@/lib/api-client";
+import { useTheme } from "@/lib/theme-context";
 import { eventsApi, resolveEventAssetUrl } from "@/lib/events-api";
+import {
+  AlertTriangle,
+  AlignLeft,
+  ArrowLeft,
+  Bell,
+  BookOpen,
+  BookmarkPlus,
+  Calendar,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Eye,
+  FileDown,
+  GitBranch,
+  Image as ImageIcon,
+  Info,
+  LayoutTemplate,
+  Monitor,
+  Palette,
+  PenLine,
+  Plus,
+  PlusCircle,
+  Rocket,
+  RotateCcw,
+  Rows3,
+  Save,
+  Smartphone,
+  Trash2,
+  Type,
+  Users,
+  Video,
+  X,
+} from "lucide-react";
 import { EventTemplatesLibraryModal } from "@/components/events/EventTemplatesLibraryModal";
 import { DynamicStudentFormRenderer } from "@/components/events/DynamicStudentFormRenderer";
 import { FormThemeCustomizer } from "@/components/events/FormThemeCustomizer";
@@ -312,6 +348,8 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   onSwitchEvent,
 }) => {
   const authToken = getStoredToken();
+  const { theme: appTheme } = useTheme();
+  const isDarkMode = appTheme === "dark";
 
   // Persistent event identity (null while creating a new event until first save/publish)
   const [currentEvent, setCurrentEvent] = useState<EventItem | null>(initialEvent || null);
@@ -349,7 +387,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       .then((res) => {
         if (active && res && Array.isArray(res)) setFetchedSemesters(res);
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       active = false;
     };
@@ -366,7 +404,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           setTotalStudentCount(res.total_students ?? 61);
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => {
         if (active) setLoadingAudience(false);
       });
@@ -1031,10 +1069,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       chosenAudienceType === "all"
         ? null
         : selectedAudienceOption?.audience_payload || {
-            mode: "mentor_mentees",
-            mentor_key: selectedAudienceOption?.mentor_key,
-            mentor_name: selectedAudienceOption?.mentor_name,
-          };
+          mode: "mentor_mentees",
+          mentor_key: selectedAudienceOption?.mentor_key,
+          mentor_name: selectedAudienceOption?.mentor_name,
+        };
 
     const capNum = meta.registrationCapacity.trim() ? parseInt(meta.registrationCapacity.trim(), 10) : null;
 
@@ -1233,15 +1271,15 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   );
 
   // Floating 8-icon CCE Forms insert toolbar
-  const floatingTools: Array<{ icon: string; label: string; action: () => void }> = [
-    { icon: "⊕", label: "Add Question", action: () => insertBlockAtCursor("radio") },
-    { icon: "📥", label: "Import Questions", action: () => setShowImportModal(true) },
-    { icon: "Tᴛ", label: "Add Title", action: () => insertBlockAtCursor("title_block") },
-    { icon: "¶", label: "Add Description / Text", action: () => insertBlockAtCursor("description") },
-    { icon: "🖼", label: "Add Image", action: () => insertBlockAtCursor("image_block") },
-    { icon: "▶", label: "Add Video", action: () => insertBlockAtCursor("video_block") },
-    { icon: "▭", label: "Add Section", action: handleAddSection },
-    { icon: "ℹ", label: "Add Event Information Block", action: () => insertBlockAtCursor("info_card") },
+  const floatingTools: Array<{ icon: React.ReactNode; shortLabel: string; label: string; action: () => void }> = [
+    { icon: <PlusCircle className="w-[18px] h-[18px]" />, shortLabel: "Question", label: "Add Question", action: () => insertBlockAtCursor("radio") },
+    { icon: <FileDown className="w-[18px] h-[18px]" />, shortLabel: "Import", label: "Import Questions", action: () => setShowImportModal(true) },
+    { icon: <Type className="w-[18px] h-[18px]" />, shortLabel: "Title", label: "Add Title Block", action: () => insertBlockAtCursor("title_block") },
+    { icon: <AlignLeft className="w-[18px] h-[18px]" />, shortLabel: "Text", label: "Add Description / Text", action: () => insertBlockAtCursor("description") },
+    { icon: <ImageIcon className="w-[18px] h-[18px]" />, shortLabel: "Image", label: "Add Image", action: () => insertBlockAtCursor("image_block") },
+    { icon: <Video className="w-[18px] h-[18px]" />, shortLabel: "Video", label: "Add Video", action: () => insertBlockAtCursor("video_block") },
+    { icon: <Rows3 className="w-[18px] h-[18px]" />, shortLabel: "Section", label: "Add Section", action: handleAddSection },
+    { icon: <Info className="w-[18px] h-[18px]" />, shortLabel: "Info", label: "Add Event Information Block", action: () => insertBlockAtCursor("info_card") },
   ];
 
   const resolvedHeroBanner = theme.banner_image_url || meta.posterUrl;
@@ -1251,103 +1289,124 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       {/* ===================================================================== */}
       {/* CCE FORMS UNIFIED TOP STICKY HEADER BAR                               */}
       {/* ===================================================================== */}
-      <div className="sticky top-2 z-30 rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white/95 dark:bg-[#181818]/95 backdrop-blur-md px-4 py-3 shadow-md flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="sticky top-2 z-30 rounded-2xl border border-slate-200 dark:border-[#2a2a2a] bg-white/95 dark:bg-[#181818]/95 backdrop-blur-md px-3.5 sm:px-4 py-2.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer shrink-0 border border-slate-200 dark:border-[#333]"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#242424] text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer shrink-0 border border-slate-200 dark:border-[#2e2e2e] transition-colors"
               title="Close & Return to Events"
+              aria-label="Return to Events"
             >
-              ← Exit
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Exit</span>
             </button>
           )}
           <div
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-xs"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0 shadow-2xs"
             style={{ backgroundColor: theme.theme_color }}
+            aria-hidden="true"
           >
-            ☰
+            <LayoutTemplate className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#242424] text-slate-700 dark:text-[#D4D4D4] border border-slate-200/80 dark:border-[#303030]">
                 CCE Forms
               </span>
               <h2
                 onClick={() => titleInputRef.current?.focus()}
-                className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] truncate cursor-pointer max-w-[240px] sm:max-w-[320px]"
+                className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] truncate cursor-pointer max-w-[210px] sm:max-w-[300px]"
                 title={meta.title || "Untitled Event"}
               >
                 {meta.title.trim() || "Untitled Event"}
               </h2>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${eventStatus === "published"
-                  ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300"
-                  : "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
-                  }`}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 border ${
+                  eventStatus === "published"
+                    ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60"
+                    : "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60"
+                }`}
               >
                 {currentEvent ? eventStatus : "New Draft"}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] flex items-center gap-2">
+            <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] flex items-center gap-2 mt-0.5">
               <span>
-                {sections.length} Section{sections.length > 1 ? "s" : ""} • {fields.length} Block{fields.length !== 1 ? "s" : ""}
+                {sections.length} Section{sections.length > 1 ? "s" : ""} &bull; {fields.length} Block{fields.length !== 1 ? "s" : ""}
               </span>
-              <span>•</span>
+              <span>&bull;</span>
               <span
-                className={
+                className={`inline-flex items-center gap-1 ${
                   isSaving || isPublishing
                     ? "text-blue-600 dark:text-[#5DD62C] font-semibold"
                     : isDirty
-                    ? "text-amber-600 dark:text-amber-400 font-semibold"
-                    : "text-emerald-600 dark:text-[#5DD62C] font-semibold"
-                }
+                      ? "text-amber-600 dark:text-amber-400 font-semibold"
+                      : "text-emerald-600 dark:text-[#5DD62C] font-semibold"
+                }`}
               >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isSaving || isPublishing
+                      ? "bg-blue-500 dark:bg-[#5DD62C] animate-pulse"
+                      : isDirty
+                      ? "bg-amber-500"
+                      : "bg-emerald-500 dark:bg-[#5DD62C]"
+                  }`}
+                />
                 {isSaving
                   ? "Saving draft..."
                   : isPublishing
-                  ? "Publishing..."
-                  : isDirty
-                  ? "Unsaved changes"
-                  : lastSavedAt
-                  ? `Saved at ${lastSavedAt}`
-                  : "All changes synced"}
+                    ? "Publishing..."
+                    : isDirty
+                      ? "Unsaved changes"
+                      : lastSavedAt
+                        ? `Saved at ${lastSavedAt}`
+                        : "All changes synced"}
               </span>
             </p>
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        {/* Grouped Action Controls */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {/* Group 1: View & Theme */}
           <button
             type="button"
             onClick={() => setShowThemeDrawer(true)}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] hover:bg-slate-100 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
             title="Customize CCE Forms Theme & Settings"
           >
-            🎨 Theme
+            <Palette className="w-3.5 h-3.5" />
+            <span>Theme</span>
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${viewMode === "preview"
-              ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/15 text-blue-700 dark:text-[#5DD62C]"
-              : "border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-slate-700 dark:text-slate-200"
-              }`}
-            title="Open CCE Forms Preview"
+            className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+              viewMode === "preview"
+                ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/15 text-blue-700 dark:text-[#5DD62C]"
+                : "border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-700 dark:text-slate-200"
+            }`}
+            title={viewMode === "preview" ? "Return to Editor Canvas" : "Open CCE Forms Student Preview"}
           >
-            {viewMode === "preview" ? "🛠 Back to Editor" : "👁 Preview"}
+            {viewMode === "preview" ? <PenLine className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            <span>{viewMode === "preview" ? "Back to Editor" : "Preview"}</span>
           </button>
 
+          <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#2e2e2e] mx-0.5" />
+
+          {/* Group 2: Templates & Form Actions */}
           <button
             type="button"
             onClick={() => setShowTemplatesModal(true)}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
             title="Choose from CCE Forms Templates"
           >
-            📚 Templates
+            <BookOpen className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Templates</span>
           </button>
 
           <button
@@ -1358,38 +1417,45 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               setShowSaveTemplateModal(true);
             }}
             disabled={fields.length === 0}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-40"
             title="Save Current Form as Reusable Template"
           >
-            ⭐ Save Tpl
+            <BookmarkPlus className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Save Tpl</span>
           </button>
 
           <button
             type="button"
             onClick={handleDuplicateEvent}
             disabled={isDuplicating}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
             title="Save & Duplicate Entire Event & Form"
           >
-            {isDuplicating ? "Cloning..." : "📑 Duplicate"}
+            <Copy className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">{isDuplicating ? "Cloning..." : "Duplicate"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setConfirmScratch(true)}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-900/60 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
             title="Reset Form Blocks"
           >
-            ✨ Clear
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Clear</span>
           </button>
 
+          <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#2e2e2e] mx-0.5" />
+
+          {/* Group 3: Persistence & Primary Publish CTA */}
           <button
             type="button"
             onClick={handleSaveDraft}
             disabled={isSaving || isPublishing}
-            className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-[#3d3d3d] bg-white dark:bg-[#222] hover:bg-slate-50 text-xs font-bold text-slate-800 dark:text-[#F5F5F5] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#222222] hover:bg-slate-50 dark:hover:bg-[#2c2c2c] text-xs font-bold text-slate-800 dark:text-[#F5F5F5] transition-colors cursor-pointer disabled:opacity-50"
           >
-            {isSaving ? "Saving..." : "💾 Save Draft"}
+            <Save className="w-3.5 h-3.5" />
+            <span>{isSaving ? "Saving..." : "Save Draft"}</span>
           </button>
 
           <button
@@ -1397,13 +1463,20 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             onClick={handlePublishForm}
             disabled={isSaving || isPublishing}
             style={{ backgroundColor: theme.theme_color }}
-            className="px-4 py-1.5 rounded-xl text-white text-xs font-bold shadow-xs hover:opacity-90 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-white text-xs font-bold shadow-xs hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
           >
-            {isPublishing
-              ? "Publishing..."
-              : eventStatus === "published" && currentEvent
-              ? "✓ Update Published"
-              : "🚀 Publish Event"}
+            {eventStatus === "published" && currentEvent ? (
+              <Check className="w-3.5 h-3.5" />
+            ) : (
+              <Rocket className="w-3.5 h-3.5" />
+            )}
+            <span>
+              {isPublishing
+                ? "Publishing..."
+                : eventStatus === "published" && currentEvent
+                ? "Update Published"
+                : "Publish Event"}
+            </span>
           </button>
         </div>
       </div>
@@ -1411,9 +1484,12 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       {/* Inline Warnings & Feedback Banners */}
       {navigationWarnings.length > 0 && (
         <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
-          <p className="font-bold">⚠️ Branching Navigation Warning</p>
+          <p className="font-bold inline-flex items-center gap-1.5">
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <span>Branching Navigation Warning</span>
+          </p>
           {navigationWarnings.map((w, i) => (
-            <p key={i}>• {w}</p>
+            <p key={i} className="pl-5">• {w}</p>
           ))}
         </div>
       )}
@@ -1427,14 +1503,14 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             <button
               type="button"
               onClick={() => setPendingTemplate(null)}
-              className="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-[#222222] text-slate-800 dark:text-slate-200 text-xs font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={() => applyTemplateNow(pendingTemplate)}
-              className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold cursor-pointer"
             >
               Confirm Load
             </button>
@@ -1443,20 +1519,20 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       )}
 
       {confirmScratch && (
-        <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
+        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200 flex flex-wrap items-center justify-between gap-2">
           <span>Clear current form blocks and start fresh? (Event metadata stays intact)</span>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setConfirmScratch(false)}
-              className="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#333] bg-white dark:bg-[#222222] text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleResetScratch}
-              className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer"
             >
               Reset Blocks
             </button>
@@ -1466,18 +1542,24 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
       {saveSuccess && (
         <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 font-semibold flex items-center justify-between">
-          <span>✓ {saveSuccess}</span>
-          <button type="button" onClick={() => setSaveSuccess(null)} className="cursor-pointer px-1">
-            ×
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{saveSuccess}</span>
+          </span>
+          <button type="button" onClick={() => setSaveSuccess(null)} className="cursor-pointer p-1 hover:opacity-75" aria-label="Dismiss message">
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
       {errorMessage && (
         <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-300 font-semibold flex items-center justify-between">
-          <span>⚠️ {errorMessage}</span>
-          <button type="button" onClick={() => setErrorMessage(null)} className="cursor-pointer px-1">
-            ×
+          <span className="inline-flex items-center gap-1.5">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{errorMessage}</span>
+          </span>
+          <button type="button" onClick={() => setErrorMessage(null)} className="cursor-pointer p-1 hover:opacity-75" aria-label="Dismiss error">
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -1515,8 +1597,13 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#292929]">
               <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Save as Reusable CCE Forms Template</h3>
-              <button type="button" onClick={() => setShowSaveTemplateModal(false)} className="text-slate-400 cursor-pointer">
-                ✕
+              <button
+                type="button"
+                onClick={() => setShowSaveTemplateModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-[#252525] cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3 text-xs">
@@ -1559,14 +1646,14 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSaveTemplateModal(false)}
-                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-[#333] bg-white dark:bg-[#222222] text-slate-700 dark:text-slate-200 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingTemplate}
-                className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 text-white cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black cursor-pointer disabled:opacity-50"
               >
                 {savingTemplate ? "Saving..." : "Save Template"}
               </button>
@@ -1588,18 +1675,20 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewDevice("desktop")}
-                className={`px-3 py-1 text-xs font-semibold rounded cursor-pointer ${previewDevice === "desktop" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded cursor-pointer transition-colors ${previewDevice === "desktop" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
                   }`}
               >
-                🖥 Desktop
+                <Monitor className="w-3.5 h-3.5" />
+                <span>Desktop</span>
               </button>
               <button
                 type="button"
                 onClick={() => setPreviewDevice("mobile")}
-                className={`px-3 py-1 text-xs font-semibold rounded cursor-pointer ${previewDevice === "mobile" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded cursor-pointer transition-colors ${previewDevice === "mobile" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
                   }`}
               >
-                📱 Mobile
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>Mobile</span>
               </button>
             </div>
           </div>
@@ -1632,9 +1721,9 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
         /* VIEW 2: UNIFIED CCE FORMS CENTERED CANVAS + FLOATING TOOLBAR        */
         /* =================================================================== */
         <div
-          className="rounded-3xl border border-slate-200 dark:border-[#292929] p-4 sm:p-8 min-h-[78vh] transition-colors"
+          className="rounded-3xl border border-slate-200 dark:border-[#292929] bg-[#F2F5F7] dark:bg-[#121212] p-4 sm:p-8 min-h-[78vh] transition-colors"
           style={{
-            backgroundColor: theme.background_color,
+            backgroundColor: !isDarkMode ? theme.background_color : undefined,
             fontFamily: getFontFamilyCss(theme.font_family),
           }}
         >
@@ -1643,7 +1732,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             <div className="flex-1 max-w-3xl space-y-4">
               {/* Optional Hero Banner Image */}
               {resolvedHeroBanner && (
-                <div className={`overflow-hidden border border-slate-200 dark:border-[#2d2d2d] shadow-xs bg-white ${radiusCls}`}>
+                <div className={`overflow-hidden border border-slate-200 dark:border-[#2d2d2d] shadow-xs bg-white dark:bg-[#181818] ${radiusCls}`}>
                   <img
                     src={resolveEventAssetUrl(resolvedHeroBanner, authToken)}
                     alt="Event & Form Banner"
@@ -1654,9 +1743,8 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
               {/* UNIFIED EVENT & FORM HEADER CARD */}
               <div
-                className={`bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] p-5 sm:p-6 shadow-sm space-y-3 border-t-[10px] ${radiusCls} ${
-                  theme.content_alignment === "center" ? "text-center" : "text-left"
-                }`}
+                className={`bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] p-5 sm:p-6 shadow-sm space-y-3 border-t-[10px] ${radiusCls} ${theme.content_alignment === "center" ? "text-center" : "text-left"
+                  }`}
                 style={{ borderTopColor: theme.theme_color }}
               >
                 <div className="space-y-1">
@@ -1666,26 +1754,23 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                     value={meta.title}
                     placeholder="Event Title * (e.g. AI & Cloud Architecture Workshop)"
                     onChange={(e) => updateMeta({ title: e.target.value })}
-                    className={`w-full font-bold text-slate-900 dark:text-[#F5F5F5] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-blue-500 focus:outline-hidden pb-1.5 ${
-                      theme.content_alignment === "center" ? "text-center" : ""
-                    } ${
-                      theme.heading_font_size === "xl"
+                    className={`w-full font-bold text-slate-900 dark:text-[#F5F5F5] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-blue-500 focus:outline-hidden pb-1.5 ${theme.content_alignment === "center" ? "text-center" : ""
+                      } ${theme.heading_font_size === "xl"
                         ? "text-2xl sm:text-3xl"
                         : theme.heading_font_size === "sm"
-                        ? "text-lg"
-                        : theme.heading_font_size === "md"
-                        ? "text-xl"
-                        : "text-xl sm:text-2xl"
-                    }`}
+                          ? "text-lg"
+                          : theme.heading_font_size === "md"
+                            ? "text-xl"
+                            : "text-xl sm:text-2xl"
+                      }`}
                   />
                   <input
                     type="text"
                     value={meta.subtitle}
                     placeholder="Event Subtitle / Tagline (optional)..."
                     onChange={(e) => updateMeta({ subtitle: e.target.value })}
-                    className={`w-full text-xs sm:text-sm font-medium text-blue-600 dark:text-[#5DD62C] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden pb-0.5 ${
-                      theme.content_alignment === "center" ? "text-center" : ""
-                    }`}
+                    className={`w-full text-xs sm:text-sm font-medium text-blue-600 dark:text-[#5DD62C] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden pb-0.5 ${theme.content_alignment === "center" ? "text-center" : ""
+                      }`}
                   />
                 </div>
 
@@ -1719,34 +1804,38 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => focusPanel("details")}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold transition-colors cursor-pointer"
                   >
-                    📅 {meta.category} • {meta.mode} • {meta.eventStartDate || "Set Dates"}
+                    <Calendar className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                    <span>{meta.category} &bull; {meta.mode} &bull; {meta.eventStartDate || "Set Dates"}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => focusPanel("media")}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold transition-colors cursor-pointer"
                   >
-                    🖼 Poster &amp; Files ({meta.attachments.length + (meta.posterUrl ? 1 : 0)})
+                    <ImageIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>Poster &amp; Files ({meta.attachments.length + (meta.posterUrl ? 1 : 0)})</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => focusPanel("audience")}
-                    className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold transition-colors cursor-pointer"
                   >
-                    👥 {selectedAudienceOption.title} ({recipientCount})
+                    <Users className="w-3.5 h-3.5" />
+                    <span>{selectedAudienceOption.title} ({recipientCount})</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => focusPanel("notifications")}
-                    className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
                       meta.notifyStudents
                         ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-[#5DD62C]"
-                        : "bg-slate-100 dark:bg-[#222] text-slate-600 dark:text-slate-300"
+                        : "bg-slate-100 dark:bg-[#222222] text-slate-600 dark:text-slate-300"
                     }`}
                   >
-                    🔔 Notify: {meta.notifyStudents ? "On" : "Off"}
+                    <Bell className="w-3.5 h-3.5" />
+                    <span>Notify: {meta.notifyStudents ? "On" : "Off"}</span>
                   </button>
                 </div>
               </div>
@@ -1810,47 +1899,52 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                             type="button"
                             disabled={secIdx === 0}
                             onClick={() => handleMoveSection(sec.id, "up")}
-                            className="p-1 text-slate-400 hover:text-slate-700 disabled:opacity-25 text-xs cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#252525] disabled:opacity-25 cursor-pointer"
                             title="Move Section Up"
+                            aria-label="Move Section Up"
                           >
-                            ▲
+                            <ChevronUp className="w-3.5 h-3.5" />
                           </button>
                           <button
                             type="button"
                             disabled={secIdx === sections.length - 1}
                             onClick={() => handleMoveSection(sec.id, "down")}
-                            className="p-1 text-slate-400 hover:text-slate-700 disabled:opacity-25 text-xs cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#252525] disabled:opacity-25 cursor-pointer"
                             title="Move Section Down"
+                            aria-label="Move Section Down"
                           >
-                            ▼
+                            <ChevronDown className="w-3.5 h-3.5" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditingSectionLogicId(editingSectionLogicId === sec.id ? null : sec.id)}
-                            className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold cursor-pointer ${secRules.length > 0
+                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${secRules.length > 0
                               ? "bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300"
-                              : "text-slate-500 hover:bg-slate-100 dark:hover:bg-[#252525]"
+                              : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#252525]"
                               }`}
                             title="Section Conditional Skip / Visibility"
                           >
-                            ⚡ {secRules.length > 0 ? `${secRules.length} Rule(s)` : "Visibility"}
+                            <GitBranch className="w-3 h-3" />
+                            <span>{secRules.length > 0 ? `${secRules.length} Rule(s)` : "Visibility"}</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDuplicateSection(sec.id)}
-                            className="p-1 text-slate-400 hover:text-blue-500 text-xs cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-[#5DD62C] hover:bg-slate-100 dark:hover:bg-[#252525] cursor-pointer"
                             title="Duplicate Section"
+                            aria-label="Duplicate Section"
                           >
-                            📑
+                            <Copy className="w-3.5 h-3.5" />
                           </button>
                           {sections.length > 1 && (
                             <button
                               type="button"
                               onClick={() => handleRemoveSection(sec.id)}
-                              className="p-1 text-slate-400 hover:text-rose-500 text-xs cursor-pointer"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
                               title="Delete Section"
+                              aria-label="Delete Section"
                             >
-                              🗑
+                              <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           )}
                         </div>
@@ -1967,9 +2061,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                                         conditions: updated.length ? { logic: "and", rules: updated } : undefined,
                                       });
                                     }}
-                                    className="text-slate-400 hover:text-rose-500 px-1 cursor-pointer"
+                                    className="text-slate-400 hover:text-rose-500 p-1 cursor-pointer"
+                                    aria-label="Remove section rule"
                                   >
-                                    ✕
+                                    <X className="w-3.5 h-3.5" />
                                   </button>
                                 </div>
                               </div>
@@ -2009,10 +2104,11 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                               setSelectedFieldId(b.id);
                               setIsDirty(true);
                             }}
-                            className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white cursor-pointer shadow-xs"
                             style={{ backgroundColor: theme.theme_color }}
                           >
-                            + Add First Question Here
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>Add First Question Here</span>
                           </button>
                         </div>
                       ) : (
@@ -2087,17 +2183,18 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             </div>
 
             {/* FLOATING RIGHT-SIDE CCE FORMS INSERT TOOLBAR (Desktop Sticky Column) */}
-            <div className="hidden md:flex flex-col gap-1.5 sticky top-24 p-2 rounded-2xl bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] shadow-lg shrink-0">
+            <div className="hidden md:flex flex-col gap-1 sticky top-24 p-1.5 rounded-2xl bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] shadow-md shrink-0">
               {floatingTools.map((tool) => (
                 <button
                   key={tool.label}
                   type="button"
                   onClick={tool.action}
                   title={tool.label}
-                  className="group/tb relative w-10 h-10 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] flex items-center justify-center text-base font-bold text-slate-700 dark:text-slate-200 transition-all cursor-pointer"
+                  aria-label={tool.label}
+                  className="group/tb relative w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-[#262626] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-[#5DD62C] transition-colors cursor-pointer"
                 >
-                  <span>{tool.icon}</span>
-                  <span className="pointer-events-none opacity-0 group-hover/tb:opacity-100 transition-opacity absolute right-12 whitespace-nowrap px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold shadow-lg">
+                  {tool.icon}
+                  <span className="pointer-events-none opacity-0 group-hover/tb:opacity-100 transition-opacity absolute right-11 whitespace-nowrap px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-[#2a2a2a] border border-slate-700/50 text-white text-[11px] font-semibold shadow-lg">
                     {tool.label}
                   </span>
                 </button>
@@ -2113,11 +2210,12 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                 type="button"
                 onClick={tool.action}
                 title={tool.label}
-                className="flex flex-col items-center justify-center p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-200 cursor-pointer shrink-0"
+                aria-label={tool.label}
+                className="flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-200 cursor-pointer shrink-0"
               >
-                <span className="text-sm font-bold">{tool.icon}</span>
-                <span className="text-[9px] font-semibold truncate max-w-[44px]">
-                  {tool.label.replace("Add ", "").replace(" Block", "")}
+                {tool.icon}
+                <span className="text-[9px] font-semibold truncate max-w-[46px]">
+                  {tool.shortLabel}
                 </span>
               </button>
             ))}

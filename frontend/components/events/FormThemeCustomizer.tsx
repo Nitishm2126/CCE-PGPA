@@ -5,6 +5,7 @@ import { FormSettings, FormThemeConfig } from "@/types/events";
 import { eventsApi, resolveEventAssetUrl } from "@/lib/events-api";
 import { getStoredToken } from "@/lib/api-client";
 import { DEFAULT_FORM_THEME } from "@/lib/form-utils";
+import { Palette, SlidersHorizontal, X } from "lucide-react";
 
 interface FormThemeCustomizerProps {
   isOpen: boolean;
@@ -79,9 +80,10 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 cursor-pointer"
+          aria-label="Close theme customizer"
+          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-400 cursor-pointer"
         >
-          ✕
+          <X className="w-4 h-4" />
         </button>
       </div>
 
@@ -90,24 +92,26 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
         <button
           type="button"
           onClick={() => setTab("theme")}
-          className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             tab === "theme"
               ? "bg-white dark:bg-[#222] text-blue-600 dark:text-[#5DD62C] shadow-2xs"
               : "text-slate-600 dark:text-slate-400"
           }`}
         >
-          🎨 Design &amp; Theme
+          <Palette className="w-3.5 h-3.5" />
+          <span>Design &amp; Theme</span>
         </button>
         <button
           type="button"
           onClick={() => setTab("settings")}
-          className={`flex-1 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             tab === "settings"
               ? "bg-white dark:bg-[#222] text-blue-600 dark:text-[#5DD62C] shadow-2xs"
               : "text-slate-600 dark:text-slate-400"
           }`}
         >
-          ⚙ Form Settings
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+          <span>Form Settings</span>
         </button>
       </div>
 

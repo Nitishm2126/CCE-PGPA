@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { EventFormField, EventItem, EventTemplate } from "@/types/events";
 import { eventsApi } from "@/lib/events-api";
+import { FileDown, X } from "lucide-react";
 
 interface FormImportQuestionsModalProps {
   isOpen: boolean;
@@ -86,18 +87,24 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
       <div className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between">
-          <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Import Questions &amp; Content Blocks</h3>
-            <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-              Reuse configured questions or blocks from existing CCE Forms events or templates.
-            </p>
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0">
+              <FileDown className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Import Questions &amp; Content Blocks</h3>
+              <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                Reuse configured questions or blocks from existing CCE Forms events or templates.
+              </p>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-400 cursor-pointer"
+            aria-label="Close import modal"
+            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
           >
-            ✕
+            <X className="w-4 h-4" />
           </button>
         </div>
 

@@ -12,6 +12,7 @@ import {
 } from "@/types/achievement";
 import { HODStudentItem } from "@/types/auth";
 import { ManualPointsModal } from "@/components/mentor/ManualPointsModal";
+import { BarChart3, Building2, Calendar, User } from "lucide-react";
 
 interface HODPGPAGradesTabProps {
   token?: string | null;
@@ -846,7 +847,7 @@ export const HODPGPAGradesTab: React.FC<HODPGPAGradesTabProps> = ({
                               >
                                 <div>
                                   <div className="flex items-center justify-between gap-1 mb-1.5">
-                                    <span className="text-xs">📊</span>
+                                    <BarChart3 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                                     <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold ${
                                       isManual
                                         ? "bg-amber-200 text-amber-900 dark:bg-amber-900/80 dark:text-amber-200"
@@ -972,13 +973,22 @@ export const HODPGPAGradesTab: React.FC<HODPGPAGradesTabProps> = ({
                                 )}
                               </div>
                               <div className="flex items-center gap-2 flex-wrap text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                                <span>📅 {dateDisplay}</span>
+                                <span className="inline-flex items-center gap-1">
+                                  <Calendar className="w-3 h-3" />
+                                  <span>{dateDisplay}</span>
+                                </span>
                                 <span>&bull;</span>
-                                <span>👤 Mentor: <span className="font-medium text-slate-700 dark:text-slate-300">{mentorDisplay}</span></span>
+                                <span className="inline-flex items-center gap-1">
+                                  <User className="w-3 h-3" />
+                                  <span>Mentor: <span className="font-medium text-slate-700 dark:text-slate-300">{mentorDisplay}</span></span>
+                                </span>
                                 {sub.organizer && (
                                   <>
                                     <span>&bull;</span>
-                                    <span>🏛️ {sub.organizer}</span>
+                                    <span className="inline-flex items-center gap-1">
+                                      <Building2 className="w-3 h-3" />
+                                      <span>{sub.organizer}</span>
+                                    </span>
                                   </>
                                 )}
                               </div>

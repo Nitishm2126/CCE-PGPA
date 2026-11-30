@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { EventTemplate } from "@/types/events";
 import { eventsApi } from "@/lib/events-api";
+import { BookOpen, Eye, FileText, Layers, Sparkles, Star, Trash2, X } from "lucide-react";
 
 interface EventTemplatesLibraryModalProps {
   isOpen: boolean;
@@ -22,6 +23,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
   const [searchQuery, setSearchQuery] = useState("");
   const [previewTemplate, setPreviewTemplate] = useState<EventTemplate | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -34,8 +36,8 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
     try {
       const res = await eventsApi.listTemplates();
       setTemplates(res.templates || []);
-    } catch (err: any) {
-      setError(err.message || "Failed to load event templates.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to load event templates.");
     } finally {
       setLoading(false);
     }
@@ -43,14 +45,18 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
 
   const handleDeleteCustomTemplate = async (tpl: EventTemplate) => {
     if (tpl.is_starter) return;
-    if (!confirm(`Delete custom template "${tpl.name}"? Existing events using it will remain untouched.`)) return;
+    if (confirmDeleteId !== tpl.id) {
+      setConfirmDeleteId(tpl.id);
+      return;
+    }
+    setConfirmDeleteId(null);
     setDeletingId(tpl.id);
     setError(null);
     try {
       await eventsApi.deleteCustomTemplate(tpl.id);
       setTemplates((prev) => prev.filter((t) => t.id !== tpl.id));
-    } catch (err: any) {
-      setError(err.message || "Failed to delete custom template.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to delete custom template.");
     } finally {
       setDeletingId(null);
     }
@@ -76,26 +82,31 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
       <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 dark:border-[#262626] flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">📚</span>
-              <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-                CCE Forms Templates Library
-              </h2>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-200">
-                5 Pro Starters
-              </span>
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0 mt-0.5">
+              <BookOpen className="w-4 h-4" />
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-              Choose a starter template to pre-populate sections, questions, and validation rules. Fully customizable before publishing.
-            </p>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
+                  CCE Forms Templates Library
+                </h2>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-200">
+                  5 Pro Starters
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                Choose a starter template to pre-populate sections, questions, and validation rules. Fully customizable before publishing.
+              </p>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+            aria-label="Close templates library"
+            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
           >
-            ✕
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -166,8 +177,9 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                           {tpl.category}
                         </span>
                         {isStarter && (
-                          <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                            ★ STARTER
+                          <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 inline-flex items-center gap-1">
+                            <Star className="w-3 h-3 fill-current" />
+                            <span>STARTER</span>
                           </span>
                         )}
                       </div>
@@ -184,15 +196,18 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#282828] font-medium">
-                          📑 {secCount} Sections
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#282828] font-medium">
+                          <Layers className="w-3 h-3" />
+                          <span>{secCount} Sections</span>
                         </span>
-                        <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#282828] font-medium">
-                          📝 {fieldCount} Fields
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#282828] font-medium">
+                          <FileText className="w-3 h-3" />
+                          <span>{fieldCount} Fields</span>
                         </span>
-                        <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#282828] font-medium">
-                          {tpl.form_layout_mode === "single_page" ? "📄 Single Page" : "⚡ Multi-Step"}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#282828] font-medium">
+                          <Sparkles className="w-3 h-3" />
+                          <span>{tpl.form_layout_mode === "single_page" ? "Single Page" : "Multi-Step"}</span>
                         </span>
                       </div>
                     </div>
@@ -202,20 +217,42 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                         <button
                           type="button"
                           onClick={() => setPreviewTemplate(tpl)}
-                          className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] hover:bg-slate-100 dark:hover:bg-[#262626] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] hover:bg-slate-100 dark:hover:bg-[#262626] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                         >
-                          👁 Preview
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Preview</span>
                         </button>
                         {!isStarter && (
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteCustomTemplate(tpl)}
-                            disabled={deletingId === tpl.id}
-                            className="px-2.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold cursor-pointer disabled:opacity-50"
-                            title="Delete custom template"
-                          >
-                            {deletingId === tpl.id ? "..." : "🗑"}
-                          </button>
+                          confirmDeleteId === tpl.id ? (
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteCustomTemplate(tpl)}
+                                disabled={deletingId === tpl.id}
+                                className="px-2.5 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-semibold cursor-pointer"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="px-2 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCustomTemplate(tpl)}
+                              disabled={deletingId === tpl.id}
+                              aria-label="Delete custom template"
+                              className="inline-flex items-center justify-center p-1.5 rounded-xl border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer disabled:opacity-50"
+                              title="Delete custom template"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )
                         )}
                       </div>
 
@@ -254,9 +291,10 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
               <button
                 type="button"
                 onClick={() => setPreviewTemplate(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"
+                aria-label="Close preview"
+                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-400 cursor-pointer"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 

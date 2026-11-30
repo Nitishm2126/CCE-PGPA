@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { EventItem, EventResponsesResponse, EventSubmissionItem } from "@/types/events";
 import { eventsApi, resolveEventAssetUrl } from "@/lib/events-api";
 import { getStoredToken } from "@/lib/api-client";
+import { AlertTriangle, ArrowLeft, MapPin, Paperclip, RefreshCw, X } from "lucide-react";
 
 interface EventResponsesManagerProps {
   event: EventItem;
@@ -21,6 +22,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
 
   const [selectedSubmission, setSelectedSubmission] = useState<EventSubmissionItem | null>(null);
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
+  const [detailError, setDetailError] = useState<string | null>(null);
 
   const loadResponses = async () => {
     setLoading(true);
@@ -31,8 +33,8 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
         status: statusFilter !== "all" ? statusFilter : undefined,
       });
       setData(res);
-    } catch (err: any) {
-      setError(err.message || "Failed to load event responses.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to load event responses.");
     } finally {
       setLoading(false);
     }
@@ -45,11 +47,12 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
   // View individual submission detail
   const handleViewDetail = async (submissionId: string) => {
     setLoadingDetail(true);
+    setDetailError(null);
     try {
       const detail = await eventsApi.getSubmissionDetail(event.id, submissionId);
       setSelectedSubmission(detail);
-    } catch (err: any) {
-      alert("Failed to load submission details: " + err.message);
+    } catch (err: unknown) {
+      setDetailError(err instanceof Error ? err.message : "Failed to load submission details.");
     } finally {
       setLoadingDetail(false);
     }
@@ -57,6 +60,22 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
 
   return (
     <div className="space-y-4">
+      {detailError && (
+        <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/80 dark:bg-rose-950/30 px-4 py-2.5 text-xs font-semibold text-rose-800 dark:text-rose-300 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{detailError}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setDetailError(null)}
+            aria-label="Dismiss error"
+            className="p-1 cursor-pointer hover:opacity-75"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
       {/* Top Header Card */}
       <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div>
@@ -64,12 +83,11 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
             <button
               type="button"
               onClick={onBack}
-              className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#242424] text-slate-500 dark:text-slate-400 cursor-pointer transition-colors"
               title="Back to Events"
+              aria-label="Back to Events"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
+              <ArrowLeft className="w-4 h-4" />
             </button>
             <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
               Responses: <span className="text-blue-600 dark:text-[#5DD62C]">{event.title}</span>
@@ -91,10 +109,11 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
           <button
             type="button"
             onClick={loadResponses}
-            className="p-2 rounded-xl border border-slate-200 dark:border-[#292929] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+            aria-label="Refresh responses"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-[#292929] hover:bg-slate-100 dark:hover:bg-[#242424] text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
             title="Refresh Responses"
           >
-            ↻
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
           </button>
         </div>
       </div>
@@ -350,7 +369,10 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                                 <span className="font-bold text-slate-600 dark:text-slate-300">Entry #{idx + 1}</span>
                                 {typeof entry.original_filename === "string" && (
                                   <div className="flex items-center justify-between gap-2">
-                                    <span>📎 {entry.original_filename}</span>
+                                    <span className="inline-flex items-center gap-1">
+                                      <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                      <span>{entry.original_filename}</span>
+                                    </span>
                                     {(entry.file_url || entry.storage_reference) && (
                                       <a
                                         href={resolveEventAssetUrl(entry.file_url || entry.storage_reference, token, true)}
@@ -383,7 +405,10 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                         return (
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span>📎 {val.original_filename || val.storage_reference}</span>
+                              <span className="inline-flex items-center gap-1">
+                                <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                <span>{val.original_filename || val.storage_reference}</span>
+                              </span>
                               {fileHref && (
                                 <a href={previewHref} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-[#5DD62C] underline font-semibold">
                                   View / Download
@@ -391,8 +416,9 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                               )}
                             </div>
                             {val.geo?.lat !== undefined && (
-                              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono">
-                                📍 GPS Verified: {Number(val.geo.lat).toFixed(5)}, {Number(val.geo.lng).toFixed(5)} (±{Math.round(val.geo.accuracy || 0)}m)
+                              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono inline-flex items-center gap-1">
+                                <MapPin className="w-3 h-3 shrink-0" />
+                                <span>GPS Verified: {Number(val.geo.lat).toFixed(5)}, {Number(val.geo.lng).toFixed(5)} (±{Math.round(val.geo.accuracy || 0)}m)</span>
                               </p>
                             )}
                           </div>
@@ -436,7 +462,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                           className="p-2.5 rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#202020]/40 flex items-center justify-between gap-2 text-xs"
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <span>📎</span>
+                            <Paperclip className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             <span className="font-semibold truncate">{file.original_filename}</span>
                             <span className="text-[10px] text-slate-400">
                               ({(file.file_size / 1024).toFixed(1)} KB)

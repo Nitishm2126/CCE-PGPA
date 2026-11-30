@@ -639,7 +639,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("submissions")}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >
@@ -650,7 +650,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("students")}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "students"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >
@@ -661,7 +661,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("overview")}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >
@@ -672,7 +672,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("messages")}
               className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "messages"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >
@@ -691,7 +691,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("excel-import")}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "excel-import"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >
@@ -705,7 +705,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("pgpa-grades")}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "pgpa-grades"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >
@@ -719,7 +719,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("events")}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "events"
-                  ? "bg-[#FFB347] text-slate-950 font-bold shadow-2xs"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
                   : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
               }`}
             >

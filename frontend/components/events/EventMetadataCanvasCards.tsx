@@ -11,6 +11,7 @@ import {
 import { eventsApi, resolveEventAssetUrl } from "@/lib/events-api";
 import { getStoredToken } from "@/lib/api-client";
 import { SemesterResponse } from "@/types/achievement";
+import { Bell, Calendar, ChevronDown, ChevronUp, Image as ImageIcon, Smartphone, Users } from "lucide-react";
 
 export type MetadataPanelKey = "details" | "media" | "audience" | "notifications";
 
@@ -196,24 +197,25 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs shrink-0"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0"
               style={{ backgroundColor: themeColor }}
             >
-              📅
+              <Calendar className="w-3.5 h-3.5" />
             </span>
             <div className="min-w-0">
               <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
                 Event Information, Schedule &amp; Controls
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] truncate">
-                {meta.category === "Other" && meta.customCategory ? meta.customCategory : meta.category} •{" "}
-                {meta.mode} • {meta.venue || "Venue TBD"} •{" "}
-                {meta.eventStartDate || "Dates not set"} • {semesterLabel}
+                {meta.category === "Other" && meta.customCategory ? meta.customCategory : meta.category} &bull;{" "}
+                {meta.mode} &bull; {meta.venue || "Venue TBD"} &bull;{" "}
+                {meta.eventStartDate || "Dates not set"} &bull; {semesterLabel}
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-            {openPanels.details ? "Collapse ▴" : "Edit Details ▾"}
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+            <span>{openPanels.details ? "Collapse" : "Edit Details"}</span>
+            {openPanels.details ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </span>
         </button>
 
@@ -583,21 +585,22 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
           className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-[#202020]/60 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">
-              🖼
+            <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <ImageIcon className="w-3.5 h-3.5" />
             </span>
             <div className="min-w-0">
               <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
                 Event Poster, Gallery &amp; Attachments
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] truncate">
-                {meta.posterUrl ? "Poster attached" : "No poster"} • {meta.galleryImages.length} gallery image(s) •{" "}
+                {meta.posterUrl ? "Poster attached" : "No poster"} &bull; {meta.galleryImages.length} gallery image(s) &bull;{" "}
                 {meta.attachments.length} PDF/document attachment(s) (Google Drive)
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-            {openPanels.media ? "Collapse ▴" : "Configure ▾"}
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+            <span>{openPanels.media ? "Collapse" : "Configure"}</span>
+            {openPanels.media ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </span>
         </button>
 
@@ -787,8 +790,8 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
           className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-[#202020]/60 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0">
-              👥
+            <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <Users className="w-3.5 h-3.5" />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -804,8 +807,9 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-            {openPanels.audience ? "Collapse ▴" : "Select Cohort ▾"}
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+            <span>{openPanels.audience ? "Collapse" : "Select Cohort"}</span>
+            {openPanels.audience ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </span>
         </button>
 
@@ -883,8 +887,8 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
           className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-[#202020]/60 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs shrink-0">
-              🔔
+            <span className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0">
+              <Bell className="w-3.5 h-3.5" />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
@@ -1011,24 +1015,26 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                       <button
                         type="button"
                         onClick={() => onChange({ notificationDisplayMode: "bell_only" })}
-                        className={`py-2 px-2 rounded-xl border text-xs cursor-pointer ${
+                        className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs cursor-pointer transition-colors ${
                           meta.notificationDisplayMode === "bell_only"
                             ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 font-bold text-slate-900 dark:text-white"
-                            : "border-slate-200 dark:border-[#2d2d2d] text-slate-500"
+                            : "border-slate-200 dark:border-[#2d2d2d] text-slate-500 dark:text-slate-400"
                         }`}
                       >
-                        🔔 Bell Only
+                        <Bell className="w-3.5 h-3.5" />
+                        <span>Bell Only</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onChange({ notificationDisplayMode: "both" })}
-                        className={`py-2 px-2 rounded-xl border text-xs cursor-pointer ${
+                        className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs cursor-pointer transition-colors ${
                           meta.notificationDisplayMode === "both"
                             ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 font-bold text-slate-900 dark:text-white"
-                            : "border-slate-200 dark:border-[#2d2d2d] text-slate-500"
+                            : "border-slate-200 dark:border-[#2d2d2d] text-slate-500 dark:text-slate-400"
                         }`}
                       >
-                        📱 Popup + Bell
+                        <Smartphone className="w-3.5 h-3.5" />
+                        <span>Popup + Bell</span>
                       </button>
                     </div>
                   </div>

@@ -8,6 +8,29 @@ import { EventFormBuilder } from "@/components/events/EventFormBuilder";
 import { EventResponsesManager } from "@/components/events/EventResponsesManager";
 import { SemesterResponse } from "@/types/achievement";
 import { api, getStoredToken } from "@/lib/api-client";
+import {
+  AlertTriangle,
+  BarChart3,
+  Bell,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  FileSpreadsheet,
+  FileText,
+  Image as ImageIcon,
+  Layers,
+  Lock,
+  Palette,
+  Paperclip,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Rocket,
+  Trash2,
+  Unlock,
+  Users,
+  X,
+} from "lucide-react";
 
 interface AdminEventsConsoleProps {
   userRole?: string;
@@ -48,10 +71,15 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
   const [editorSessionKey, setEditorSessionKey] = useState<string>("new");
   const [openingBuilderId, setOpeningBuilderId] = useState<string | null>(null);
 
-  // Delete Confirmation State
+  // Delete & Lifecycle Confirmation State
   const [deletingEvent, setDeletingEvent] = useState<EventItem | null>(null);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [pendingLifecycleAction, setPendingLifecycleAction] = useState<{
+    action: "publish" | "close" | "reopen";
+    event: EventItem;
+  } | null>(null);
+  const [isLifecycleSubmitting, setIsLifecycleSubmitting] = useState<boolean>(false);
   const [actionFeedback, setActionFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   // Load events
@@ -65,8 +93,8 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
         semester_id: semesterFilter !== "all" ? semesterFilter : undefined,
       });
       setEvents(res.events || []);
-    } catch (err: any) {
-      setError(err.message || "Failed to load events.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to load events.");
     } finally {
       setLoading(false);
     }
@@ -76,48 +104,43 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
     loadEvents();
   }, [statusFilter, semesterFilter]);
 
-  // Lifecycle actions
-  const handlePublish = async (event: EventItem) => {
-    const notifyNotice = event.notify_students
-      ? "\n\n🔔 'Notify Students' is enabled: An in-app notification will automatically be dispatched to the eligible student audience."
-      : "";
-    if (
-      !confirm(
-        `Are you sure you want to publish "${event.title}"? Eligible students will immediately be able to view and register for this event.${notifyNotice}`
-      )
-    )
-      return;
-    setActionFeedback(null);
-    try {
-      await eventsApi.publishEvent(event.id);
-      setActionFeedback({ type: "success", message: `Event "${event.title}" published successfully.` });
-      await loadEvents();
-    } catch (err: any) {
-      setActionFeedback({ type: "error", message: `Publish failed: ${err.message}` });
-    }
+  // Lifecycle actions via accessible dialog
+  const handlePublish = (event: EventItem) => {
+    setPendingLifecycleAction({ action: "publish", event });
   };
 
-  const handleClose = async (event: EventItem) => {
-    if (!confirm(`Are you sure you want to close registration for "${event.title}"? No new submissions will be accepted.`)) return;
-    setActionFeedback(null);
-    try {
-      await eventsApi.closeEvent(event.id);
-      setActionFeedback({ type: "success", message: `Registration closed for "${event.title}".` });
-      await loadEvents();
-    } catch (err: any) {
-      setActionFeedback({ type: "error", message: `Close failed: ${err.message}` });
-    }
+  const handleClose = (event: EventItem) => {
+    setPendingLifecycleAction({ action: "close", event });
   };
 
-  const handleReopen = async (event: EventItem) => {
-    if (!confirm(`Reopen registration for "${event.title}"?`)) return;
+  const handleReopen = (event: EventItem) => {
+    setPendingLifecycleAction({ action: "reopen", event });
+  };
+
+  const handleConfirmLifecycleAction = async () => {
+    if (!pendingLifecycleAction) return;
+    const { action, event } = pendingLifecycleAction;
+    setIsLifecycleSubmitting(true);
     setActionFeedback(null);
     try {
-      await eventsApi.reopenEvent(event.id);
-      setActionFeedback({ type: "success", message: `Registration reopened for "${event.title}".` });
+      if (action === "publish") {
+        await eventsApi.publishEvent(event.id);
+        setActionFeedback({ type: "success", message: `Event "${event.title}" published successfully.` });
+      } else if (action === "close") {
+        await eventsApi.closeEvent(event.id);
+        setActionFeedback({ type: "success", message: `Registration closed for "${event.title}".` });
+      } else {
+        await eventsApi.reopenEvent(event.id);
+        setActionFeedback({ type: "success", message: `Registration reopened for "${event.title}".` });
+      }
+      setPendingLifecycleAction(null);
       await loadEvents();
-    } catch (err: any) {
-      setActionFeedback({ type: "error", message: `Reopen failed: ${err.message}` });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Action failed.";
+      setPendingLifecycleAction(null);
+      setActionFeedback({ type: "error", message: msg });
+    } finally {
+      setIsLifecycleSubmitting(false);
     }
   };
 
@@ -237,9 +260,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
         <button
           type="button"
           onClick={handleCreateNewEvent}
-          className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black font-semibold text-xs px-4 py-2 shadow-2xs active:scale-95 transition-all cursor-pointer min-h-[38px] flex items-center justify-center gap-1.5"
+          className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black font-semibold text-xs px-4 py-2 shadow-2xs active:scale-[0.98] transition-all cursor-pointer min-h-[38px] inline-flex items-center justify-center gap-1.5"
         >
-          <span className="text-sm">+</span> Create New Event
+          <Plus className="w-4 h-4" />
+          <span>Create New Event</span>
         </button>
       </div>
 
@@ -296,10 +320,11 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
             <button
               type="button"
               onClick={loadEvents}
-              className="p-1.5 rounded-xl border border-slate-200 dark:border-[#292929] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-[#292929] hover:bg-slate-100 dark:hover:bg-[#242424] text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
               title="Refresh"
+              aria-label="Refresh events"
             >
-              ↻
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             </button>
           </div>
         </div>
@@ -314,16 +339,20 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
             }`}
         >
           <div className="flex items-center gap-2">
-            <span>{actionFeedback.type === "success" ? "✓" : "⚠️"}</span>
+            {actionFeedback.type === "success" ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            ) : (
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+            )}
             <span>{actionFeedback.message}</span>
           </div>
           <button
             type="button"
             onClick={() => setActionFeedback(null)}
-            className="text-current opacity-70 hover:opacity-100 px-1 cursor-pointer"
+            className="text-current opacity-70 hover:opacity-100 p-1 cursor-pointer"
             aria-label="Dismiss notification"
           >
-            ✕
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -348,8 +377,8 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
         </div>
       ) : error ? (
         <div className="p-8 rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-center space-y-3 max-w-lg mx-auto my-6">
-          <div className="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto text-lg font-bold">
-            ⚠️
+          <div className="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
+            <AlertTriangle className="w-5 h-5" />
           </div>
           <h3 className="text-sm font-bold text-rose-900 dark:text-rose-200">
             {error.includes("Not Found")
@@ -366,12 +395,15 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
             onClick={loadEvents}
             className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs cursor-pointer inline-flex items-center gap-1.5 transition-colors"
           >
-            <span>↻</span> Retry Request
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Retry Request</span>
           </button>
         </div>
       ) : events.length === 0 ? (
         <div className="p-12 rounded-2xl border border-dashed border-slate-300 dark:border-[#292929] text-center space-y-3 max-w-md mx-auto my-6">
-          <div className="text-4xl">📅</div>
+          <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#222222] text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto">
+            <Calendar className="w-6 h-6" />
+          </div>
           <h3 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
             No Events Found
           </h3>
@@ -392,9 +424,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
             <button
               type="button"
               onClick={handleCreateNewEvent}
-              className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black font-semibold text-xs px-4 py-2 cursor-pointer shadow-2xs hover:opacity-90 flex items-center gap-1.5"
+              className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black font-semibold text-xs px-4 py-2 cursor-pointer shadow-2xs hover:opacity-90 inline-flex items-center gap-1.5"
             >
-              <span>+</span> Create Event in CCE Forms
+              <Plus className="w-3.5 h-3.5" />
+              <span>Create Event in CCE Forms</span>
             </button>
           </div>
         </div>
@@ -435,8 +468,13 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <EventStatusBadge status={evt.effective_status || evt.status} size="sm" />
                       <div className="flex items-center gap-1.5">
-                        <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#262626] text-slate-600 dark:text-slate-300">
-                          {evt.form_layout_mode === "multi_step" ? "📑 Multi-Section" : "📄 Single Page"}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#262626] text-slate-600 dark:text-slate-300">
+                          {evt.form_layout_mode === "multi_step" ? (
+                            <Layers className="w-3 h-3" />
+                          ) : (
+                            <FileText className="w-3 h-3" />
+                          )}
+                          <span>{evt.form_layout_mode === "multi_step" ? "Multi-Section" : "Single Page"}</span>
                         </span>
                         {!bannerSrc && <EventModeBadge mode={evt.mode} />}
                       </div>
@@ -444,18 +482,20 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
 
                     {/* Title & Category & Subtitle */}
                     <div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
                           {evt.custom_category || evt.category}
                         </span>
                         {evt.attachments && evt.attachments.length > 0 && (
-                          <span className="text-[10px] text-slate-400 font-medium" title={`${evt.attachments.length} attachment(s)`}>
-                            📎 {evt.attachments.length}
+                          <span className="inline-flex items-center gap-0.5 text-[10px] text-slate-400 font-medium" title={`${evt.attachments.length} attachment(s)`}>
+                            <Paperclip className="w-3 h-3" />
+                            <span>{evt.attachments.length}</span>
                           </span>
                         )}
                         {evt.gallery_images && evt.gallery_images.length > 0 && (
-                          <span className="text-[10px] text-slate-400 font-medium" title={`${evt.gallery_images.length} gallery image(s)`}>
-                            🖼️ {evt.gallery_images.length}
+                          <span className="inline-flex items-center gap-0.5 text-[10px] text-slate-400 font-medium" title={`${evt.gallery_images.length} gallery image(s)`}>
+                            <ImageIcon className="w-3 h-3" />
+                            <span>{evt.gallery_images.length}</span>
                           </span>
                         )}
                       </div>
@@ -477,19 +517,28 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                     {/* Key Details */}
                     <div className="p-2.5 rounded-xl bg-slate-50/60 dark:bg-[#202020]/40 border border-slate-100 dark:border-[#262626] space-y-1.5 text-[11px] text-slate-600 dark:text-[#A3A3A3]">
                       <div className="flex items-center justify-between">
-                        <span>📅 Event Date:</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                          <span>Event Date</span>
+                        </span>
                         <span className="font-semibold text-slate-800 dark:text-slate-200">
                           {new Date(evt.event_start_at).toLocaleDateString([], { month: "short", day: "numeric" })}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span>⏰ Reg Deadline:</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          <span>Reg Deadline</span>
+                        </span>
                         <span className="font-semibold text-slate-800 dark:text-slate-200">
                           {new Date(evt.registration_deadline).toLocaleDateString([], { month: "short", day: "numeric" })}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span>🎯 Target Audience:</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-slate-400" />
+                          <span>Target Audience</span>
+                        </span>
                         <span className="font-semibold text-slate-800 dark:text-slate-200 uppercase">
                           {evt.audience_type?.replace("_", " ") || "All"}
                         </span>
@@ -498,7 +547,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                       {/* Capacity & Submissions */}
                       <div className="pt-1 border-t border-slate-200/60 dark:border-[#333] space-y-1">
                         <div className="flex items-center justify-between">
-                          <span>📝 Responses:</span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <FileSpreadsheet className="w-3.5 h-3.5 text-slate-400" />
+                            <span>Responses</span>
+                          </span>
                           <span className="font-mono font-bold text-blue-600 dark:text-[#5DD62C]">
                             {subCount} {hasCapacity ? `/ ${evt.registration_capacity}` : ""}
                             {isFull && <span className="ml-1 text-[10px] text-rose-500 font-bold">(Full)</span>}
@@ -528,16 +580,18 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                         type="button"
                         disabled={openingBuilderId === evt.id}
                         onClick={() => handleOpenFormBuilder(evt)}
-                        className="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 font-semibold text-xs transition-all cursor-pointer text-center flex items-center justify-center gap-1 disabled:opacity-60"
+                        className="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 font-semibold text-xs transition-all cursor-pointer text-center inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                       >
-                        <span>🎨</span> {openingBuilderId === evt.id ? "Opening..." : "CCE Forms"}
+                        <Palette className="w-3.5 h-3.5" />
+                        <span>{openingBuilderId === evt.id ? "Opening..." : "CCE Forms"}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleOpenResponses(evt)}
-                        className="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-[#5DD62C]/10 hover:bg-blue-100 text-blue-700 dark:text-[#5DD62C] font-semibold text-xs transition-all cursor-pointer text-center"
+                        className="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-[#5DD62C]/10 hover:bg-blue-100 dark:hover:bg-[#5DD62C]/20 text-blue-700 dark:text-[#5DD62C] font-semibold text-xs transition-all cursor-pointer text-center inline-flex items-center justify-center gap-1.5"
                       >
-                        📊 Responses ({subCount})
+                        <BarChart3 className="w-3.5 h-3.5" />
+                        <span>Responses ({subCount})</span>
                       </button>
                     </div>
 
@@ -546,9 +600,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                         type="button"
                         disabled={openingBuilderId === evt.id}
                         onClick={() => handleOpenFormBuilder(evt)}
-                        className="text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer disabled:opacity-60"
+                        className="inline-flex items-center gap-1 text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer disabled:opacity-60"
                       >
-                        Edit Event
+                        <Pencil className="w-3 h-3" />
+                        <span>Edit Event</span>
                       </button>
 
                       <div className="flex items-center gap-1.5">
@@ -556,9 +611,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                           <button
                             type="button"
                             onClick={() => handlePublish(evt)}
-                            className="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] cursor-pointer"
                           >
-                            Publish
+                            <Rocket className="w-3 h-3" />
+                            <span>Publish</span>
                           </button>
                         )}
 
@@ -566,9 +622,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                           <button
                             type="button"
                             onClick={() => handleClose(evt)}
-                            className="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px] cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px] cursor-pointer"
                           >
-                            Close
+                            <Lock className="w-3 h-3" />
+                            <span>Close</span>
                           </button>
                         )}
 
@@ -576,9 +633,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                           <button
                             type="button"
                             onClick={() => handleReopen(evt)}
-                            className="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] cursor-pointer"
                           >
-                            Reopen
+                            <Unlock className="w-3 h-3" />
+                            <span>Reopen</span>
                           </button>
                         )}
 
@@ -589,13 +647,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                           className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 font-semibold text-[11px] transition-colors cursor-pointer"
                           title={subCount > 0 ? "Delete / Archive Event" : "Delete Event"}
                         >
-                          <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                            />
-                          </svg>
+                          <Trash2 className="w-3.5 h-3.5 shrink-0" />
                           <span>Delete</span>
                         </button>
                       </div>
@@ -656,8 +708,9 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
               )}
 
               {deleteError && (
-                <div className="p-3 rounded-xl bg-rose-100 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-xs font-semibold text-rose-800 dark:text-rose-200">
-                  ⚠️ {deleteError}
+                <div className="p-3 rounded-xl bg-rose-100 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-xs font-semibold text-rose-800 dark:text-rose-200 inline-flex items-center gap-2 w-full">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{deleteError}</span>
                 </div>
               )}
 
@@ -681,14 +734,109 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                 >
                   {isDeleting ? (
                     <>
-                      <svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                      </svg>
+                      <RefreshCw className="animate-spin h-3.5 w-3.5" />
                       <span>Deleting...</span>
                     </>
                   ) : (
                     <span>{(deletingEvent.total_submissions || 0) > 0 ? "Confirm Archive" : "Confirm Delete"}</span>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Event Lifecycle Confirmation Dialog (Publish / Close / Reopen) */}
+      {pendingLifecycleAction && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-black/75 backdrop-blur-xs animate-in fade-in duration-150">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lifecycle-action-dialog-title"
+            className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150"
+          >
+            <div className="p-5 space-y-4">
+              <div className="flex items-start gap-3">
+                <div
+                  className={`h-10 w-10 shrink-0 rounded-xl flex items-center justify-center ${
+                    pendingLifecycleAction.action === "close"
+                      ? "bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400"
+                      : "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-[#5DD62C]"
+                  }`}
+                >
+                  {pendingLifecycleAction.action === "publish" ? (
+                    <Rocket className="w-5 h-5" />
+                  ) : pendingLifecycleAction.action === "close" ? (
+                    <Lock className="w-5 h-5" />
+                  ) : (
+                    <Unlock className="w-5 h-5" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 id="lifecycle-action-dialog-title" className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
+                    {pendingLifecycleAction.action === "publish"
+                      ? "Publish Event"
+                      : pendingLifecycleAction.action === "close"
+                      ? "Close Registrations"
+                      : "Reopen Registrations"}
+                  </h3>
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5 break-words">
+                    &ldquo;{pendingLifecycleAction.event.title}&rdquo;
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-[#2e2e2e] text-xs text-slate-700 dark:text-slate-300 space-y-2 leading-relaxed">
+                {pendingLifecycleAction.action === "publish" && (
+                  <>
+                    <p>Eligible students will immediately be able to view and submit this CCE Forms event.</p>
+                    {pendingLifecycleAction.event.notify_students && (
+                      <p className="inline-flex items-start gap-1.5 text-emerald-700 dark:text-[#5DD62C] font-semibold">
+                        <Bell className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>Student in-app notification is enabled and will dispatch to the target cohort.</span>
+                      </p>
+                    )}
+                  </>
+                )}
+                {pendingLifecycleAction.action === "close" && (
+                  <p>No new student submissions will be accepted once registration is closed. You can reopen it later if needed.</p>
+                )}
+                {pendingLifecycleAction.action === "reopen" && (
+                  <p>Eligible students who have not yet registered will be able to submit responses again.</p>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={isLifecycleSubmitting}
+                  onClick={() => setPendingLifecycleAction(null)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#333] bg-white dark:bg-[#202020] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#282828] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={isLifecycleSubmitting}
+                  onClick={handleConfirmLifecycleAction}
+                  className={`px-4 py-2 rounded-xl text-white text-xs font-semibold shadow-xs cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5 ${
+                    pendingLifecycleAction.action === "close"
+                      ? "bg-rose-600 hover:bg-rose-700"
+                      : "bg-emerald-600 hover:bg-emerald-700"
+                  }`}
+                >
+                  {isLifecycleSubmitting ? (
+                    <>
+                      <RefreshCw className="animate-spin h-3.5 w-3.5" />
+                      <span>Processing...</span>
+                    </>
+                  ) : pendingLifecycleAction.action === "publish" ? (
+                    <span>Confirm Publish</span>
+                  ) : pendingLifecycleAction.action === "close" ? (
+                    <span>Confirm Close</span>
+                  ) : (
+                    <span>Confirm Reopen</span>
                   )}
                 </button>
               </div>

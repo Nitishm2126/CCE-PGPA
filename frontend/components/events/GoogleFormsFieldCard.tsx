@@ -19,6 +19,20 @@ import {
   parseVideoEmbedUrl,
   getRadiusClass,
 } from "@/lib/form-utils";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  GitBranch,
+  GripVertical,
+  Paperclip,
+  SlidersHorizontal,
+  Trash2,
+  X,
+  Zap,
+} from "lucide-react";
 
 export const QUESTION_TYPE_OPTIONS: Array<{ type: FormFieldType; label: string; icon: string }> = [
   { type: "text", label: "Short Answer", icon: "Aa" },
@@ -158,51 +172,57 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
           </select>
         )}
         {hasVisibilityRules && (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300">
-            ⚡ Conditional
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300">
+            <Zap className="w-3 h-3" />
+            <span>Conditional</span>
           </span>
         )}
         {valCfg.go_to_section_on_answer && (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300">
-            ↱ Branching
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300">
+            <GitBranch className="w-3 h-3" />
+            <span>Branching</span>
           </span>
         )}
       </div>
 
-      <div className="flex items-center gap-1.5 ml-auto">
+      <div className="flex items-center gap-1 ml-auto">
         <button
           type="button"
           onClick={onMoveUp}
           disabled={!canMoveUp}
-          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 disabled:opacity-25 text-xs cursor-pointer"
+          aria-label="Move Up"
+          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-400 disabled:opacity-25 cursor-pointer transition-colors"
           title="Move Up"
         >
-          ↑
+          <ArrowUp className="w-3.5 h-3.5" />
         </button>
         <button
           type="button"
           onClick={onMoveDown}
           disabled={!canMoveDown}
-          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 disabled:opacity-25 text-xs cursor-pointer"
+          aria-label="Move Down"
+          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-400 disabled:opacity-25 cursor-pointer transition-colors"
           title="Move Down"
         >
-          ↓
+          <ArrowDown className="w-3.5 h-3.5" />
         </button>
         <button
           type="button"
           onClick={onDuplicate}
-          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 hover:text-blue-600 text-xs cursor-pointer"
+          aria-label="Duplicate block"
+          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-[#5DD62C] cursor-pointer transition-colors"
           title="Duplicate"
         >
-          📑
+          <Copy className="w-3.5 h-3.5" />
         </button>
         <button
           type="button"
           onClick={onDelete}
-          className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/30 text-slate-500 hover:text-rose-600 text-xs cursor-pointer"
+          aria-label="Delete block"
+          className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/30 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer transition-colors"
           title="Delete"
         >
-          🗑
+          <Trash2 className="w-3.5 h-3.5" />
         </button>
 
         {showRequiredToggle && (
@@ -224,14 +244,16 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
           <button
             type="button"
             onClick={() => setShowAdvanced((v) => !v)}
-            className={`ml-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
+            className={`ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
               showAdvanced
                 ? "bg-slate-900 dark:bg-[#5DD62C] text-white dark:text-black border-transparent"
                 : "border-slate-200 dark:border-[#333] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#222]"
             }`}
             title="Validation, Help Text, Branching & Visibility Logic"
           >
-            ⚙ Settings {showAdvanced ? "▴" : "▾"}
+            <SlidersHorizontal className="w-3 h-3" />
+            <span>Settings</span>
+            {showAdvanced ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </button>
         )}
       </div>
@@ -291,10 +313,10 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
       {/* Top Drag Grip Handle (CCE Forms Style) */}
       <div className="flex justify-center -mt-2 mb-2">
         <span
-          className="px-3 py-0.5 rounded-full text-slate-300 dark:text-slate-600 group-hover:text-slate-500 cursor-grab active:cursor-grabbing text-xs select-none tracking-widest"
+          className="px-3 py-0.5 rounded-full text-slate-300 dark:text-slate-600 group-hover:text-slate-500 dark:group-hover:text-slate-400 cursor-grab active:cursor-grabbing select-none inline-flex items-center justify-center"
           title="Drag block to reorder"
         >
-          ⋮⋮
+          <GripVertical className="w-4 h-4 rotate-90" />
         </span>
       </div>
 
@@ -679,7 +701,7 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
             >
               {QUESTION_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.type} value={opt.type}>
-                  {opt.icon} {opt.label}
+                  {opt.label}
                 </option>
               ))}
             </select>
@@ -926,8 +948,11 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
           {/* FILE UPLOAD PREVIEW & INLINE RULES */}
           {UPLOAD_TYPES.includes(field.field_type) && (
             <div className="p-3 rounded-xl border border-dashed border-slate-300 dark:border-[#333] bg-slate-50/40 dark:bg-[#141414] space-y-2 text-xs" onClick={(e) => e.stopPropagation()}>
-              <div className="flex items-center justify-between text-slate-500">
-                <span>📎 Student file upload to Google Drive (&lt;Student&gt;/Events/&lt;Event&gt;)</span>
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-1.5">
+                  <Paperclip className="w-3.5 h-3.5 shrink-0" />
+                  <span>Student file upload to Google Drive (&lt;Student&gt;/Events/&lt;Event&gt;)</span>
+                </span>
                 <span className="font-mono text-[10px]">
                   Max {valCfg.max_size_mb ?? 10} MB • {valCfg.max_files ?? 1} file(s)
                 </span>
@@ -1180,7 +1205,10 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
               {/* Conditional Question Visibility Rules */}
               <div className="pt-2 border-t border-slate-200 dark:border-[#2d2d2d] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 dark:text-[#F5F5F5]">⚡ Conditional Question Visibility</span>
+                  <span className="font-bold text-slate-800 dark:text-[#F5F5F5] inline-flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                    <span>Conditional Question Visibility</span>
+                  </span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1279,9 +1307,10 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
                             <button
                               type="button"
                               onClick={() => commit(rules.filter((_, i) => i !== rIdx))}
-                              className="text-slate-400 hover:text-rose-500 px-1 cursor-pointer"
+                              aria-label="Remove visibility rule"
+                              className="text-slate-400 hover:text-rose-500 p-1 cursor-pointer"
                             >
-                              ✕
+                              <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
