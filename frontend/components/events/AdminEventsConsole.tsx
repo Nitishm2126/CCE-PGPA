@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { EventItem, EventStatus } from "@/types/events";
 import { eventsApi, resolveEventAssetUrl } from "@/lib/events-api";
 import { EventStatusBadge, EventModeBadge } from "@/components/events/EventStatusBadge";
-import { EventCreateModal } from "@/components/events/EventCreateModal";
 import { EventFormBuilder } from "@/components/events/EventFormBuilder";
 import { EventResponsesManager } from "@/components/events/EventResponsesManager";
 import { SemesterResponse } from "@/types/achievement";
@@ -46,10 +45,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
   // Sub-views
   const [viewState, setViewState] = useState<"list" | "form_builder" | "responses">("list");
   const [activeEvent, setActiveEvent] = useState<EventItem | null>(null);
+  const [editorSessionKey, setEditorSessionKey] = useState<string>("new");
+  const [openingBuilderId, setOpeningBuilderId] = useState<string | null>(null);
 
-  // Modals & Delete Confirmation State
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
-  const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
+  // Delete Confirmation State
   const [deletingEvent, setDeletingEvent] = useState<EventItem | null>(null);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -152,15 +151,25 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
     }
   };
 
-  // Switch to Form Builder (also fetch latest event & form details so form_settings/versions stay current)
-  const handleOpenFormBuilder = async (event: EventItem) => {
-    setActiveEvent(event);
+  // Open Unified CCE Forms Editor for a brand-new event
+  const handleCreateNewEvent = () => {
+    setActiveEvent(null);
+    setEditorSessionKey(`new_${Date.now()}`);
     setViewState("form_builder");
+  };
+
+  // Switch to Unified CCE Forms Editor (fetch latest event & form details first so fields/sections/settings are hydrated)
+  const handleOpenFormBuilder = async (event: EventItem) => {
+    setOpeningBuilderId(event.id);
     try {
       const fresh = await eventsApi.getEvent(event.id);
-      if (fresh) setActiveEvent(fresh);
+      setActiveEvent(fresh || event);
     } catch {
-      // Keep cached event summary if background refresh fails
+      setActiveEvent(event);
+    } finally {
+      setOpeningBuilderId(null);
+      setEditorSessionKey(`evt_${event.id}_${Date.now()}`);
+      setViewState("form_builder");
     }
   };
 
@@ -177,28 +186,25 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
     loadEvents();
   };
 
-  // If viewing Form Builder
-  if (viewState === "form_builder" && activeEvent) {
+  // If viewing Unified CCE Forms Editor (Create New Event OR Edit Existing Event)
+  if (viewState === "form_builder") {
     return (
       <EventFormBuilder
-        key={activeEvent.id}
+        key={editorSessionKey}
         event={activeEvent}
-        initialFields={activeEvent.current_form?.fields}
-        initialSections={activeEvent.current_form?.sections_config}
-        initialFormSettings={activeEvent.current_form?.form_settings}
+        semesters={semestersList}
+        initialFields={activeEvent?.current_form?.fields}
+        initialSections={activeEvent?.current_form?.sections_config}
+        initialFormSettings={activeEvent?.current_form?.form_settings}
         onBack={handleBackToList}
         onSwitchEvent={(cloned) => {
           setActiveEvent(cloned);
+          setEditorSessionKey(`evt_${cloned.id}_${Date.now()}`);
           loadEvents();
         }}
-        onSaved={async () => {
-          await loadEvents();
-          try {
-            const fresh = await eventsApi.getEvent(activeEvent.id);
-            if (fresh) setActiveEvent(fresh);
-          } catch {
-            // Non-fatal
-          }
+        onSaved={(saved) => {
+          if (saved) setActiveEvent(saved);
+          loadEvents();
         }}
       />
     );
@@ -220,20 +226,17 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
               CCE Events &amp; Forms Console
             </h2>
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 uppercase border border-purple-200 dark:border-purple-800/50">
-              Google Forms Visual Editor
+              CCE Forms
             </span>
           </div>
           <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-            Create events with rich media, configure multi-section dynamic forms, conditional logic, and inspect submissions.
+            Design events, configure multi-section dynamic forms, conditional logic, notifications, and inspect submissions in CCE Forms.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => {
-            setEditingEvent(null);
-            setIsCreateModalOpen(true);
-          }}
+          onClick={handleCreateNewEvent}
           className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black font-semibold text-xs px-4 py-2 shadow-2xs active:scale-95 transition-all cursor-pointer min-h-[38px] flex items-center justify-center gap-1.5"
         >
           <span className="text-sm">+</span> Create New Event
@@ -388,13 +391,10 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
           <div className="flex items-center justify-center gap-2 pt-2">
             <button
               type="button"
-              onClick={() => {
-                setEditingEvent(null);
-                setIsCreateModalOpen(true);
-              }}
+              onClick={handleCreateNewEvent}
               className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black font-semibold text-xs px-4 py-2 cursor-pointer shadow-2xs hover:opacity-90 flex items-center gap-1.5"
             >
-              <span>+</span> Create Event &amp; Open Google Forms Editor
+              <span>+</span> Create Event in CCE Forms
             </button>
           </div>
         </div>
@@ -436,7 +436,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                       <EventStatusBadge status={evt.effective_status || evt.status} size="sm" />
                       <div className="flex items-center gap-1.5">
                         <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-[#262626] text-slate-600 dark:text-slate-300">
-                          {evt.form_layout_mode === "multi_step" ? "⚡ Wizard" : "📄 Single Page"}
+                          {evt.form_layout_mode === "multi_step" ? "📑 Multi-Section" : "📄 Single Page"}
                         </span>
                         {!bannerSrc && <EventModeBadge mode={evt.mode} />}
                       </div>
@@ -526,10 +526,11 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
+                        disabled={openingBuilderId === evt.id}
                         onClick={() => handleOpenFormBuilder(evt)}
-                        className="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 font-semibold text-xs transition-all cursor-pointer text-center flex items-center justify-center gap-1"
+                        className="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 font-semibold text-xs transition-all cursor-pointer text-center flex items-center justify-center gap-1 disabled:opacity-60"
                       >
-                        <span>🎨</span> Google Forms Editor
+                        <span>🎨</span> {openingBuilderId === evt.id ? "Opening..." : "CCE Forms"}
                       </button>
                       <button
                         type="button"
@@ -543,13 +544,11 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                     <div className="flex items-center justify-between gap-1 pt-1 text-xs">
                       <button
                         type="button"
-                        onClick={() => {
-                          setEditingEvent(evt);
-                          setIsCreateModalOpen(true);
-                        }}
-                        className="text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer"
+                        disabled={openingBuilderId === evt.id}
+                        onClick={() => handleOpenFormBuilder(evt)}
+                        className="text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer disabled:opacity-60"
                       >
-                        Edit Details
+                        Edit Event
                       </button>
 
                       <div className="flex items-center gap-1.5">
@@ -697,24 +696,6 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
           </div>
         </div>
       )}
-
-      {/* Event Create / Edit Modal */}
-      <EventCreateModal
-        isOpen={isCreateModalOpen}
-        onClose={() => {
-          setIsCreateModalOpen(false);
-          setEditingEvent(null);
-        }}
-        onSuccess={(savedEvent, wasEditMode) => {
-          loadEvents();
-          if (!wasEditMode && savedEvent) {
-            setActiveEvent(savedEvent);
-            setViewState("form_builder");
-          }
-        }}
-        initialEvent={editingEvent}
-        semesters={semestersList}
-      />
     </div>
   );
 };

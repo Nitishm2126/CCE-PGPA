@@ -1,5 +1,5 @@
 // ==============================================================================
-// Shared Google Forms-Style Sanitizer, Video Embed Parser & Theme Helpers
+// Shared CCE Forms Sanitizer, Video Embed Parser, Date & Theme Helpers
 // ==============================================================================
 
 import { FormThemeConfig } from "@/types/events";
@@ -156,4 +156,38 @@ export function getBodySizeClass(size?: FormThemeConfig["body_font_size"]): stri
     default:
       return "text-xs sm:text-sm";
   }
+}
+
+export function localDateTimeToUtcIso(dateStr: string, timeStr: string): string {
+  const cleanTime = timeStr && timeStr.length >= 5 ? timeStr.slice(0, 5) : "00:00";
+  const parsed = new Date(`${dateStr}T${cleanTime}:00`);
+  if (Number.isNaN(parsed.getTime())) {
+    return `${dateStr}T${cleanTime}:00Z`;
+  }
+  return parsed.toISOString();
+}
+
+export function utcIsoToLocalDateAndTime(isoStr: string, fallbackTime: string): { date: string; time: string } {
+  const parsed = new Date(isoStr);
+  if (!Number.isNaN(parsed.getTime())) {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return {
+      date: `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`,
+      time: `${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`,
+    };
+  }
+  const [d, t] = isoStr.split("T");
+  return { date: d || "", time: t ? t.substring(0, 5) : fallbackTime };
+}
+
+export function getDefaultEventDates() {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const fmt = (dt: Date) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+  const now = Date.now();
+  return {
+    regStartDate: fmt(new Date(now)),
+    regDeadlineDate: fmt(new Date(now + 7 * 86400000)),
+    eventStartDate: fmt(new Date(now + 10 * 86400000)),
+    eventEndDate: fmt(new Date(now + 10 * 86400000)),
+  };
 }

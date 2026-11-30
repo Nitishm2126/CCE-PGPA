@@ -288,7 +288,7 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
         isDragging ? "opacity-40 scale-[0.99]" : ""
       } ${isSelected ? "border-l-[6px] ring-1 ring-black/5 dark:ring-white/10" : "cursor-pointer"}`}
     >
-      {/* Top Drag Grip Handle (Google Forms Style) */}
+      {/* Top Drag Grip Handle (CCE Forms Style) */}
       <div className="flex justify-center -mt-2 mb-2">
         <span
           className="px-3 py-0.5 rounded-full text-slate-300 dark:text-slate-600 group-hover:text-slate-500 cursor-grab active:cursor-grabbing text-xs select-none tracking-widest"
@@ -397,7 +397,9 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
-              {blockStyle.variant === "instructions"
+              {field.field_type === "info_card"
+                ? "Event Information Block"
+                : blockStyle.variant === "instructions"
                 ? "Instructions Block"
                 : blockStyle.variant === "note"
                 ? "Note Block"

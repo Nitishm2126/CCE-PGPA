@@ -203,7 +203,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-[#5DD62C]" />
             <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-              Department Events &amp; Registration Forms
+              Department Events &amp; CCE Forms
             </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
@@ -727,7 +727,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
             <div className="px-5 py-4 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
-                  Event Registration
+                  CCE Forms • Event Registration
                 </span>
                 <h3 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
                   {registeringEvent.title}

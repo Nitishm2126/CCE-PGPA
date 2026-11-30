@@ -15,7 +15,7 @@ interface FormThemeCustomizerProps {
 }
 
 const THEME_SWATCHES = [
-  { label: "Google Purple", theme: "#673ab7", bg: "#f0ebf8" },
+  { label: "CCE Purple", theme: "#673ab7", bg: "#f0ebf8" },
   { label: "Royal Blue", theme: "#2563eb", bg: "#eff6ff" },
   { label: "Indigo", theme: "#4f46e5", bg: "#eef2ff" },
   { label: "Emerald", theme: "#10b981", bg: "#ecfdf5" },
@@ -73,7 +73,7 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
       {/* Header */}
       <div className="px-4 py-3.5 border-b border-slate-100 dark:border-[#282828] flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Customize Form</h3>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Customize CCE Forms</h3>
           <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3]">Theme, typography, cards &amp; behavior</p>
         </div>
         <button

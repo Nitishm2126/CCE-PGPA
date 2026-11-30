@@ -951,12 +951,15 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
       <div
         className={`${radiusClass} border ${borderStyleClass} ${cardAppearanceClass} bg-white dark:bg-[#181818] overflow-hidden shadow-xs space-y-6`}
       >
-        {/* Top Accent Strip + Optional Theme Banner */}
+        {/* Top Accent Strip + Optional Theme/Event Poster Banner */}
         <div className="h-2.5 w-full" style={{ backgroundColor: theme.theme_color }} />
-        {theme.banner_image_url && (
-          <div className="w-full max-h-48 overflow-hidden border-b border-slate-100 dark:border-[#282828] -mt-6">
+        {(theme.banner_image_url || event.banner_image_url || event.poster_url) && (
+          <div className="w-full max-h-52 overflow-hidden border-b border-slate-100 dark:border-[#282828] -mt-6">
             <img
-              src={resolveEventAssetUrl(normalizeGoogleDriveImageUrl(theme.banner_image_url), authToken)}
+              src={resolveEventAssetUrl(
+                normalizeGoogleDriveImageUrl(theme.banner_image_url || event.banner_image_url || event.poster_url),
+                authToken
+              )}
               alt={formSettings.form_title || event.title}
               className="w-full h-40 sm:h-48 object-cover"
             />
@@ -966,7 +969,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
         <div className="px-5 sm:px-7 pb-6 pt-1 space-y-6">
           {/* Event / Form Header Card */}
           <div className={`border-b border-slate-100 dark:border-[#282828] pb-5 ${alignClass}`}>
-            <div className={`flex items-center gap-2 ${theme.content_alignment === "center" ? "justify-center" : ""}`}>
+            <div className={`flex items-center gap-2 flex-wrap ${theme.content_alignment === "center" ? "justify-center" : ""}`}>
               {onCancel && (
                 <button
                   type="button"
@@ -986,13 +989,16 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                   color: theme.theme_color,
                 }}
               >
-                {event.category}
+                {event.custom_category || event.category}
               </span>
               {event.mode && (
                 <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                   • {event.mode} Mode
                 </span>
               )}
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#242424] text-slate-500 dark:text-slate-300 ml-auto">
+                CCE Forms
+              </span>
             </div>
             <h2 className={`${headingSizeClass} font-bold text-slate-900 dark:text-[#F5F5F5] mt-2`}>
               {formSettings.form_title || event.title}
@@ -1002,15 +1008,94 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                 {event.subtitle}
               </p>
             )}
-            {(formSettings.form_description || event.short_description) && (
-              <p className={`${bodySizeClass} text-slate-500 dark:text-[#A3A3A3] mt-2 leading-relaxed`}>
+            {(formSettings.form_description || event.short_description || event.detailed_description) && (
+              <p className={`${bodySizeClass} text-slate-500 dark:text-[#A3A3A3] mt-2 leading-relaxed whitespace-pre-line`}>
                 {formSettings.form_description || event.short_description}
+                {event.detailed_description && !formSettings.form_description ? `\n${event.detailed_description}` : ""}
               </p>
             )}
-            {formSettings.custom_instructions && (
+
+            {/* Coherent Event Logistics Summary (Venue, Schedule, Deadline, Meeting, Contact) */}
+            {(event.venue || event.event_start_at || event.registration_deadline || event.online_meeting_url || event.meeting_url || event.contact_person) && (
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-xl bg-slate-50/90 dark:bg-[#202020]/70 border border-slate-200/80 dark:border-[#2c2c2c] text-left text-[11px]">
+                {event.event_start_at && (
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                      📅 Event Schedule
+                    </span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      {new Date(event.event_start_at).toLocaleString()}
+                      {event.event_end_at ? ` – ${new Date(event.event_end_at).toLocaleString()}` : ""}
+                    </span>
+                  </div>
+                )}
+                {event.registration_deadline && (
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                      ⏳ Registration Closes
+                    </span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      {new Date(event.registration_deadline).toLocaleString()}
+                    </span>
+                  </div>
+                )}
+                {event.venue && (
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                      📍 Venue
+                    </span>
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{event.venue}</span>
+                  </div>
+                )}
+                {(event.online_meeting_url || event.meeting_url) && (
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                      🔗 Online Link
+                    </span>
+                    <a
+                      href={event.online_meeting_url || event.meeting_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline break-all"
+                    >
+                      Join Online Session ↗
+                    </a>
+                  </div>
+                )}
+                {(event.contact_person || event.contact_email || event.contact_phone) && (
+                  <div className="sm:col-span-2 pt-1 border-t border-slate-200/60 dark:border-[#2e2e2e]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+                      Coordinator:
+                    </span>
+                    <span className="font-semibold text-slate-700 dark:text-slate-200">
+                      {[event.contact_person, event.contact_email, event.contact_phone].filter(Boolean).join(" • ")}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {(formSettings.custom_instructions || event.instructions) && (
               <div className="mt-3 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900 text-xs text-blue-900 dark:text-blue-200 leading-relaxed whitespace-pre-line text-left">
-                <span className="font-bold">Instructions: </span>
-                {formSettings.custom_instructions}
+                <span className="font-bold">📋 Instructions: </span>
+                {formSettings.custom_instructions || event.instructions}
+              </div>
+            )}
+
+            {Array.isArray(event.attachments) && event.attachments.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2 text-left">
+                {event.attachments.map((att, idx) => (
+                  <a
+                    key={att.id || att.url || idx}
+                    href={resolveEventAssetUrl(att.url, authToken, true)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-[11px] font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline"
+                  >
+                    <span>📎</span>
+                    <span>{att.name}</span>
+                  </a>
+                ))}
               </div>
             )}
           </div>
@@ -1281,9 +1366,28 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                         </a>
                       );
                     }
+                    const safeHtml = richHtml ? sanitizeRichHtml(richHtml) : "";
                     return (
-                      <div key={f.id} className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs text-blue-800 dark:text-blue-300">
-                        ℹ {f.label}
+                      <div
+                        key={f.id}
+                        className={`p-4 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200 space-y-1.5 ${textAlign}`}
+                      >
+                        <p className="font-bold flex items-center gap-1.5">
+                          <span>ℹ</span>
+                          <span>{f.label}</span>
+                        </p>
+                        {safeHtml ? (
+                          <div
+                            className="prose prose-xs dark:prose-invert max-w-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+                            dangerouslySetInnerHTML={{ __html: safeHtml }}
+                          />
+                        ) : (
+                          f.description && (
+                            <p className="whitespace-pre-line text-blue-800 dark:text-blue-300 leading-relaxed">
+                              {f.description}
+                            </p>
+                          )
+                        )}
                       </div>
                     );
                   }

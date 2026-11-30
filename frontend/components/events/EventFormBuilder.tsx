@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   EventFormField,
   FormFieldType,
   FormFieldOption,
   EventItem,
+  EventCreateRequest,
   FormSection,
   FormSettings,
   ConditionalRule,
@@ -13,30 +14,41 @@ import {
   RepeatableConfig,
   FormLayoutMode,
   EventTemplate,
+  EventAudienceOption,
 } from "@/types/events";
+import { SemesterResponse } from "@/types/achievement";
+import { api, getStoredToken } from "@/lib/api-client";
 import { eventsApi, resolveEventAssetUrl } from "@/lib/events-api";
-import { getStoredToken } from "@/lib/api-client";
 import { EventTemplatesLibraryModal } from "@/components/events/EventTemplatesLibraryModal";
 import { DynamicStudentFormRenderer } from "@/components/events/DynamicStudentFormRenderer";
 import { FormThemeCustomizer } from "@/components/events/FormThemeCustomizer";
 import { FormImportQuestionsModal } from "@/components/events/FormImportQuestionsModal";
 import { GoogleFormsFieldCard } from "@/components/events/GoogleFormsFieldCard";
 import {
+  EventMetadataCanvasCards,
+  MetadataPanelKey,
+  UnifiedEventMetaState,
+} from "@/components/events/EventMetadataCanvasCards";
+import {
   DEFAULT_FORM_THEME,
   generateUniqueId,
+  getDefaultEventDates,
   getResolvedTheme,
   getFontFamilyCss,
   getRadiusClass,
+  localDateTimeToUtcIso,
   parseVideoEmbedUrl,
   sanitizeRichHtml,
+  utcIsoToLocalDateAndTime,
 } from "@/lib/form-utils";
 
 interface EventFormBuilderProps {
-  event: EventItem;
+  event?: EventItem | null;
+  semesters?: SemesterResponse[];
   initialFields?: EventFormField[];
   initialSections?: FormSection[];
   initialFormSettings?: FormSettings | null;
-  onSaved?: () => void;
+  onSaved?: (savedEvent?: EventItem) => void;
   onBack?: () => void;
   onSwitchEvent?: (nextEvent: EventItem) => void;
 }
@@ -64,7 +76,15 @@ function buildDefaultBlock(
   type: FormFieldType,
   sectionId: string,
   orderIndex: number,
-  totalCount: number
+  totalCount: number,
+  eventInfoContext?: {
+    title?: string;
+    venue?: string;
+    mode?: string;
+    eventStartDate?: string;
+    eventStartTime?: string;
+    instructions?: string;
+  }
 ): EventFormField {
   const newId = `field_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
   const newKey = `f_${type}_${totalCount + 1}_${Math.random().toString(36).substring(2, 4)}`;
@@ -74,6 +94,7 @@ function buildDefaultBlock(
     heading: "Untitled Heading",
     description: "Instructions for Participants",
     rich_text_block: "Important Notes & Details",
+    info_card: "Event Information & Key Details",
     image_block: "Event Visual / Poster",
     video_block: "Reference Video",
     divider: "Divider",
@@ -98,9 +119,9 @@ function buildDefaultBlock(
 
   const defaultOptions: FormFieldOption[] = CHOICE_TYPES.includes(type)
     ? [
-        { label: "Option 1", value: "option_1" },
-        { label: "Option 2", value: "option_2" },
-      ]
+      { label: "Option 1", value: "option_1" },
+      { label: "Option 2", value: "option_2" },
+    ]
     : [];
 
   let defaultRatingConfig: RatingConfig | undefined;
@@ -130,13 +151,15 @@ function buildDefaultBlock(
 
   const isLayout = LAYOUT_TYPES.includes(type);
   const valCfg: NonNullable<EventFormField["validation_config"]> = {};
+  let description = type === "description" ? "Please read all instructions carefully before submitting the form." : "";
+
   if (UPLOAD_TYPES.includes(type)) {
     valCfg.allowed_types =
       type === "pdf_upload"
         ? ["pdf"]
         : type.includes("image") || type === "gallery_upload"
-        ? ["jpg", "jpeg", "png", "webp"]
-        : ["pdf", "doc", "docx", "png", "jpg"];
+          ? ["jpg", "jpeg", "png", "webp"]
+          : ["pdf", "doc", "docx", "png", "jpg"];
     valCfg.max_size_mb = 10;
     valCfg.allow_multiple_files = type === "gallery_upload";
     valCfg.max_files = type === "gallery_upload" ? 5 : 1;
@@ -145,6 +168,24 @@ function buildDefaultBlock(
   } else if (type === "description" || type === "rich_text_block") {
     valCfg.block_style = { alignment: "left", font_size: "md", variant: "instructions" };
     valCfg.rich_html = "<p>Please read all instructions carefully before submitting the form.</p>";
+  } else if (type === "info_card") {
+    valCfg.block_style = { alignment: "left", font_size: "md", variant: "announcement" };
+    const lines = [
+      eventInfoContext?.mode ? `<p><strong>Mode:</strong> ${eventInfoContext.mode}</p>` : "",
+      eventInfoContext?.venue ? `<p><strong>Venue:</strong> ${eventInfoContext.venue}</p>` : "",
+      eventInfoContext?.eventStartDate
+        ? `<p><strong>Date:</strong> ${eventInfoContext.eventStartDate}${eventInfoContext.eventStartTime ? ` at ${eventInfoContext.eventStartTime}` : ""}</p>`
+        : "",
+      eventInfoContext?.instructions ? `<p>${eventInfoContext.instructions}</p>` : "<p>Key schedule, venue, and participant guidelines.</p>",
+    ].filter(Boolean);
+    valCfg.rich_html = lines.join("");
+    description = [
+      eventInfoContext?.mode ? `Mode: ${eventInfoContext.mode}` : "",
+      eventInfoContext?.venue ? `Venue: ${eventInfoContext.venue}` : "",
+      eventInfoContext?.eventStartDate ? `Date: ${eventInfoContext.eventStartDate}` : "",
+    ]
+      .filter(Boolean)
+      .join(" • ") || "Key schedule, venue, and participant guidelines.";
   } else if (type === "image_block") {
     valCfg.media_config = { alignment: "center", width_percent: 85, caption: "" };
   } else if (type === "video_block") {
@@ -158,7 +199,7 @@ function buildDefaultBlock(
     field_key: newKey,
     field_type: type,
     label: labelMap[type] || "Untitled Block",
-    description: type === "description" ? "Please read all instructions carefully before submitting the form." : "",
+    description,
     placeholder: "",
     required: !isLayout,
     display_order: orderIndex,
@@ -171,8 +212,98 @@ function buildDefaultBlock(
   };
 }
 
+function resolveAudienceIdFromEvent(evt?: EventItem | null): string {
+  if (!evt) return "all";
+  const audPayload = evt.audience_payload;
+  if (
+    (evt.audience_type === "custom" || evt.audience_type === "mentor_mentees") &&
+    audPayload &&
+    typeof audPayload === "object"
+  ) {
+    const mKey = String(audPayload.mentor_key || "").toLowerCase();
+    if (mKey) return `mentor_${mKey}`;
+    const hay = `${audPayload.mentor_name || ""} ${audPayload.mentor_email || ""}`.toLowerCase();
+    if (hay.includes("lekha")) return "mentor_lekha";
+    if (hay.includes("lurdhu") || hay.includes("lurdh")) return "mentor_lurdhmary";
+    if (hay.includes("priya") || hay.includes("pachai") || hay.includes("pachhai")) {
+      return "mentor_pachhaiammal_priya";
+    }
+  }
+  return "all";
+}
+
+function buildInitialMetaState(evt?: EventItem | null): UnifiedEventMetaState {
+  const defaults = getDefaultEventDates();
+  const evStart = evt?.event_start_at
+    ? utcIsoToLocalDateAndTime(evt.event_start_at, "09:00")
+    : { date: defaults.eventStartDate, time: "09:00" };
+  const evEnd = evt?.event_end_at
+    ? utcIsoToLocalDateAndTime(evt.event_end_at, "17:00")
+    : { date: defaults.eventEndDate, time: "17:00" };
+  const regStart = evt?.registration_start_at
+    ? utcIsoToLocalDateAndTime(evt.registration_start_at, "09:00")
+    : { date: defaults.regStartDate, time: "09:00" };
+  const regEnd = evt?.registration_deadline
+    ? utcIsoToLocalDateAndTime(evt.registration_deadline, "23:59")
+    : { date: defaults.regDeadlineDate, time: "23:59" };
+  const schedNotif = evt?.notification_schedule
+    ? utcIsoToLocalDateAndTime(evt.notification_schedule, "09:00")
+    : { date: "", time: "09:00" };
+
+  return {
+    title: evt?.title || "",
+    subtitle: evt?.subtitle || "",
+    shortDescription: evt?.short_description || "",
+    detailedDescription: evt?.detailed_description || "",
+    category: evt?.category || "Workshop",
+    customCategory: evt?.custom_category || "",
+    venue: evt?.venue || "",
+    mode: evt?.mode || "Offline",
+    meetingUrl: evt?.online_meeting_url || evt?.meeting_url || "",
+    eventStartDate: evStart.date,
+    eventStartTime: evStart.time,
+    eventEndDate: evEnd.date,
+    eventEndTime: evEnd.time,
+    regStartDate: regStart.date,
+    regStartTime: regStart.time,
+    regDeadlineDate: regEnd.date,
+    regDeadlineTime: regEnd.time,
+    academicYear: evt?.academic_year || "2024-2025",
+    semesterId: evt?.semester_id || "",
+    posterUrl: evt?.banner_image_url || evt?.poster_url || "",
+    galleryImages: evt?.gallery_images || [],
+    attachments: evt?.attachments || [],
+    audienceType: evt?.audience_type || "all",
+    selectedAudienceId: resolveAudienceIdFromEvent(evt),
+    contactPerson: evt?.contact_person || "",
+    contactEmail: evt?.contact_email || "",
+    contactPhone: evt?.contact_phone || "",
+    instructions: evt?.instructions || "",
+    termsConditions: evt?.terms_conditions || "",
+    registrationCapacity: evt?.registration_capacity != null ? String(evt.registration_capacity) : "",
+    allowMultipleResponses: Boolean(evt?.allow_multiple_responses),
+    allowEditSubmission: Boolean(evt?.allow_edit_submission),
+    closeAfterDeadline: evt ? evt.close_after_deadline !== false : true,
+    isRegistrationEnabled: evt ? evt.is_registration_enabled !== false : true,
+    notifyStudents: Boolean(evt?.notify_students),
+    notificationTitle: evt?.notification_title || evt?.title || "",
+    notificationMessage: evt?.notification_message || evt?.short_description || "",
+    notificationImageUrl: evt?.notification_image_url || evt?.poster_url || "",
+    notificationPriority: (evt?.notification_priority as UnifiedEventMetaState["notificationPriority"]) || "normal",
+    notificationDisplayMode:
+      evt?.notification_display_mode === "both" ? "both" : "bell_only",
+    notificationCtaLabel: evt?.notification_cta_label || "Register Now",
+    notificationTiming: evt?.notification_schedule ? "scheduled" : "with_event",
+    notificationScheduledDate: schedNotif.date,
+    notificationScheduledTime: schedNotif.time,
+    sendUpdateNotification: false,
+    updateMessage: "",
+  };
+}
+
 export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
-  event,
+  event: initialEvent = null,
+  semesters: propSemesters = [],
   initialFields = [],
   initialSections = [],
   initialFormSettings = null,
@@ -181,6 +312,126 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   onSwitchEvent,
 }) => {
   const authToken = getStoredToken();
+
+  // Persistent event identity (null while creating a new event until first save/publish)
+  const [currentEvent, setCurrentEvent] = useState<EventItem | null>(initialEvent || null);
+  const [idempotencyKey] = useState<string>(() =>
+    initialEvent ? "" : `evt_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
+  );
+  const [meta, setMeta] = useState<UnifiedEventMetaState>(() => buildInitialMetaState(initialEvent));
+  const [fetchedSemesters, setFetchedSemesters] = useState<SemesterResponse[]>([]);
+  const semesters = propSemesters && propSemesters.length > 0 ? propSemesters : fetchedSemesters;
+
+  // Audience state (All 61 students + Mentor cohorts)
+  const [audienceOptions, setAudienceOptions] = useState<EventAudienceOption[]>([]);
+  const [totalStudentCount, setTotalStudentCount] = useState<number>(61);
+  const [loadingAudience, setLoadingAudience] = useState<boolean>(true);
+
+  // Collapsible metadata canvas panels (Details open by default for new events)
+  const [openPanels, setOpenPanels] = useState<Record<MetadataPanelKey, boolean>>({
+    details: !initialEvent,
+    media: false,
+    audience: !initialEvent,
+    notifications: false,
+  });
+
+  const detailsPanelRef = useRef<HTMLDivElement | null>(null);
+  const mediaPanelRef = useRef<HTMLDivElement | null>(null);
+  const audiencePanelRef = useRef<HTMLDivElement | null>(null);
+  const notificationsPanelRef = useRef<HTMLDivElement | null>(null);
+  const titleInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (propSemesters && propSemesters.length > 0) return;
+    let active = true;
+    api
+      .getSemesters()
+      .then((res) => {
+        if (active && res && Array.isArray(res)) setFetchedSemesters(res);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [propSemesters]);
+
+  useEffect(() => {
+    let active = true;
+    eventsApi
+      .getAudienceOptions()
+      .then((res) => {
+        if (!active) return;
+        if (res && Array.isArray(res.options) && res.options.length > 0) {
+          setAudienceOptions(res.options);
+          setTotalStudentCount(res.total_students ?? 61);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingAudience(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const effectiveAudienceOptions: EventAudienceOption[] = useMemo(() => {
+    if (audienceOptions.length > 0) return audienceOptions;
+    return [
+      {
+        id: "all",
+        audience_type: "all",
+        mentor_key: "all",
+        title: `All ${totalStudentCount} Students`,
+        subtitle: "Complete CCE Cohort",
+        description: `Targets all ${totalStudentCount} enrolled CCE students across every mentor.`,
+        student_count: totalStudentCount,
+        audience_payload: null,
+      },
+      {
+        id: "mentor_lekha",
+        audience_type: "custom",
+        mentor_key: "lekha",
+        mentor_name: "P. LEKHA",
+        title: "Lekha Mentees",
+        subtitle: "Loading mentor allocation...",
+        description: "Students allocated under mentor Lekha.",
+        student_count: 0,
+        audience_payload: { mode: "mentor_mentees", mentor_key: "lekha", mentor_name: "P. LEKHA" },
+      },
+      {
+        id: "mentor_lurdhmary",
+        audience_type: "custom",
+        mentor_key: "lurdhmary",
+        mentor_name: "LURDHUMARY J",
+        title: "Lurdhmary Mentees",
+        subtitle: "Loading mentor allocation...",
+        description: "Students allocated under mentor Lurdhmary.",
+        student_count: 0,
+        audience_payload: { mode: "mentor_mentees", mentor_key: "lurdhmary", mentor_name: "LURDHUMARY J" },
+      },
+      {
+        id: "mentor_pachhaiammal_priya",
+        audience_type: "custom",
+        mentor_key: "pachhaiammal_priya",
+        mentor_name: "Dr. Pachaiammal Alias Priya",
+        title: "Pachhaiammal Priya Mentees",
+        subtitle: "Loading mentor allocation...",
+        description: "Students allocated under mentor Pachhaiammal Priya.",
+        student_count: 0,
+        audience_payload: { mode: "mentor_mentees", mentor_key: "pachhaiammal_priya", mentor_name: "Dr. Pachaiammal Alias Priya" },
+      },
+    ];
+  }, [audienceOptions, totalStudentCount]);
+
+  const selectedAudienceOption = useMemo(() => {
+    return effectiveAudienceOptions.find((o) => o.id === meta.selectedAudienceId) || effectiveAudienceOptions[0];
+  }, [effectiveAudienceOptions, meta.selectedAudienceId]);
+
+  const recipientCount =
+    loadingAudience && audienceOptions.length === 0
+      ? "..."
+      : selectedAudienceOption?.student_count ?? totalStudentCount;
 
   // Sections state
   const [sections, setSections] = useState<FormSection[]>(() => {
@@ -233,10 +484,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     custom_instructions: initialFormSettings?.custom_instructions ?? "",
     submit_button_label: initialFormSettings?.submit_button_label ?? "Submit Registration",
     success_message: initialFormSettings?.success_message ?? "",
-    allow_multiple_responses: initialFormSettings?.allow_multiple_responses ?? Boolean(event.allow_multiple_responses),
-    allow_edit_submission: initialFormSettings?.allow_edit_submission ?? Boolean(event.allow_edit_submission),
-    allow_resubmission: initialFormSettings?.allow_resubmission ?? Boolean(event.allow_edit_submission),
-    registration_capacity: initialFormSettings?.registration_capacity ?? event.registration_capacity ?? null,
+    allow_multiple_responses: initialFormSettings?.allow_multiple_responses ?? Boolean(initialEvent?.allow_multiple_responses),
+    allow_edit_submission: initialFormSettings?.allow_edit_submission ?? Boolean(initialEvent?.allow_edit_submission),
+    allow_resubmission: initialFormSettings?.allow_resubmission ?? Boolean(initialEvent?.allow_edit_submission),
+    registration_capacity: initialFormSettings?.registration_capacity ?? initialEvent?.registration_capacity ?? null,
     submission_deadline: initialFormSettings?.submission_deadline ?? "",
     show_progress_indicator: initialFormSettings?.show_progress_indicator !== false,
     show_section_navigation: initialFormSettings?.show_section_navigation !== false,
@@ -248,8 +499,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   const [activeSectionId, setActiveSectionId] = useState<string>(sections[0]?.id || "sec_default");
   const [selectedFieldId, setSelectedFieldId] = useState<string | null>(fields[0]?.id || null);
-  const [layoutMode, setLayoutMode] = useState<FormLayoutMode>(event.form_layout_mode || "single_page");
-  const [eventStatus, setEventStatus] = useState<string>(event.status);
+  const [layoutMode, setLayoutMode] = useState<FormLayoutMode>(initialEvent?.form_layout_mode || "single_page");
+  const [eventStatus, setEventStatus] = useState<string>(initialEvent?.status || "draft");
+  const [isDirty, setIsDirty] = useState<boolean>(!initialEvent);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
 
   // Overlays / Drawers / Modes
   const [viewMode, setViewMode] = useState<"editor" | "preview">("editor");
@@ -265,7 +518,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   // Template saving state
   const [tplName, setTplName] = useState<string>("");
-  const [tplCategory, setTplCategory] = useState<string>(event.category || "Workshop");
+  const [tplCategory, setTplCategory] = useState<string>(initialEvent?.category || "Workshop");
   const [tplPurpose, setTplPurpose] = useState<string>("");
   const [tplDescription, setTplDescription] = useState<string>("");
   const [savingTemplate, setSavingTemplate] = useState<boolean>(false);
@@ -279,7 +532,29 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   const theme = useMemo(() => getResolvedTheme(formSettings.theme), [formSettings.theme]);
 
-  // Detect invalid destination IDs, circular loops, and invalid video URLs before saving
+  const updateMeta = (patch: Partial<UnifiedEventMetaState>) => {
+    setMeta((prev) => ({ ...prev, ...patch }));
+    setIsDirty(true);
+  };
+
+  const togglePanel = (panel: MetadataPanelKey) => {
+    setOpenPanels((prev) => ({ ...prev, [panel]: !prev[panel] }));
+  };
+
+  const focusPanel = (panel: MetadataPanelKey) => {
+    setOpenPanels((prev) => ({ ...prev, [panel]: true }));
+    const refMap: Record<MetadataPanelKey, React.RefObject<HTMLDivElement | null>> = {
+      details: detailsPanelRef,
+      media: mediaPanelRef,
+      audience: audiencePanelRef,
+      notifications: notificationsPanelRef,
+    };
+    setTimeout(() => {
+      refMap[panel]?.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  };
+
+  // Detect invalid destination IDs or circular loops before saving
   const navigationWarnings = useMemo(() => {
     const warnings: string[] = [];
     const validIds = new Set(sections.map((s) => s.id));
@@ -338,9 +613,17 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   const insertBlockAtCursor = (type: FormFieldType) => {
     setSaveSuccess(null);
     setErrorMessage(null);
+    setIsDirty(true);
     const selected = fields.find((f) => f.id === selectedFieldId);
     const targetSecId = selected?.section_id || activeSectionId || sections[0]?.id || "sec_default";
-    const newBlock = buildDefaultBlock(type, targetSecId, fields.length, fields.length);
+    const newBlock = buildDefaultBlock(type, targetSecId, fields.length, fields.length, {
+      title: meta.title,
+      venue: meta.venue,
+      mode: meta.mode,
+      eventStartDate: meta.eventStartDate,
+      eventStartTime: meta.eventStartTime,
+      instructions: meta.instructions,
+    });
 
     setFields((prev) => {
       const next = [...prev];
@@ -368,6 +651,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   // Import selected blocks right at the cursor position
   const handleImportBlocks = (imported: EventFormField[]) => {
+    setIsDirty(true);
     const selected = fields.find((f) => f.id === selectedFieldId);
     const targetSecId = selected?.section_id || activeSectionId || sections[0]?.id || "sec_default";
     const cloned = imported.map((f, i) => ({
@@ -389,6 +673,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleUpdateField = (id: string, patch: Partial<EventFormField>) => {
+    setIsDirty(true);
     setFields((prev) => prev.map((f) => (f.id === id ? { ...f, ...patch } : f)));
   };
 
@@ -416,6 +701,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleDuplicateField = (field: EventFormField) => {
+    setIsDirty(true);
     const newId = generateUniqueId("field");
     const dup: EventFormField = {
       ...JSON.parse(JSON.stringify(field)),
@@ -434,6 +720,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleDeleteField = (id: string) => {
+    setIsDirty(true);
     setFields((prev) => {
       const next = prev.filter((f) => f.id !== id).map((f, i) => ({ ...f, display_order: i }));
       if (selectedFieldId === id) setSelectedFieldId(next[0]?.id || null);
@@ -442,6 +729,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleMoveField = (id: string, direction: "up" | "down") => {
+    setIsDirty(true);
     setFields((prev) => {
       const idx = prev.findIndex((f) => f.id === id);
       if (idx === -1) return prev;
@@ -449,7 +737,6 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       if (targetIdx < 0 || targetIdx >= prev.length) return prev;
       const copy = [...prev];
       [copy[idx], copy[targetIdx]] = [copy[targetIdx], copy[idx]];
-      // Adopt neighbor's section so moving up/down naturally traverses sections
       copy[targetIdx] = { ...copy[targetIdx], section_id: prev[targetIdx].section_id };
       return copy.map((f, i) => ({ ...f, display_order: i }));
     });
@@ -457,6 +744,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   // Sections
   const handleAddSection = () => {
+    setIsDirty(true);
     const selected = fields.find((f) => f.id === selectedFieldId);
     const curSecId = selected?.section_id || activeSectionId;
     const curIdx = sections.findIndex((s) => s.id === curSecId);
@@ -482,10 +770,12 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleUpdateSection = (secId: string, patch: Partial<FormSection>) => {
+    setIsDirty(true);
     setSections((prev) => prev.map((s) => (s.id === secId ? { ...s, ...patch } : s)));
   };
 
   const handleMoveSection = (secId: string, direction: "up" | "down") => {
+    setIsDirty(true);
     setSections((prev) => {
       const idx = prev.findIndex((s) => s.id === secId);
       if (idx === -1) return prev;
@@ -498,6 +788,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleDuplicateSection = (secId: string) => {
+    setIsDirty(true);
     const src = sections.find((s) => s.id === secId);
     if (!src) return;
     const newSecId = `sec_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
@@ -524,18 +815,18 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       setErrorMessage("A form must have at least one section.");
       return;
     }
+    setIsDirty(true);
     const remaining = sections.filter((s) => s.id !== secId).map((s, i) => ({ ...s, order: i }));
     const fallbackId = remaining[0].id;
     setSections(remaining);
-    setFields((prev) =>
-      prev.map((f) => (f.section_id === secId ? { ...f, section_id: fallbackId } : f))
-    );
+    setFields((prev) => prev.map((f) => (f.section_id === secId ? { ...f, section_id: fallbackId } : f)));
     if (activeSectionId === secId) setActiveSectionId(fallbackId);
   };
 
   // Drag and Drop
   const handleDropOnField = (targetFieldId: string, targetSectionId: string) => {
     if (!draggedFieldId || draggedFieldId === targetFieldId) return;
+    setIsDirty(true);
     setFields((prev) => {
       const copy = [...prev];
       const fromIdx = copy.findIndex((f) => f.id === draggedFieldId);
@@ -551,6 +842,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   const handleDropToSectionEnd = (targetSectionId: string) => {
     if (!draggedFieldId) return;
+    setIsDirty(true);
     setFields((prev) => {
       const copy = [...prev];
       const fromIdx = copy.findIndex((f) => f.id === draggedFieldId);
@@ -566,6 +858,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   // Template / Scratch Handlers
   const applyTemplateNow = (tpl: EventTemplate) => {
+    setIsDirty(true);
     const nextSections =
       tpl.sections_config && tpl.sections_config.length > 0
         ? tpl.sections_config
@@ -581,11 +874,21 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     setSections(nextSections);
     setFields(nextFields);
     setLayoutMode(tpl.form_layout_mode || "multi_step");
+    if (!currentEvent && !meta.title.trim()) {
+      updateMeta({
+        title: tpl.default_title || tpl.name,
+        subtitle: tpl.default_subtitle || tpl.description || "",
+        shortDescription: tpl.description || "",
+        detailedDescription: tpl.purpose || "",
+        category: tpl.category || "Workshop",
+        mode: tpl.default_mode || meta.mode,
+      });
+    }
     setActiveSectionId(fallbackSecId);
     setSelectedFieldId(nextFields[0]?.id || null);
     setPendingTemplate(null);
     setShowTemplatesModal(false);
-    setSaveSuccess(`Loaded "${tpl.name}" template. Click Save Draft or Publish Form to apply.`);
+    setSaveSuccess(`Loaded "${tpl.name}" template. Review and click Save Draft or Publish Event.`);
   };
 
   const handleLoadTemplate = (tpl: EventTemplate) => {
@@ -598,6 +901,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const handleResetScratch = () => {
+    setIsDirty(true);
     const blankSecId = `sec_${Date.now()}`;
     const firstQ = buildDefaultBlock("text", blankSecId, 0, 0);
     setSections([{ id: blankSecId, title: "Section 1", description: "", order: 0 }]);
@@ -605,7 +909,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     setActiveSectionId(blankSecId);
     setSelectedFieldId(firstQ.id);
     setConfirmScratch(false);
-    setSaveSuccess("Started a fresh blank form.");
+    setSaveSuccess("Started a fresh blank form canvas.");
   };
 
   const handleSaveAsCustomTemplate = async (e: React.FormEvent) => {
@@ -617,7 +921,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       await eventsApi.saveCustomTemplate({
         name: tplName.trim(),
         category: tplCategory || "Workshop",
-        purpose: tplPurpose.trim() || `Template from ${event.title}`,
+        purpose: tplPurpose.trim() || `Template from ${meta.title || "CCE Event"}`,
         description: tplDescription.trim() || `${sections.length} sections, ${fields.length} blocks`,
         form_layout_mode: layoutMode,
         sections_config: sections,
@@ -627,7 +931,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       setTplName("");
       setTplPurpose("");
       setTplDescription("");
-      setSaveSuccess(`Saved custom template "${tplName.trim()}"!`);
+      setSaveSuccess(`Saved custom CCE Forms template "${tplName.trim()}"!`);
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : "Failed to save template.");
     } finally {
@@ -635,18 +939,55 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     }
   };
 
-  // Validate all content blocks (video URLs, cycles, non-empty) & prepare payload
-  const validateAndSaveForm = async (): Promise<boolean> => {
+  // Unified Save: Validates Event Metadata + Form Blocks + Theme + Audience + Notifications
+  const validateAndSaveAll = async (): Promise<EventItem | null> => {
+    if (!meta.title.trim()) {
+      setErrorMessage("Please enter an Event Title in the header card.");
+      setTimeout(() => titleInputRef.current?.focus(), 50);
+      return null;
+    }
+    if (!meta.eventStartDate || !meta.eventEndDate || !meta.regStartDate || !meta.regDeadlineDate) {
+      setErrorMessage("Please complete Event Schedule and Registration dates.");
+      focusPanel("details");
+      return null;
+    }
+
+    const eventStartAt = localDateTimeToUtcIso(meta.eventStartDate, meta.eventStartTime);
+    const eventEndAt = localDateTimeToUtcIso(meta.eventEndDate, meta.eventEndTime);
+    const regStartAt = localDateTimeToUtcIso(meta.regStartDate, meta.regStartTime);
+    const regDeadlineAt = localDateTimeToUtcIso(meta.regDeadlineDate, meta.regDeadlineTime);
+
+    if (Date.parse(eventEndAt) < Date.parse(eventStartAt)) {
+      setErrorMessage("Event end date/time cannot be earlier than event start date/time.");
+      focusPanel("details");
+      return null;
+    }
+    if (Date.parse(regDeadlineAt) < Date.parse(regStartAt)) {
+      setErrorMessage("Registration deadline cannot be earlier than registration start date/time.");
+      focusPanel("details");
+      return null;
+    }
+    if (meta.mode !== "Offline" && meta.meetingUrl.trim() && !/^https?:\/\//i.test(meta.meetingUrl.trim())) {
+      setErrorMessage("Online meeting link must start with http:// or https://.");
+      focusPanel("details");
+      return null;
+    }
+    if (meta.notifyStudents && meta.notificationTiming === "scheduled" && !meta.notificationScheduledDate) {
+      setErrorMessage("Please choose a scheduled date for the student notification.");
+      focusPanel("notifications");
+      return null;
+    }
+
     if (fields.length === 0) {
       setErrorMessage("Add at least one block or question before saving.");
-      return false;
+      return null;
     }
     if (navigationWarnings.length > 0) {
       setErrorMessage(navigationWarnings[0]);
-      return false;
+      return null;
     }
 
-    // Validate video URLs and sanitize rich HTML before saving
+    // Prepare and validate form blocks
     const preparedFields: EventFormField[] = [];
     for (let i = 0; i < fields.length; i++) {
       const f = { ...fields[i], display_order: i };
@@ -657,19 +998,19 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
         if (!vidUrl) {
           setErrorMessage(`Video block "${f.label}" requires a valid YouTube, Vimeo, or Google Drive URL.`);
           setSelectedFieldId(f.id);
-          return false;
+          return null;
         }
         const parsed = parseVideoEmbedUrl(vidUrl);
         if (!parsed.valid) {
           setErrorMessage(`Video block "${f.label}": ${parsed.error}`);
           setSelectedFieldId(f.id);
-          return false;
+          return null;
         }
         vCfg.media_config = { ...(vCfg.media_config || {}), video_url: vidUrl, embed_url: parsed.embedUrl };
         f.default_value = parsed.embedUrl;
       }
 
-      if ((f.field_type === "description" || f.field_type === "rich_text_block") && vCfg.rich_html) {
+      if (["description", "rich_text_block", "info_card"].includes(f.field_type) && vCfg.rich_html) {
         vCfg.rich_html = sanitizeRichHtml(vCfg.rich_html);
       }
       if (f.help_text !== undefined) {
@@ -682,15 +1023,98 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     const hasBranching =
       sections.some((s) => Boolean(s.after_section_action && s.after_section_action !== "__next__") || Boolean(s.navigation_rules?.length)) ||
       preparedFields.some((f) => Boolean(f.validation_config?.go_to_section_on_answer));
-    const effectiveLayout: FormLayoutMode = sections.length > 1 && (hasBranching || layoutMode === "multi_step") ? "multi_step" : layoutMode;
+    const effectiveLayout: FormLayoutMode =
+      sections.length > 1 && (hasBranching || layoutMode === "multi_step") ? "multi_step" : layoutMode;
 
-    if (effectiveLayout !== event.form_layout_mode) {
-      await eventsApi.updateEvent(event.id, { form_layout_mode: effectiveLayout });
-      setLayoutMode(effectiveLayout);
+    const chosenAudienceType: "all" | "custom" = selectedAudienceOption?.id === "all" ? "all" : "custom";
+    const audiencePayload =
+      chosenAudienceType === "all"
+        ? null
+        : selectedAudienceOption?.audience_payload || {
+            mode: "mentor_mentees",
+            mentor_key: selectedAudienceOption?.mentor_key,
+            mentor_name: selectedAudienceOption?.mentor_name,
+          };
+
+    const capNum = meta.registrationCapacity.trim() ? parseInt(meta.registrationCapacity.trim(), 10) : null;
+
+    const eventPayload: EventCreateRequest = {
+      title: meta.title.trim(),
+      subtitle: meta.subtitle.trim() || undefined,
+      category: meta.category === "Other" && meta.customCategory.trim() ? meta.customCategory.trim() : meta.category,
+      custom_category: meta.customCategory.trim() || undefined,
+      short_description: meta.shortDescription.trim() || undefined,
+      detailed_description: meta.detailedDescription.trim() || undefined,
+      venue: meta.venue.trim() || undefined,
+      mode: meta.mode,
+      meeting_url: meta.mode !== "Offline" ? meta.meetingUrl.trim() || undefined : undefined,
+      online_meeting_url: meta.mode !== "Offline" ? meta.meetingUrl.trim() || undefined : undefined,
+      event_start_at: eventStartAt,
+      event_end_at: eventEndAt,
+      registration_start_at: regStartAt,
+      registration_deadline: regDeadlineAt,
+      academic_year: meta.academicYear,
+      semester_id: meta.semesterId || undefined,
+      poster_url: meta.posterUrl || undefined,
+      banner_image_url: meta.posterUrl || undefined,
+      gallery_images: meta.galleryImages.length > 0 ? meta.galleryImages : undefined,
+      attachments: meta.attachments.length > 0 ? meta.attachments : undefined,
+      audience_type: chosenAudienceType,
+      audience_payload: audiencePayload,
+      contact_person: meta.contactPerson.trim() || undefined,
+      contact_email: meta.contactEmail.trim() || undefined,
+      contact_phone: meta.contactPhone.trim() || undefined,
+      instructions: meta.instructions.trim() || undefined,
+      terms_conditions: meta.termsConditions.trim() || undefined,
+      form_layout_mode: effectiveLayout,
+      registration_capacity: capNum,
+      allow_multiple_responses: meta.allowMultipleResponses,
+      allow_edit_submission: meta.allowEditSubmission,
+      close_after_deadline: meta.closeAfterDeadline,
+      is_registration_enabled: meta.isRegistrationEnabled,
+      notify_students: meta.notifyStudents,
+      notification_title: meta.notificationTitle.trim() || meta.title.trim(),
+      notification_message:
+        meta.notificationMessage.trim() ||
+        meta.shortDescription.trim() ||
+        `Registration is now open for ${meta.title.trim()}.`,
+      notification_image_url: meta.notificationImageUrl.trim() || meta.posterUrl || undefined,
+      notification_priority: meta.notificationPriority,
+      notification_display_mode: meta.notificationDisplayMode,
+      notification_cta_label: meta.notificationCtaLabel.trim() || "Register Now",
+      notification_schedule:
+        meta.notificationTiming === "scheduled" && meta.notificationScheduledDate
+          ? localDateTimeToUtcIso(meta.notificationScheduledDate, meta.notificationScheduledTime)
+          : undefined,
+      send_update_notification: Boolean(currentEvent && meta.sendUpdateNotification),
+      update_message: currentEvent && meta.sendUpdateNotification ? meta.updateMessage.trim() : undefined,
+      idempotency_key: !currentEvent && idempotencyKey ? idempotencyKey : undefined,
+    };
+
+    let savedEvt: EventItem;
+    if (currentEvent) {
+      savedEvt = await eventsApi.updateEvent(currentEvent.id, eventPayload);
+    } else {
+      savedEvt = await eventsApi.createEvent(eventPayload);
     }
 
-    await eventsApi.saveEventForm(event.id, preparedFields, sections, formSettings);
-    return true;
+    await eventsApi.saveEventForm(savedEvt.id, preparedFields, sections, {
+      ...formSettings,
+      allow_multiple_responses: meta.allowMultipleResponses,
+      allow_edit_submission: meta.allowEditSubmission,
+      registration_capacity: capNum,
+    });
+
+    const refreshed = await eventsApi.getEvent(savedEvt.id).catch(() => savedEvt);
+    setCurrentEvent(refreshed);
+    setLayoutMode(effectiveLayout);
+    setEventStatus(refreshed.status);
+    setIsDirty(false);
+    setLastSavedAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+    if (meta.sendUpdateNotification) {
+      setMeta((m) => ({ ...m, sendUpdateNotification: false, updateMessage: "" }));
+    }
+    return refreshed;
   };
 
   const handleSaveDraft = async () => {
@@ -698,13 +1122,13 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     setErrorMessage(null);
     setSaveSuccess(null);
     try {
-      const ok = await validateAndSaveForm();
-      if (ok) {
-        setSaveSuccess("Form design, content blocks, theme & logic saved successfully!");
-        if (onSaved) onSaved();
+      const saved = await validateAndSaveAll();
+      if (saved) {
+        setSaveSuccess("Event details, CCE Forms blocks, theme & settings saved!");
+        onSaved?.(saved);
       }
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : "Failed to save form changes.");
+      setErrorMessage(err instanceof Error ? err.message : "Failed to save event draft.");
     } finally {
       setIsSaving(false);
     }
@@ -715,15 +1139,22 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     setErrorMessage(null);
     setSaveSuccess(null);
     try {
-      const ok = await validateAndSaveForm();
-      if (!ok) return;
-      const pubRes = await eventsApi.publishEvent(event.id);
-      if (pubRes?.event?.status) setEventStatus(pubRes.event.status);
-      else setEventStatus("published");
-      setSaveSuccess("Form saved and published live to target students!");
-      if (onSaved) onSaved();
+      const saved = await validateAndSaveAll();
+      if (!saved) return;
+      const pubRes = await eventsApi.publishEvent(saved.id);
+      const publishedEvt = pubRes?.event || saved;
+      setCurrentEvent(publishedEvt);
+      setEventStatus(publishedEvt.status || "published");
+      setIsDirty(false);
+      setLastSavedAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+      setSaveSuccess(
+        meta.notifyStudents
+          ? "Event & CCE Forms published live! Student in-app notifications dispatched."
+          : "Event & CCE Forms published live to target students!"
+      );
+      onSaved?.(publishedEvt);
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : "Failed to publish form.");
+      setErrorMessage(err instanceof Error ? err.message : "Failed to publish event.");
     } finally {
       setIsPublishing(false);
     }
@@ -733,16 +1164,16 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     setIsDuplicating(true);
     setErrorMessage(null);
     try {
-      const ok = await validateAndSaveForm();
-      if (!ok) return;
-      const res = await eventsApi.duplicateEvent(event.id);
-      setSaveSuccess(res?.message || "Form & event duplicated as a new draft!");
-      if (onSaved) onSaved();
+      const saved = await validateAndSaveAll();
+      if (!saved) return;
+      const res = await eventsApi.duplicateEvent(saved.id);
+      setSaveSuccess(res?.message || "Event & form duplicated as a new draft!");
+      onSaved?.(saved);
       if (res?.event && onSwitchEvent) {
         onSwitchEvent(res.event);
       }
     } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : "Failed to duplicate form.");
+      setErrorMessage(err instanceof Error ? err.message : "Failed to duplicate event.");
     } finally {
       setIsDuplicating(false);
     }
@@ -750,21 +1181,75 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
   const radiusCls = getRadiusClass(theme.corner_radius);
 
-  // Floating Google Forms 6-icon right toolbar items (+ Quick Text Block)
+  // Build live preview EventItem snapshot from unified state
+  const previewEventSnapshot: EventItem = useMemo(
+    () => ({
+      ...(currentEvent || {
+        id: "preview_new_event",
+        status: "draft",
+        created_by: "",
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      }),
+      title: meta.title || "Untitled CCE Event",
+      subtitle: meta.subtitle,
+      category: meta.category === "Other" && meta.customCategory ? meta.customCategory : meta.category,
+      custom_category: meta.customCategory,
+      short_description: meta.shortDescription,
+      detailed_description: meta.detailedDescription,
+      venue: meta.venue,
+      mode: meta.mode,
+      meeting_url: meta.meetingUrl,
+      online_meeting_url: meta.meetingUrl,
+      poster_url: meta.posterUrl,
+      banner_image_url: meta.posterUrl,
+      attachments: meta.attachments,
+      gallery_images: meta.galleryImages,
+      contact_person: meta.contactPerson,
+      contact_email: meta.contactEmail,
+      contact_phone: meta.contactPhone,
+      instructions: meta.instructions,
+      terms_conditions: meta.termsConditions,
+      event_start_at: meta.eventStartDate
+        ? localDateTimeToUtcIso(meta.eventStartDate, meta.eventStartTime)
+        : new Date().toISOString(),
+      event_end_at: meta.eventEndDate
+        ? localDateTimeToUtcIso(meta.eventEndDate, meta.eventEndTime)
+        : new Date().toISOString(),
+      registration_start_at: meta.regStartDate
+        ? localDateTimeToUtcIso(meta.regStartDate, meta.regStartTime)
+        : new Date().toISOString(),
+      registration_deadline: meta.regDeadlineDate
+        ? localDateTimeToUtcIso(meta.regDeadlineDate, meta.regDeadlineTime)
+        : new Date().toISOString(),
+      allow_multiple_responses: meta.allowMultipleResponses,
+      allow_edit_submission: meta.allowEditSubmission,
+      close_after_deadline: meta.closeAfterDeadline,
+      is_registration_enabled: meta.isRegistrationEnabled,
+      form_layout_mode: layoutMode,
+      registration_capacity: meta.registrationCapacity ? Number(meta.registrationCapacity) : null,
+    }),
+    [currentEvent, meta, layoutMode]
+  );
+
+  // Floating 8-icon CCE Forms insert toolbar
   const floatingTools: Array<{ icon: string; label: string; action: () => void }> = [
     { icon: "⊕", label: "Add Question", action: () => insertBlockAtCursor("radio") },
     { icon: "📥", label: "Import Questions", action: () => setShowImportModal(true) },
-    { icon: "Tᴛ", label: "Add Title Block", action: () => insertBlockAtCursor("title_block") },
-    { icon: "¶", label: "Add Description / Text Block", action: () => insertBlockAtCursor("description") },
-    { icon: "🖼", label: "Add Image Block", action: () => insertBlockAtCursor("image_block") },
-    { icon: "▶", label: "Add Video Block", action: () => insertBlockAtCursor("video_block") },
-    { icon: "▭", label: "Add Section / Page", action: handleAddSection },
+    { icon: "Tᴛ", label: "Add Title", action: () => insertBlockAtCursor("title_block") },
+    { icon: "¶", label: "Add Description / Text", action: () => insertBlockAtCursor("description") },
+    { icon: "🖼", label: "Add Image", action: () => insertBlockAtCursor("image_block") },
+    { icon: "▶", label: "Add Video", action: () => insertBlockAtCursor("video_block") },
+    { icon: "▭", label: "Add Section", action: handleAddSection },
+    { icon: "ℹ", label: "Add Event Information Block", action: () => insertBlockAtCursor("info_card") },
   ];
+
+  const resolvedHeroBanner = theme.banner_image_url || meta.posterUrl;
 
   return (
     <div className="space-y-4">
       {/* ===================================================================== */}
-      {/* GOOGLE FORMS TOP STICKY HEADER BAR                                    */}
+      {/* CCE FORMS UNIFIED TOP STICKY HEADER BAR                               */}
       {/* ===================================================================== */}
       <div className="sticky top-2 z-30 rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white/95 dark:bg-[#181818]/95 backdrop-blur-md px-4 py-3 shadow-md flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -772,10 +1257,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-600 dark:text-slate-300 cursor-pointer shrink-0"
-              title="Back to Events List"
+              className="px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer shrink-0 border border-slate-200 dark:border-[#333]"
+              title="Close & Return to Events"
             >
-              ←
+              ← Exit
             </button>
           )}
           <div
@@ -785,22 +1270,50 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             ☰
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] truncate">
-                {formSettings.form_title || event.title}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200">
+                CCE Forms
+              </span>
+              <h2
+                onClick={() => titleInputRef.current?.focus()}
+                className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] truncate cursor-pointer max-w-[240px] sm:max-w-[320px]"
+                title={meta.title || "Untitled Event"}
+              >
+                {meta.title.trim() || "Untitled Event"}
               </h2>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${
-                  eventStatus === "published"
-                    ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300"
-                    : "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
-                }`}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${eventStatus === "published"
+                  ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300"
+                  : "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
+                  }`}
               >
-                {eventStatus}
+                {currentEvent ? eventStatus : "New Draft"}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3]">
-              {sections.length} Section{sections.length > 1 ? "s" : ""} • {fields.length} Block{fields.length !== 1 ? "s" : ""}
+            <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] flex items-center gap-2">
+              <span>
+                {sections.length} Section{sections.length > 1 ? "s" : ""} • {fields.length} Block{fields.length !== 1 ? "s" : ""}
+              </span>
+              <span>•</span>
+              <span
+                className={
+                  isSaving || isPublishing
+                    ? "text-blue-600 dark:text-[#5DD62C] font-semibold"
+                    : isDirty
+                    ? "text-amber-600 dark:text-amber-400 font-semibold"
+                    : "text-emerald-600 dark:text-[#5DD62C] font-semibold"
+                }
+              >
+                {isSaving
+                  ? "Saving draft..."
+                  : isPublishing
+                  ? "Publishing..."
+                  : isDirty
+                  ? "Unsaved changes"
+                  : lastSavedAt
+                  ? `Saved at ${lastSavedAt}`
+                  : "All changes synced"}
+              </span>
             </p>
           </div>
         </div>
@@ -811,18 +1324,19 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             type="button"
             onClick={() => setShowThemeDrawer(true)}
             className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] hover:bg-slate-100 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+            title="Customize CCE Forms Theme & Settings"
           >
-            🎨 Customize Theme
+            🎨 Theme
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
-              viewMode === "preview"
-                ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/15 text-blue-700 dark:text-[#5DD62C]"
-                : "border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-slate-700 dark:text-slate-200"
-            }`}
+            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${viewMode === "preview"
+              ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/15 text-blue-700 dark:text-[#5DD62C]"
+              : "border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-slate-700 dark:text-slate-200"
+              }`}
+            title="Open CCE Forms Preview"
           >
             {viewMode === "preview" ? "🛠 Back to Editor" : "👁 Preview"}
           </button>
@@ -831,7 +1345,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             type="button"
             onClick={() => setShowTemplatesModal(true)}
             className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
-            title="Load Starter or Custom Template"
+            title="Choose from CCE Forms Templates"
           >
             📚 Templates
           </button>
@@ -839,15 +1353,15 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           <button
             type="button"
             onClick={() => {
-              setTplName(`${event.title} Template`);
-              setTplCategory(event.category || "Workshop");
+              setTplName(`${meta.title || "Event"} Template`);
+              setTplCategory(meta.category || "Workshop");
               setShowSaveTemplateModal(true);
             }}
             disabled={fields.length === 0}
             className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-40"
-            title="Save Form as Reusable Template"
+            title="Save Current Form as Reusable Template"
           >
-            ⭐ Template
+            ⭐ Save Tpl
           </button>
 
           <button
@@ -855,7 +1369,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             onClick={handleDuplicateEvent}
             disabled={isDuplicating}
             className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer disabled:opacity-50"
-            title="Save and Duplicate Entire Form as New Draft"
+            title="Save & Duplicate Entire Event & Form"
           >
             {isDuplicating ? "Cloning..." : "📑 Duplicate"}
           </button>
@@ -864,7 +1378,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             type="button"
             onClick={() => setConfirmScratch(true)}
             className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
-            title="Clear Canvas & Start Blank"
+            title="Reset Form Blocks"
           >
             ✨ Clear
           </button>
@@ -885,12 +1399,16 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             style={{ backgroundColor: theme.theme_color }}
             className="px-4 py-1.5 rounded-xl text-white text-xs font-bold shadow-xs hover:opacity-90 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
           >
-            {isPublishing ? "Publishing..." : eventStatus === "published" ? "✓ Update Published" : "🚀 Publish Form"}
+            {isPublishing
+              ? "Publishing..."
+              : eventStatus === "published" && currentEvent
+              ? "✓ Update Published"
+              : "🚀 Publish Event"}
           </button>
         </div>
       </div>
 
-      {/* Inline Warnings & Banners */}
+      {/* Inline Warnings & Feedback Banners */}
       {navigationWarnings.length > 0 && (
         <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
           <p className="font-bold">⚠️ Branching Navigation Warning</p>
@@ -903,13 +1421,21 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       {pendingTemplate && (
         <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
           <span>
-            Replace canvas with <strong>&ldquo;{pendingTemplate.name}&rdquo;</strong> template?
+            Replace canvas blocks with <strong>&ldquo;{pendingTemplate.name}&rdquo;</strong> CCE Forms template?
           </span>
           <div className="flex gap-2">
-            <button type="button" onClick={() => setPendingTemplate(null)} className="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold cursor-pointer">
+            <button
+              type="button"
+              onClick={() => setPendingTemplate(null)}
+              className="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold cursor-pointer"
+            >
               Cancel
             </button>
-            <button type="button" onClick={() => applyTemplateNow(pendingTemplate)} className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-semibold cursor-pointer">
+            <button
+              type="button"
+              onClick={() => applyTemplateNow(pendingTemplate)}
+              className="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-semibold cursor-pointer"
+            >
               Confirm Load
             </button>
           </div>
@@ -918,13 +1444,21 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
       {confirmScratch && (
         <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
-          <span>Clear current blocks and start a blank form?</span>
+          <span>Clear current form blocks and start fresh? (Event metadata stays intact)</span>
           <div className="flex gap-2">
-            <button type="button" onClick={() => setConfirmScratch(false)} className="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold cursor-pointer">
+            <button
+              type="button"
+              onClick={() => setConfirmScratch(false)}
+              className="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold cursor-pointer"
+            >
               Cancel
             </button>
-            <button type="button" onClick={handleResetScratch} className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold cursor-pointer">
-              Reset Blank
+            <button
+              type="button"
+              onClick={handleResetScratch}
+              className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold cursor-pointer"
+            >
+              Reset Blocks
             </button>
           </div>
         </div>
@@ -933,30 +1467,37 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       {saveSuccess && (
         <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 font-semibold flex items-center justify-between">
           <span>✓ {saveSuccess}</span>
-          <button type="button" onClick={() => setSaveSuccess(null)} className="cursor-pointer">×</button>
+          <button type="button" onClick={() => setSaveSuccess(null)} className="cursor-pointer px-1">
+            ×
+          </button>
         </div>
       )}
 
       {errorMessage && (
         <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-300 font-semibold flex items-center justify-between">
           <span>⚠️ {errorMessage}</span>
-          <button type="button" onClick={() => setErrorMessage(null)} className="cursor-pointer">×</button>
+          <button type="button" onClick={() => setErrorMessage(null)} className="cursor-pointer px-1">
+            ×
+          </button>
         </div>
       )}
 
-      {/* Modals & Side Drawers */}
+      {/* Drawers & Helper Modals */}
       <FormThemeCustomizer
         isOpen={showThemeDrawer}
         onClose={() => setShowThemeDrawer(false)}
         formSettings={formSettings}
-        onChangeSettings={setFormSettings}
-        eventTitle={event.title}
+        onChangeSettings={(next) => {
+          setIsDirty(true);
+          setFormSettings(next);
+        }}
+        eventTitle={meta.title || "Untitled Event"}
       />
 
       <FormImportQuestionsModal
         isOpen={showImportModal}
         onClose={() => setShowImportModal(false)}
-        currentEventId={event.id}
+        currentEventId={currentEvent?.id || ""}
         onImport={handleImportBlocks}
       />
 
@@ -973,8 +1514,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             className="w-full max-w-md bg-white dark:bg-[#1a1a1a] rounded-2xl border border-slate-200 dark:border-[#2d2d2d] shadow-2xl p-5 space-y-4"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#292929]">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Save Form as Reusable Template</h3>
-              <button type="button" onClick={() => setShowSaveTemplateModal(false)} className="text-slate-400 cursor-pointer">✕</button>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Save as Reusable CCE Forms Template</h3>
+              <button type="button" onClick={() => setShowSaveTemplateModal(false)} className="text-slate-400 cursor-pointer">
+                ✕
+              </button>
             </div>
             <div className="space-y-3 text-xs">
               <div>
@@ -1013,10 +1556,18 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowSaveTemplateModal(false)} className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 cursor-pointer">
+              <button
+                type="button"
+                onClick={() => setShowSaveTemplateModal(false)}
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 cursor-pointer"
+              >
                 Cancel
               </button>
-              <button type="submit" disabled={savingTemplate} className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 text-white cursor-pointer disabled:opacity-50">
+              <button
+                type="submit"
+                disabled={savingTemplate}
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 text-white cursor-pointer disabled:opacity-50"
+              >
                 {savingTemplate ? "Saving..." : "Save Template"}
               </button>
             </div>
@@ -1025,30 +1576,28 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       )}
 
       {/* ===================================================================== */}
-      {/* VIEW 1: LIVE PREVIEW (DESKTOP / MOBILE)                               */}
+      {/* VIEW 1: CCE FORMS PREVIEW (DESKTOP / MOBILE)                          */}
       {/* ===================================================================== */}
       {viewMode === "preview" ? (
         <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-3 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-blue-600 dark:text-[#5DD62C]">
-              Live Form Preview — Conditional branching, rich content blocks &amp; theme active (test inputs stay temporary)
+              CCE Forms Preview — Event info, poster, conditional branching, content blocks &amp; theme active
             </span>
             <div className="inline-flex rounded-lg bg-slate-100 dark:bg-[#202020] p-1 border border-slate-200 dark:border-[#2d2d2d]">
               <button
                 type="button"
                 onClick={() => setPreviewDevice("desktop")}
-                className={`px-3 py-1 text-xs font-semibold rounded cursor-pointer ${
-                  previewDevice === "desktop" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
-                }`}
+                className={`px-3 py-1 text-xs font-semibold rounded cursor-pointer ${previewDevice === "desktop" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
+                  }`}
               >
                 🖥 Desktop
               </button>
               <button
                 type="button"
                 onClick={() => setPreviewDevice("mobile")}
-                className={`px-3 py-1 text-xs font-semibold rounded cursor-pointer ${
-                  previewDevice === "mobile" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
-                }`}
+                className={`px-3 py-1 text-xs font-semibold rounded cursor-pointer ${previewDevice === "mobile" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
+                  }`}
               >
                 📱 Mobile
               </button>
@@ -1056,24 +1605,23 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           </div>
 
           <div
-            className={`mx-auto transition-all ${
-              previewDevice === "mobile"
-                ? "max-w-sm border-4 border-slate-800 rounded-3xl p-2 shadow-2xl"
-                : "max-w-3xl"
-            }`}
+            className={`mx-auto transition-all ${previewDevice === "mobile"
+              ? "max-w-sm border-4 border-slate-800 rounded-3xl p-2 shadow-2xl"
+              : "max-w-3xl"
+              }`}
           >
             <DynamicStudentFormRenderer
-              event={{ ...event, form_layout_mode: layoutMode }}
+              event={previewEventSnapshot}
               form={{
                 id: "preview_version",
-                event_id: event.id,
+                event_id: previewEventSnapshot.id,
                 version_number: 1,
                 status: "draft",
                 sections_config: sections,
                 form_settings: formSettings,
                 fields,
-                created_by: event.created_by,
-                created_at: event.created_at,
+                created_by: previewEventSnapshot.created_by,
+                created_at: previewEventSnapshot.created_at,
               }}
               isPreviewMode={true}
             />
@@ -1081,63 +1629,156 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
         </div>
       ) : (
         /* =================================================================== */
-        /* VIEW 2: GOOGLE FORMS-STYLE CENTERED CANVAS + FLOATING TOOLBAR       */
+        /* VIEW 2: UNIFIED CCE FORMS CENTERED CANVAS + FLOATING TOOLBAR        */
         /* =================================================================== */
         <div
-          className="rounded-3xl border border-slate-200 dark:border-[#292929] p-4 sm:p-8 min-h-[75vh] transition-colors"
+          className="rounded-3xl border border-slate-200 dark:border-[#292929] p-4 sm:p-8 min-h-[78vh] transition-colors"
           style={{
             backgroundColor: theme.background_color,
             fontFamily: getFontFamilyCss(theme.font_family),
           }}
         >
           <div className="max-w-4xl mx-auto flex items-start justify-center gap-4">
-            {/* MAIN GOOGLE FORMS EDITING COLUMN */}
+            {/* MAIN CCE FORMS EDITING COLUMN */}
             <div className="flex-1 max-w-3xl space-y-4">
-              {/* Optional Banner Header Image */}
-              {theme.banner_image_url && (
+              {/* Optional Hero Banner Image */}
+              {resolvedHeroBanner && (
                 <div className={`overflow-hidden border border-slate-200 dark:border-[#2d2d2d] shadow-xs bg-white ${radiusCls}`}>
                   <img
-                    src={resolveEventAssetUrl(theme.banner_image_url, authToken)}
-                    alt="Form Header Banner"
+                    src={resolveEventAssetUrl(resolvedHeroBanner, authToken)}
+                    alt="Event & Form Banner"
                     className="w-full h-36 sm:h-48 object-cover"
                   />
                 </div>
               )}
 
-              {/* FORM TITLE & DESCRIPTION HEADER CARD */}
+              {/* UNIFIED EVENT & FORM HEADER CARD */}
               <div
-                className={`bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] p-5 sm:p-6 shadow-sm space-y-2.5 border-t-[10px] ${radiusCls} ${
+                className={`bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] p-5 sm:p-6 shadow-sm space-y-3 border-t-[10px] ${radiusCls} ${
                   theme.content_alignment === "center" ? "text-center" : "text-left"
                 }`}
                 style={{ borderTopColor: theme.theme_color }}
               >
-                <input
-                  type="text"
-                  value={formSettings.form_title ?? ""}
-                  placeholder={event.title}
-                  onChange={(e) => setFormSettings((s) => ({ ...s, form_title: e.target.value }))}
-                  className={`w-full font-bold text-slate-900 dark:text-[#F5F5F5] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden pb-1 ${
-                    theme.content_alignment === "center" ? "text-center" : ""
-                  } ${
-                    theme.heading_font_size === "xl"
-                      ? "text-2xl sm:text-3xl"
-                      : theme.heading_font_size === "sm"
-                      ? "text-lg"
-                      : theme.heading_font_size === "md"
-                      ? "text-xl"
-                      : "text-xl sm:text-2xl"
-                  }`}
-                />
+                <div className="space-y-1">
+                  <input
+                    ref={titleInputRef}
+                    type="text"
+                    value={meta.title}
+                    placeholder="Event Title * (e.g. AI & Cloud Architecture Workshop)"
+                    onChange={(e) => updateMeta({ title: e.target.value })}
+                    className={`w-full font-bold text-slate-900 dark:text-[#F5F5F5] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-blue-500 focus:outline-hidden pb-1.5 ${
+                      theme.content_alignment === "center" ? "text-center" : ""
+                    } ${
+                      theme.heading_font_size === "xl"
+                        ? "text-2xl sm:text-3xl"
+                        : theme.heading_font_size === "sm"
+                        ? "text-lg"
+                        : theme.heading_font_size === "md"
+                        ? "text-xl"
+                        : "text-xl sm:text-2xl"
+                    }`}
+                  />
+                  <input
+                    type="text"
+                    value={meta.subtitle}
+                    placeholder="Event Subtitle / Tagline (optional)..."
+                    onChange={(e) => updateMeta({ subtitle: e.target.value })}
+                    className={`w-full text-xs sm:text-sm font-medium text-blue-600 dark:text-[#5DD62C] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden pb-0.5 ${
+                      theme.content_alignment === "center" ? "text-center" : ""
+                    }`}
+                  />
+                </div>
+
                 <textarea
                   rows={2}
-                  value={formSettings.form_description ?? ""}
-                  placeholder={event.short_description || "Form description shown to students..."}
-                  onChange={(e) => setFormSettings((s) => ({ ...s, form_description: e.target.value }))}
-                  className={`w-full text-xs sm:text-sm text-slate-600 dark:text-[#A3A3A3] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden resize-none ${
-                    theme.content_alignment === "center" ? "text-center" : ""
-                  }`}
+                  value={meta.shortDescription}
+                  placeholder="Short event & registration description shown to students..."
+                  onChange={(e) => updateMeta({ shortDescription: e.target.value })}
+                  maxLength={220}
+                  className={`w-full text-xs sm:text-sm text-slate-600 dark:text-[#A3A3A3] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden resize-none ${theme.content_alignment === "center" ? "text-center" : ""
+                    }`}
                 />
+
+                {/* Optional Custom Form Title Override when distinct from Event Title */}
+                <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+                  <span className="text-[11px] font-semibold text-slate-400 shrink-0">Form Header Title:</span>
+                  <input
+                    type="text"
+                    value={formSettings.form_title ?? ""}
+                    placeholder={`Same as Event Title (${meta.title || "Untitled Event"})`}
+                    onChange={(e) => {
+                      setIsDirty(true);
+                      setFormSettings((s) => ({ ...s, form_title: e.target.value }));
+                    }}
+                    className="flex-1 text-xs px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#141414] border border-slate-200/80 dark:border-[#2a2a2a] text-slate-700 dark:text-slate-200"
+                  />
+                </div>
+
+                {/* Interactive Quick-Jump Configuration Chips */}
+                <div className="pt-2 border-t border-slate-100 dark:border-[#262626] flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => focusPanel("details")}
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+                  >
+                    📅 {meta.category} • {meta.mode} • {meta.eventStartDate || "Set Dates"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => focusPanel("media")}
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+                  >
+                    🖼 Poster &amp; Files ({meta.attachments.length + (meta.posterUrl ? 1 : 0)})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => focusPanel("audience")}
+                    className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 font-semibold cursor-pointer"
+                  >
+                    👥 {selectedAudienceOption.title} ({recipientCount})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => focusPanel("notifications")}
+                    className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
+                      meta.notifyStudents
+                        ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-[#5DD62C]"
+                        : "bg-slate-100 dark:bg-[#222] text-slate-600 dark:text-slate-300"
+                    }`}
+                  >
+                    🔔 Notify: {meta.notifyStudents ? "On" : "Off"}
+                  </button>
+                </div>
               </div>
+
+              {/* INLINE COLLAPSIBLE EVENT DETAILS, MEDIA, AUDIENCE & NOTIFICATION CARDS */}
+              <EventMetadataCanvasCards
+                eventId={currentEvent?.id}
+                isEdit={Boolean(currentEvent)}
+                meta={meta}
+                onChange={updateMeta}
+                layoutMode={layoutMode}
+                onChangeLayoutMode={(m) => {
+                  setIsDirty(true);
+                  setLayoutMode(m);
+                }}
+                semesters={semesters}
+                audienceOptions={effectiveAudienceOptions}
+                selectedAudienceOption={selectedAudienceOption}
+                recipientCount={recipientCount}
+                loadingAudience={loadingAudience}
+                openPanels={openPanels}
+                onTogglePanel={togglePanel}
+                themeColor={theme.theme_color}
+                radiusClass={radiusCls}
+                onError={(msg) => setErrorMessage(msg)}
+                panelRefs={{
+                  details: detailsPanelRef,
+                  media: mediaPanelRef,
+                  audience: audiencePanelRef,
+                  notifications: notificationsPanelRef,
+                }}
+              />
 
               {/* SECTIONS & ORDERED BLOCKS */}
               {sections.map((sec, secIdx) => {
@@ -1149,14 +1790,13 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
                 return (
                   <div key={sec.id} className="space-y-3 pt-2">
-                    {/* Google Forms Section Banner Card */}
+                    {/* CCE Forms Section Banner Card */}
                     <div
                       onClick={() => setActiveSectionId(sec.id)}
-                      className={`bg-white dark:bg-[#181818] border transition-all p-4 sm:p-5 shadow-xs space-y-2.5 cursor-pointer ${radiusCls} ${
-                        isSecActive
-                          ? "border-slate-300 dark:border-[#3d3d3d] ring-1 ring-black/5"
-                          : "border-slate-200 dark:border-[#2d2d2d]"
-                      }`}
+                      className={`bg-white dark:bg-[#181818] border transition-all p-4 sm:p-5 shadow-xs space-y-2.5 cursor-pointer ${radiusCls} ${isSecActive
+                        ? "border-slate-300 dark:border-[#3d3d3d] ring-1 ring-black/5"
+                        : "border-slate-200 dark:border-[#2d2d2d]"
+                        }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span
@@ -1187,11 +1827,10 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                           <button
                             type="button"
                             onClick={() => setEditingSectionLogicId(editingSectionLogicId === sec.id ? null : sec.id)}
-                            className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold cursor-pointer ${
-                              secRules.length > 0
-                                ? "bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300"
-                                : "text-slate-500 hover:bg-slate-100 dark:hover:bg-[#252525]"
-                            }`}
+                            className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold cursor-pointer ${secRules.length > 0
+                              ? "bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300"
+                              : "text-slate-500 hover:bg-slate-100 dark:hover:bg-[#252525]"
+                              }`}
                             title="Section Conditional Skip / Visibility"
                           >
                             ⚡ {secRules.length > 0 ? `${secRules.length} Rule(s)` : "Visibility"}
@@ -1234,9 +1873,14 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
                       {/* Section Visibility Editor */}
                       {editingSectionLogicId === sec.id && (
-                        <div className="p-3 rounded-xl border border-purple-200 dark:border-purple-900 bg-purple-50/40 dark:bg-purple-950/20 space-y-2 text-xs" onClick={(e) => e.stopPropagation()}>
+                        <div
+                          className="p-3 rounded-xl border border-purple-200 dark:border-purple-900 bg-purple-50/40 dark:bg-purple-950/20 space-y-2 text-xs"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-purple-900 dark:text-purple-200">Section Conditional Visibility Rules</span>
+                            <span className="font-bold text-purple-900 dark:text-purple-200">
+                              Section Conditional Visibility Rules
+                            </span>
                             <button
                               type="button"
                               onClick={() => {
@@ -1255,10 +1899,15 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                             </button>
                           </div>
                           {secRules.length === 0 ? (
-                            <p className="text-[11px] text-slate-500 italic">No rules — section visibility controlled by flow / answer branches.</p>
+                            <p className="text-[11px] text-slate-500 italic">
+                              No rules — section visibility controlled by flow / answer branches.
+                            </p>
                           ) : (
                             secRules.map((r, rIdx) => (
-                              <div key={rIdx} className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-white dark:bg-[#141414] p-1.5 rounded-lg border border-purple-200/70 dark:border-[#2d2d2d]">
+                              <div
+                                key={rIdx}
+                                className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-white dark:bg-[#141414] p-1.5 rounded-lg border border-purple-200/70 dark:border-[#2d2d2d]"
+                              >
                                 <select
                                   value={r.action || "show"}
                                   onChange={(e) => {
@@ -1281,7 +1930,9 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                                   className="sm:col-span-4 text-[11px] px-1.5 py-1 rounded border border-slate-200 dark:border-[#333]"
                                 >
                                   {fields.map((f) => (
-                                    <option key={f.field_key} value={f.field_key}>{f.label}</option>
+                                    <option key={f.field_key} value={f.field_key}>
+                                      {f.label}
+                                    </option>
                                   ))}
                                 </select>
                                 <select
@@ -1356,6 +2007,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                               const b = buildDefaultBlock("text", sec.id, fields.length, fields.length);
                               setFields((prev) => [...prev, b].map((x, i) => ({ ...x, display_order: i })));
                               setSelectedFieldId(b.id);
+                              setIsDirty(true);
                             }}
                             className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white cursor-pointer"
                             style={{ backgroundColor: theme.theme_color }}
@@ -1408,7 +2060,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                       )}
                     </div>
 
-                    {/* Google Forms Footer Navigation Rule per Section */}
+                    {/* Section Footer Navigation Rule */}
                     {sections.length > 1 && (
                       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white/80 dark:bg-[#181818]/90 border border-slate-200 dark:border-[#2d2d2d] text-xs">
                         <span className="font-semibold text-slate-600 dark:text-slate-300">
@@ -1434,7 +2086,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               })}
             </div>
 
-            {/* FLOATING RIGHT-SIDE GOOGLE FORMS TOOLBAR (Desktop Sticky Column) */}
+            {/* FLOATING RIGHT-SIDE CCE FORMS INSERT TOOLBAR (Desktop Sticky Column) */}
             <div className="hidden md:flex flex-col gap-1.5 sticky top-24 p-2 rounded-2xl bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] shadow-lg shrink-0">
               {floatingTools.map((tool) => (
                 <button
@@ -1454,17 +2106,19 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           </div>
 
           {/* Mobile Sticky Floating Insert Toolbar */}
-          <div className="md:hidden sticky bottom-3 z-20 mt-6 mx-auto max-w-md flex items-center justify-around gap-1 p-2 rounded-2xl bg-white/95 dark:bg-[#181818]/95 backdrop-blur-md border border-slate-200 dark:border-[#2d2d2d] shadow-xl">
+          <div className="md:hidden sticky bottom-3 z-20 mt-6 mx-auto max-w-md flex items-center justify-around gap-1 p-1.5 rounded-2xl bg-white/95 dark:bg-[#181818]/95 backdrop-blur-md border border-slate-200 dark:border-[#2d2d2d] shadow-xl overflow-x-auto">
             {floatingTools.map((tool) => (
               <button
                 key={tool.label}
                 type="button"
                 onClick={tool.action}
                 title={tool.label}
-                className="flex flex-col items-center justify-center p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="flex flex-col items-center justify-center p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-700 dark:text-slate-200 cursor-pointer shrink-0"
               >
                 <span className="text-sm font-bold">{tool.icon}</span>
-                <span className="text-[9px] font-semibold truncate max-w-[46px]">{tool.label.replace("Add ", "").replace(" Block", "")}</span>
+                <span className="text-[9px] font-semibold truncate max-w-[44px]">
+                  {tool.label.replace("Add ", "").replace(" Block", "")}
+                </span>
               </button>
             ))}
           </div>

@@ -89,7 +89,7 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">Import Questions &amp; Content Blocks</h3>
             <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-              Reuse configured questions or blocks from existing CCE events or form templates.
+              Reuse configured questions or blocks from existing CCE Forms events or templates.
             </p>
           </div>
           <button

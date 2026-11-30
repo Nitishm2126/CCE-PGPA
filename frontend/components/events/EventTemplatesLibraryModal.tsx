@@ -80,7 +80,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
             <div className="flex items-center gap-2">
               <span className="text-xl">📚</span>
               <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-                Event &amp; Form Templates Library
+                CCE Forms Templates Library
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-200">
                 5 Pro Starters
