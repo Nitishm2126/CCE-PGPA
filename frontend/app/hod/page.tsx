@@ -26,6 +26,8 @@ import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
 import { ActivityInspectionModal } from "@/components/shared/ActivityInspectionModal";
 import { ManualPointsModal } from "@/components/mentor/ManualPointsModal";
 import { AdminEventsConsole } from "@/components/events/AdminEventsConsole";
+import { ComponentRequestsConsole } from "@/components/component-requests/ComponentRequestsConsole";
+import { Send } from "lucide-react";
 
 
 export default function HODDashboardPage() {
@@ -53,7 +55,7 @@ export default function HODDashboardPage() {
   const [submissionsError, setSubmissionsError] = useState<string | null>(null);
 
   // Tabs & Filters
-  const [activeTab, setActiveTab] = useState<"submissions" | "students" | "overview" | "messages" | "excel-import" | "pgpa-grades" | "events">("submissions");
+  const [activeTab, setActiveTab] = useState<"submissions" | "students" | "overview" | "messages" | "excel-import" | "pgpa-grades" | "events" | "component-requests">("submissions");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>("");
   const [selectedComponentId, setSelectedComponentId] = useState<string>("all");
@@ -727,6 +729,18 @@ export default function HODDashboardPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
               <span>CCE Events &amp; Forms</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("component-requests")}
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === "component-requests"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+              }`}
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>Submission Requests</span>
             </button>
           </div>
         </div>
@@ -1472,6 +1486,13 @@ export default function HODDashboardPage() {
         {activeTab === "events" && (
           <div className="pt-2">
             <AdminEventsConsole userRole="hod" />
+          </div>
+        )}
+
+        {/* Tab 8: Component Submission Requests */}
+        {activeTab === "component-requests" && (
+          <div className="pt-2">
+            <ComponentRequestsConsole userRole="hod" />
           </div>
         )}
       </main>

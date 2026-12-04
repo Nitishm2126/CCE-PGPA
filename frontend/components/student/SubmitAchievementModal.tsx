@@ -2,8 +2,11 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { PGPAComponentResponse, AchievementCreate, SemesterResponse } from "@/types/achievement";
+import { StudentSubmissionRequestItem } from "@/types/component-requests";
 import { api } from "@/lib/api-client";
 import { formatSemester } from "@/lib/format-semester";
+import { ComponentIcon } from "@/components/component-requests/ComponentIconBadge";
+import { Calendar, CheckCircle2, Lock } from "lucide-react";
 
 interface SubmitAchievementModalProps {
   isOpen: boolean;
@@ -11,6 +14,7 @@ interface SubmitAchievementModalProps {
   components: PGPAComponentResponse[];
   initialComponentId?: string | null;
   initialSemesterId?: string | null;
+  lockedRequest?: StudentSubmissionRequestItem | null;
   token?: string | null;
   onSubmit: (
     data: AchievementCreate,
@@ -23,6 +27,7 @@ export interface SubmitAchievementFormContentProps {
   components: PGPAComponentResponse[];
   initialComponentId?: string | null;
   initialSemesterId?: string | null;
+  lockedRequest?: StudentSubmissionRequestItem | null;
   token?: string | null;
   onSubmit: (
     data: AchievementCreate,
@@ -137,13 +142,18 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
   components,
   initialComponentId,
   initialSemesterId,
+  lockedRequest = null,
   token,
   onSubmit,
   onClose,
   isModal = true,
 }) => {
+  const effectiveInitialComponentId = lockedRequest?.component_id || initialComponentId || "";
+  const effectiveInitialSemesterId = lockedRequest?.semester_id || initialSemesterId || "";
+  const isRequestLocked = Boolean(lockedRequest);
+
   const [componentId, setComponentId] = useState<string>(
-    () => initialComponentId || components[0]?.id || ""
+    () => effectiveInitialComponentId || components[0]?.id || ""
   );
   const [activeComponents, setActiveComponents] = useState<PGPAComponentResponse[]>(components);
   const [semesters, setSemesters] = useState<SemesterResponse[]>([]);
@@ -273,7 +283,9 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         }
 
         const defaultSem = allSems.find((s) => s.is_default);
-        const defaultDisabled = Boolean(defaultSem && !defaultSem.is_enabled);
+        const defaultDisabled = Boolean(
+          !lockedRequest && defaultSem && !defaultSem.is_enabled
+        );
         setIsDefaultDisabled(defaultDisabled);
         setDefaultSemesterName(defaultSem?.display_name || "Configured Default");
 
@@ -286,17 +298,33 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           return a.semester_number - b.semester_number;
         });
 
+        // If arriving via a locked submission request, ensure its target semester is present
+        if (
+          lockedRequest &&
+          !sortedEnabledSems.some((s) => s.id === lockedRequest.semester_id)
+        ) {
+          sortedEnabledSems.unshift({
+            id: lockedRequest.semester_id,
+            semester_number: lockedRequest.semester_number,
+            display_name: lockedRequest.semester_display_name,
+            is_enabled: lockedRequest.semester_is_enabled,
+          });
+        }
+
         setSemesters(sortedEnabledSems);
 
         if (defaultDisabled) {
           // If default semester is disabled, pause submissions and do not preselect
           setSemesterId("");
         } else if (sortedEnabledSems.length > 0) {
-          // Automatically preselect the configured default semester
-          if (defaultSem && defaultSem.is_enabled) {
+          // Prioritize locked/initial semester when arriving from a Component Submission Request
+          if (
+            effectiveInitialSemesterId &&
+            sortedEnabledSems.some((s) => s.id === effectiveInitialSemesterId)
+          ) {
+            setSemesterId(effectiveInitialSemesterId);
+          } else if (defaultSem && defaultSem.is_enabled) {
             setSemesterId(defaultSem.id);
-          } else if (initialSemesterId && sortedEnabledSems.some((s) => s.id === initialSemesterId)) {
-            setSemesterId(initialSemesterId);
           } else {
             setSemesterId(sortedEnabledSems[0].id);
           }
@@ -313,7 +341,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [token, initialSemesterId]);
+  }, [token, effectiveInitialSemesterId, lockedRequest]);
 
   // When semesterId changes, load components and availability for that semester
   useEffect(() => {
@@ -324,7 +352,10 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
       .then((comps) => {
         if (!isMounted) return;
         setActiveComponents(comps);
-        if (comps.length > 0 && !comps.some((c) => c.id === componentId)) {
+        const preferredComp = lockedRequest?.component_id || initialComponentId;
+        if (preferredComp && comps.some((c) => c.id === preferredComp)) {
+          setComponentId(preferredComp);
+        } else if (comps.length > 0 && !comps.some((c) => c.id === componentId)) {
           setComponentId(comps[0].id);
         }
       })
@@ -334,7 +365,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [semesterId, token]);
+  }, [semesterId, token, lockedRequest, initialComponentId]);
 
   const currentComponent = useMemo(() => {
     return activeComponents.find((c) => c.id === componentId) || activeComponents[0] || components[0];
@@ -808,6 +839,9 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
     payload.certificate_status = certificateStatus;
     payload.remarks = remarks.trim() || undefined;
+    if (lockedRequest?.id) {
+      payload.submission_request_id = lockedRequest.id;
+    }
 
     return payload;
   };
@@ -984,6 +1018,45 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
             </h3>
           </div>
 
+          {/* Locked Submission Request Banner (When entering from Submit Now) */}
+          {lockedRequest && (
+            <div className="rounded-xl border border-[#FFB347]/70 dark:border-[#5DD62C]/40 bg-[#FFB347]/10 dark:bg-[#5DD62C]/10 p-3.5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-7 h-7 rounded-lg bg-[#FFB347]/30 dark:bg-[#5DD62C]/20 text-[#1E2A33] dark:text-[#5DD62C] flex items-center justify-center shrink-0">
+                    <ComponentIcon slug={lockedRequest.component_slug} className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5] truncate">
+                      {lockedRequest.title}
+                    </p>
+                    <p className="text-[11px] text-slate-600 dark:text-[#B0B0B0]">
+                      {lockedRequest.component_name} &bull; {lockedRequest.semester_display_name}
+                    </p>
+                  </div>
+                </div>
+                {lockedRequest.is_submitted ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-[#5DD62C]">
+                    <CheckCircle2 className="w-3 h-3" />
+                    Already Submitted
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/80 dark:bg-[#1e1e1e] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#333]">
+                    <Lock className="w-3 h-3" />
+                    Component &amp; Semester Locked
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                {lockedRequest.message}
+              </p>
+              <p className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-[#A3A3A3]">
+                <Calendar className="w-3 h-3" />
+                <span>Deadline: <strong>{lockedRequest.deadline_ist}</strong></span>
+              </p>
+            </div>
+          )}
+
           {/* Top Selectors: Semester and Component */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Semester Selector */}
@@ -994,7 +1067,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               <select
                 value={semesterId}
                 onChange={(e) => setSemesterId(e.target.value)}
-                disabled={isSubmitting || semesterLoading || isDefaultDisabled || semesters.length === 0}
+                disabled={isRequestLocked || isSubmitting || semesterLoading || isDefaultDisabled || semesters.length === 0}
                 required
                 className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 min-h-[38px] disabled:opacity-60 disabled:cursor-not-allowed"
               >
@@ -1031,9 +1104,9 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               <select
                 value={componentId}
                 onChange={(e) => setComponentId(e.target.value)}
-                disabled={isSubmitting}
+                disabled={isRequestLocked || isSubmitting}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 min-h-[38px]"
+                className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 min-h-[38px] disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {activeComponents.map((c) => {
                   const isLocked = c.is_enabled_for_semester === false || c.submission_mode === "hod_excel_import";
@@ -2621,7 +2694,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
             <button
               type="button"
               onClick={() => handleSubmit(false)}
-              disabled={isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
+              disabled={Boolean(lockedRequest?.is_submitted) || isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
               className="rounded-xl border border-slate-300 dark:border-[#292929] bg-slate-50 dark:bg-[#181818] hover:bg-slate-100 dark:hover:bg-[#181818] px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] transition-colors cursor-pointer min-h-[38px] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Save as Draft
@@ -2629,7 +2702,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
             <button
               type="submit"
-              disabled={isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
+              disabled={Boolean(lockedRequest?.is_submitted) || isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
               id="btn-submit-achievement"
               className={`inline-flex items-center gap-2 rounded-xl px-5 py-2 text-xs font-bold shadow-xs transition-colors min-h-[38px] ${isDefaultDisabled || isComponentLocked
                 ? "bg-slate-400 dark:bg-slate-600 text-white cursor-not-allowed opacity-60"
@@ -2679,6 +2752,7 @@ export const SubmitAchievementModal: React.FC<SubmitAchievementModalProps> = ({
   components,
   initialComponentId,
   initialSemesterId,
+  lockedRequest = null,
   token,
   onSubmit,
 }) => {
@@ -2695,6 +2769,7 @@ export const SubmitAchievementModal: React.FC<SubmitAchievementModalProps> = ({
           components={components}
           initialComponentId={initialComponentId}
           initialSemesterId={initialSemesterId}
+          lockedRequest={lockedRequest}
           token={token}
           onSubmit={onSubmit}
           onClose={onClose}

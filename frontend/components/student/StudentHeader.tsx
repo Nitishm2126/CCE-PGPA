@@ -5,6 +5,7 @@ import { StudentDetailResponse } from "@/types/auth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FineWorksBrand } from "@/components/shared/FineWorksBrand";
 import { StudentNotificationBell } from "@/components/notifications/StudentNotificationBell";
+import { StudentSubmissionRequestItem } from "@/types/component-requests";
 
 interface StudentHeaderProps {
   studentData: StudentDetailResponse | null;
@@ -15,8 +16,10 @@ interface StudentHeaderProps {
   onLogout?: () => void;
   onOpenMessages?: () => void;
   onNavigateToEvents?: (eventId?: string, action?: "details" | "register") => void;
+  onNavigateToComponentSubmit?: (request: StudentSubmissionRequestItem) => void;
   unreadMessagesCount?: number;
   activeTab?: string;
+  notifRefreshKey?: number;
 }
 
 export const StudentHeader: React.FC<StudentHeaderProps> = ({
@@ -28,8 +31,10 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
   onLogout,
   onOpenMessages,
   onNavigateToEvents,
+  onNavigateToComponentSubmit,
   unreadMessagesCount = 0,
   activeTab,
+  notifRefreshKey,
 }) => {
   const fullName = studentData?.full_name || fallbackName;
   const initials =
@@ -72,7 +77,11 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
           </div>
 
           {/* In-App Notifications Bell */}
-          <StudentNotificationBell onNavigateToEvent={onNavigateToEvents} />
+          <StudentNotificationBell
+            onNavigateToEvent={onNavigateToEvents}
+            onNavigateToComponentSubmit={onNavigateToComponentSubmit}
+            refreshKey={notifRefreshKey}
+          />
 
           {/* Theme Toggle Button */}
           <ThemeToggle size="sm" />

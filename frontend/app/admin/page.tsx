@@ -34,6 +34,7 @@ import { AdminBottomNav } from "@/components/admin/AdminBottomNav";
 import { useBodyLock } from "@/lib/use-body-lock";
 import { formatSemester } from "@/lib/format-semester";
 import { AdminEventsConsole } from "@/components/events/AdminEventsConsole";
+import { ComponentRequestsConsole } from "@/components/component-requests/ComponentRequestsConsole";
 import {
   Calendar,
   CalendarPlus,
@@ -44,6 +45,7 @@ import {
   Lock,
   Mail,
   Plus,
+  Send,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -59,6 +61,7 @@ type AdminNavigationSection =
   | "components"
   | "component-points"
   | "submissions"
+  | "component-requests"
   | "storage"
   | "system"
   | "events";
@@ -812,6 +815,24 @@ export default function AdminDashboardPage() {
                       </div>
                     )}
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveSection("component-requests")}
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      activeSection === "component-requests"
+                        ? "bg-[#FFB347]/20 text-[#1E2A33] border-[#FFB347]/60 dark:bg-[#5DD62C]/15 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 shadow-2xs"
+                        : "border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    }`}
+                    title="Component Submission Requests & Student Notices"
+                  >
+                    <Send className="h-4 w-4 shrink-0 text-amber-500 dark:text-[#5DD62C]" />
+                    {!sidebarCollapsed && (
+                      <div className="flex-1 flex items-center justify-between">
+                        <span>Submission Requests</span>
+                      </div>
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -925,6 +946,7 @@ export default function AdminDashboardPage() {
                     { id: "components", label: "PGPA Components & Matrix" },
                     { id: "component-points", label: "PGPA Component Points" },
                     { id: "submissions", label: "PGPA Submissions" },
+                    { id: "component-requests", label: "Component Submission Requests" },
                     { id: "events", label: "CCE Events & Forms" },
                     { id: "storage", label: "Evidence Storage" },
                     { id: "system", label: "Security & RBAC" },
@@ -1752,6 +1774,11 @@ export default function AdminDashboardPage() {
             {/* VIEW: CCE EVENTS & FORMS CONSOLE (PHASE 1) */}
             {activeSection === "events" && (
               <AdminEventsConsole userRole="admin" />
+            )}
+
+            {/* VIEW: COMPONENT SUBMISSION REQUESTS */}
+            {activeSection === "component-requests" && (
+              <ComponentRequestsConsole userRole="admin" />
             )}
 
             {/* VIEW 8: GOOGLE DRIVE STORAGE & OAUTH 2.0 */}

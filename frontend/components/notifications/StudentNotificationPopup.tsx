@@ -22,7 +22,10 @@ export const StudentNotificationPopup: React.FC<StudentNotificationPopupProps> =
         const res = await notificationsApi.listStudentNotifications({ limit: 10 });
         if (res?.notifications) {
           const eligible = res.notifications.find(
-            (n) => (n.display_mode === "popup_only" || n.display_mode === "popup_modal" || n.display_mode === "both") && !n.is_dismissed
+            (n) =>
+              (n.display_mode === "popup_only" || n.display_mode === "popup_modal" || n.display_mode === "both") &&
+              !n.is_dismissed &&
+              !n.cta_url?.startsWith("/student?tab=submit&requestId=")
           );
           if (eligible) {
             // Check session storage so we don't annoy the student repeatedly if they haven't dismissed permanently

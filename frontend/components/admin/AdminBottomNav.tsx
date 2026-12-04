@@ -13,6 +13,7 @@ export type AdminNavigationSection =
   | "components"
   | "component-points"
   | "submissions"
+  | "component-requests"
   | "events"
   | "storage"
   | "system";
@@ -91,6 +92,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
     activeSection === "semesters" ||
     activeSection === "component-points" ||
     activeSection === "submissions" ||
+    activeSection === "component-requests" ||
     activeSection === "events" ||
     activeSection === "storage" ||
     activeSection === "system";

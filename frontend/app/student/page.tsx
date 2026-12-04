@@ -32,6 +32,9 @@ import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
 import { SettingsModal } from "@/components/shared/SettingsModal";
 import { StudentEventsSection } from "@/components/events/StudentEventsSection";
 import { StudentNotificationPopup } from "@/components/notifications/StudentNotificationPopup";
+import { StudentRequestAlertPanel } from "@/components/component-requests/StudentRequestAlertPanel";
+import { componentRequestsApi } from "@/lib/component-requests-api";
+import { StudentSubmissionRequestItem } from "@/types/component-requests";
 
 export default function StudentDashboardPage() {
   const router = useRouter();
@@ -41,19 +44,29 @@ export default function StudentDashboardPage() {
   const [activeTab, setActiveTab] = useState<string>("submit");
   const [deepLinkedEventId, setDeepLinkedEventId] = useState<string | null>(null);
   const [deepLinkedEventAction, setDeepLinkedEventAction] = useState<"details" | "register" | null>(null);
+  const [deepLinkedRequestId, setDeepLinkedRequestId] = useState<string | null>(null);
+  const [activeSubmissionRequest, setActiveSubmissionRequest] = useState<StudentSubmissionRequestItem | null>(null);
+  const [submissionRequests, setSubmissionRequests] = useState<StudentSubmissionRequestItem[]>([]);
+  const [notifRefreshKey, setNotifRefreshKey] = useState<number>(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get("tab");
     const eventIdParam = params.get("eventId");
+    const requestIdParam = params.get("requestId");
     if (tabParam) {
       setActiveTab(tabParam);
+    } else if (requestIdParam) {
+      setActiveTab("submit");
     } else if (eventIdParam) {
       setActiveTab("events");
     }
     if (eventIdParam) {
       setDeepLinkedEventId(eventIdParam);
+    }
+    if (requestIdParam) {
+      setDeepLinkedRequestId(requestIdParam);
     }
   }, []);
 
@@ -175,6 +188,38 @@ export default function StudentDashboardPage() {
     }
   }, [token]);
 
+  const loadStudentSubmissionRequests = useCallback(async () => {
+    if (!token) return;
+    try {
+      const res = await componentRequestsApi.listStudentRequests();
+      setSubmissionRequests(res.requests || []);
+    } catch {
+      // ignore submission requests background error
+    }
+  }, [token]);
+
+  // Resolve deep-linked submission request authoritatively from backend (prevents URL component/semester tampering)
+  useEffect(() => {
+    if (!token || !deepLinkedRequestId) return;
+    let active = true;
+    componentRequestsApi
+      .getStudentRequest(deepLinkedRequestId, true)
+      .then((req) => {
+        if (!active || !req) return;
+        setActiveSubmissionRequest(req);
+        setPreselectedComponentId(req.component_id);
+        setActiveTab("submit");
+        setNotifRefreshKey((k) => k + 1);
+        void loadStudentSubmissionRequests();
+      })
+      .catch((err) => {
+        console.warn("Unable to load deep-linked submission request:", err);
+      });
+    return () => {
+      active = false;
+    };
+  }, [token, deepLinkedRequestId, loadStudentSubmissionRequests]);
+
   // Initial data hydration
   useEffect(() => {
     let ignore = false;
@@ -182,15 +227,20 @@ export default function StudentDashboardPage() {
 
     const fetchAllData = async () => {
       try {
-        const [profileRes, compRes, achRes, unreadRes, semsRes] = await Promise.allSettled([
+        const [profileRes, compRes, achRes, unreadRes, semsRes, reqRes] = await Promise.allSettled([
           api.getStudentDetail(token),
           api.getComponents({ token }),
           api.getMyAchievements(token),
           api.getUnreadMessageCount(token),
           api.studentGetSemesters(token),
+          componentRequestsApi.listStudentRequests(),
         ]);
 
         if (ignore) return;
+
+        if (reqRes.status === "fulfilled" && reqRes.value?.requests) {
+          setSubmissionRequests(reqRes.value.requests);
+        }
 
         if (semsRes.status === "fulfilled") {
           const sems = (semsRes.value || []).filter((s) => s.is_enabled !== false);
@@ -331,11 +381,30 @@ export default function StudentDashboardPage() {
     if (submitImmediately) {
       try {
         await api.submitAchievement(created.id, token);
-        setToastMessage(
-          uploadSucceeded
-            ? "Achievement and evidence submitted successfully for mentor review!"
-            : "Achievement submitted successfully for mentor review!"
-        );
+        if (data.submission_request_id) {
+          setActiveSubmissionRequest(null);
+          setDeepLinkedRequestId(null);
+          if (typeof window !== "undefined") {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("requestId");
+            window.history.replaceState({}, "", url.pathname + url.search);
+          }
+          await loadStudentSubmissionRequests();
+          setNotifRefreshKey((k) => k + 1);
+          setToastMessage(
+            uploadSucceeded
+              ? "Achievement and evidence submitted! Request status marked as Submitted."
+              : "Achievement submitted! Request status marked as Submitted."
+          );
+        } else {
+          await loadStudentSubmissionRequests();
+          setNotifRefreshKey((k) => k + 1);
+          setToastMessage(
+            uploadSucceeded
+              ? "Achievement and evidence submitted successfully for mentor review!"
+              : "Achievement submitted successfully for mentor review!"
+          );
+        }
       } catch (submitErr: unknown) {
         await loadAchievements();
         throw submitErr;
@@ -389,7 +458,33 @@ export default function StudentDashboardPage() {
   };
 
   const handleOpenSubmitModal = (componentId?: string | null) => {
+    setActiveSubmissionRequest(null);
+    setDeepLinkedRequestId(null);
     setPreselectedComponentId(componentId || null);
+    setActiveTab("submit");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleMarkSubmissionRequestRead = async (requestId: string) => {
+    try {
+      await componentRequestsApi.markRequestRead(requestId);
+      setSubmissionRequests((prev) =>
+        prev.map((r) =>
+          r.id === requestId ? { ...r, is_read: true, read_at: new Date().toISOString() } : r
+        )
+      );
+      setNotifRefreshKey((k) => k + 1);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleOpenSubmissionRequest = async (req: StudentSubmissionRequestItem) => {
+    void handleMarkSubmissionRequestRead(req.id);
+    setActiveSubmissionRequest(req);
+    setPreselectedComponentId(req.component_id);
     setActiveTab("submit");
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -486,8 +581,10 @@ export default function StudentDashboardPage() {
           }
           setActiveTab("events");
         }}
+        onNavigateToComponentSubmit={handleOpenSubmissionRequest}
         unreadMessagesCount={unreadMessagesCount}
         activeTab={activeTab}
+        notifRefreshKey={notifRefreshKey}
       />
 
       {/* In-App Notification Modal Popup for urgent & important broadcasts */}
@@ -522,14 +619,27 @@ export default function StudentDashboardPage() {
           unreadMessagesCount={unreadMessagesCount}
         />
 
+        {/* In-App Component Submission Requests Notification Panel */}
+        <StudentRequestAlertPanel
+          requests={submissionRequests}
+          onSubmitNow={handleOpenSubmissionRequest}
+          onMarkRead={handleMarkSubmissionRequestRead}
+          activeRequestId={activeTab === "submit" ? activeSubmissionRequest?.id : null}
+        />
+
         {/* TAB 0: SUBMIT ACTIVITY (Initial Landing Page & 5-Section Form) */}
         {activeTab === "submit" && (
           <div className="space-y-6">
             <SubmitAchievementFormContent
-              key={preselectedComponentId || "submit-form-active"}
+              key={
+                activeSubmissionRequest
+                  ? `req_${activeSubmissionRequest.id}`
+                  : preselectedComponentId || "submit-form-active"
+              }
               components={components}
-              initialComponentId={preselectedComponentId}
-              initialSemesterId={selectedCatalogueSemesterId}
+              initialComponentId={activeSubmissionRequest?.component_id || preselectedComponentId}
+              initialSemesterId={activeSubmissionRequest?.semester_id || selectedCatalogueSemesterId}
+              lockedRequest={activeSubmissionRequest}
               token={token}
               onSubmit={async (data, file, immediately) => {
                 await handleCreateAchievement(data, file, immediately);
@@ -537,7 +647,11 @@ export default function StudentDashboardPage() {
                   setActiveTab("activity");
                 }
               }}
-              onClose={() => setActiveTab("dashboard")}
+              onClose={() => {
+                setActiveSubmissionRequest(null);
+                setDeepLinkedRequestId(null);
+                setActiveTab("dashboard");
+              }}
               isModal={false}
             />
           </div>

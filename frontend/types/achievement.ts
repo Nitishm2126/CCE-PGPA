@@ -116,6 +116,7 @@ export interface AchievementCreate {
   certificate_status?: "uploaded" | "yet_to_receive" | "not_provided" | string;
   remarks?: string;
   component_metadata?: Record<string, any>;
+  submission_request_id?: string;
 }
 
 export interface AchievementUpdate {
@@ -129,6 +130,7 @@ export interface AchievementUpdate {
   certificate_status?: "uploaded" | "yet_to_receive" | "not_provided" | string;
   remarks?: string;
   component_metadata?: Record<string, any>;
+  submission_request_id?: string;
 }
 
 export interface StudentSemesterFolderAuditItem {
