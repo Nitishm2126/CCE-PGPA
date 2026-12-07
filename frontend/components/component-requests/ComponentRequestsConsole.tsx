@@ -16,6 +16,8 @@ import {
   Archive,
   Calendar,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Eye,
   Lock,
@@ -121,6 +123,11 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
   const [detailFilter, setDetailFilter] = useState<"all" | "pending" | "submitted">("all");
   const [detailSearch, setDetailSearch] = useState<string>("");
+  const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
+
+  const toggleCardDetails = (id: string) => {
+    setExpandedCardIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const loadRequests = useCallback(async () => {
     setLoading(true);
@@ -441,78 +448,80 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
   return (
     <div className="space-y-4">
       {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-        <div>
+      <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-2xs">
+        <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="h-2 w-2 rounded-full bg-[#FFB347] dark:bg-[#5DD62C]" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
+            <span className="h-2 w-2 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] shrink-0" />
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
               Component Submission Requests
             </h2>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-[#242424] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333]">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#242424] text-slate-700 dark:text-[#D8D8D8] border border-slate-200 dark:border-[#333]">
               {audienceSummary.label}
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1">
             {userRole === "hod"
-              ? "Issue official component submission requests and track cohort completion in real time."
-              : "Manage institutional PGPA component submission notices, deadlines, and student progress across all 61 students."}
+              ? "Issue submission notices and monitor student completion."
+              : "Manage PGPA submission notices, deadlines, and student progress."}
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] text-[#1E2A33] dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-black font-bold text-xs px-4 py-2 shadow-2xs active:scale-[0.98] transition-all cursor-pointer min-h-[38px] shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] text-[#1E2A33] dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] font-bold text-xs sm:text-[13px] px-4 py-2.5 active:scale-[0.98] transition-all cursor-pointer min-h-[42px] shrink-0 w-full sm:w-auto"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 shrink-0" />
           <span>Create Submission Request</span>
         </button>
       </div>
 
-      {/* Filters Bar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-3.5 shadow-2xs space-y-3">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
-            {[
-              { id: "all", label: "All Requests" },
-              { id: "active", label: "Active" },
-              { id: "draft", label: "Drafts" },
-              { id: "expired", label: "Expired" },
-              { id: "closed", label: "Closed" },
-              { id: "archived", label: "Archived" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors cursor-pointer ${
-                  statusFilter === tab.id
-                    ? "bg-[#FFB347] text-[#1E2A33] dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                    : "bg-slate-100 dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+      {/* Filters & Search Bar */}
+      <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-3.5 sm:p-4 shadow-2xs space-y-3">
+        {/* Status Filter Pills (Horizontal swipeable on mobile) */}
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+          {[
+            { id: "all", label: "All Requests" },
+            { id: "active", label: "Active" },
+            { id: "draft", label: "Drafts" },
+            { id: "expired", label: "Expired" },
+            { id: "closed", label: "Closed" },
+            { id: "archived", label: "Archived" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id)}
+              className={`shrink-0 px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-xl transition-colors cursor-pointer ${
+                statusFilter === tab.id
+                  ? "bg-[#FFB347] text-[#1E2A33] dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-slate-100 dark:bg-[#222222] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Compact Responsive Search + Component/Semester Selects */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <div className="relative sm:col-span-5">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search title or component..."
+              className="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080]"
+            />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search title or component..."
-                className="w-48 sm:w-56 h-8 pl-8 pr-2.5 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-xs text-slate-900 dark:text-[#F5F5F5]"
-              />
-            </div>
-
+          <div className="grid grid-cols-2 sm:col-span-6 sm:grid-cols-2 gap-2">
             <select
               value={componentFilter}
               onChange={(e) => setComponentFilter(e.target.value)}
               aria-label="Filter by component"
-              className="h-8 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-2.5 text-xs text-slate-900 dark:text-[#F5F5F5]"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-2.5 text-xs text-slate-900 dark:text-[#F8F8F8]"
             >
               <option value="all">All Components</option>
               {components.map((c) => (
@@ -526,7 +535,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
               value={semesterFilter}
               onChange={(e) => setSemesterFilter(e.target.value)}
               aria-label="Filter by semester"
-              className="h-8 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-2.5 text-xs text-slate-900 dark:text-[#F5F5F5]"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-2.5 text-xs text-slate-900 dark:text-[#F8F8F8]"
             >
               <option value="all">All Semesters</option>
               {semesters.map((s) => (
@@ -535,15 +544,18 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                 </option>
               ))}
             </select>
+          </div>
 
+          <div className="sm:col-span-1 flex justify-end">
             <button
               type="button"
               onClick={loadRequests}
               aria-label="Refresh requests"
-              title="Refresh"
-              className="h-8 w-8 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] hover:bg-slate-100 dark:hover:bg-[#242424] text-slate-600 dark:text-slate-300 cursor-pointer"
+              title="Refresh requests"
+              className="h-10 w-full sm:w-10 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#2e2e2e] hover:bg-slate-100 dark:hover:bg-[#242424] text-slate-600 dark:text-[#D8D8D8] text-xs font-medium cursor-pointer"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+              <span className="sm:hidden">Refresh</span>
             </button>
           </div>
         </div>
@@ -767,78 +779,150 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
               </table>
             </div>
 
-            {/* Mobile Cards (< md) */}
+            {/* Mobile Scannable Cards (< md) */}
             <div className="md:hidden divide-y divide-slate-100 dark:divide-[#262626]">
-              {requests.map((req) => (
-                <div key={req.id} className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0">
-                        <ComponentIcon slug={req.component_slug} className="w-4 h-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5] truncate">
-                          {req.title}
-                        </p>
-                        <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3]">
-                          {req.component_name} &bull; {req.semester_display_name}
-                        </p>
+              {requests.map((req) => {
+                const total =
+                  req.total_recipients ||
+                  (req.status === "draft" ? 0 : audienceSummary.recipient_count);
+                const pct =
+                  total > 0 ? Math.round((req.submitted_count / total) * 100) : 0;
+                const isExpanded = Boolean(expandedCardIds[req.id]);
+
+                return (
+                  <div key={req.id} className="p-4 space-y-3">
+                    {/* Priority Row 1: Component Icon, Title, Component & Semester, Status */}
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <span className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0 mt-0.5">
+                          <ComponentIcon slug={req.component_slug} className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-[15px] font-semibold text-slate-900 dark:text-[#F8F8F8] leading-snug line-clamp-2">
+                            {req.title}
+                          </h3>
+                          <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                            {req.component_name} &bull; {req.semester_display_name}
+                          </p>
+                        </div>
                       </div>
+                      <div className="shrink-0 pt-0.5">{renderStatusPill(req.effective_status)}</div>
                     </div>
-                    {renderStatusPill(req.effective_status)}
-                  </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
-                    {req.message}
-                  </p>
+                    {/* Priority Row 2: Deadline & Progress */}
+                    <div className="rounded-xl bg-slate-50/80 dark:bg-[#202020] border border-slate-200/70 dark:border-[#2e2e2e] p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-[#B0B0B0]">
+                          <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          <span>{formatShortIstDate(req.deadline)}</span>
+                        </span>
+                        {req.status === "draft" ? (
+                          <span className="text-slate-400 italic">Not published</span>
+                        ) : (
+                          <span className="font-bold text-emerald-700 dark:text-[#5DD62C]">
+                            {req.submitted_count}/{req.total_recipients} Submitted
+                          </span>
+                        )}
+                      </div>
+                      {req.status !== "draft" && (
+                        <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-[#2d2d2d] overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-emerald-500 dark:bg-[#5DD62C] transition-all"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      )}
+                    </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                    <span>Deadline: {formatShortIstDate(req.deadline)}</span>
-                    {req.status !== "draft" && (
-                      <span className="font-bold text-emerald-700 dark:text-[#5DD62C]">
-                        {req.submitted_count}/{req.total_recipients} Submitted
-                      </span>
+                    {/* Expandable Secondary Details */}
+                    {isExpanded && (
+                      <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-white dark:bg-[#141414] p-3 space-y-2 text-xs">
+                        <div>
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#808080]">
+                            Student Notice Message
+                          </span>
+                          <p className="text-slate-700 dark:text-[#D8D8D8] leading-relaxed mt-0.5">
+                            {req.message}
+                          </p>
+                        </div>
+                        {req.status !== "draft" && (
+                          <div className="flex items-center justify-between text-slate-500 dark:text-[#A3A3A3] pt-1 border-t border-slate-100 dark:border-[#242424]">
+                            <span>Pending Students: <strong className="text-slate-800 dark:text-[#F8F8F8]">{req.pending_count}</strong></span>
+                            <span>Completion: <strong className="text-slate-800 dark:text-[#F8F8F8]">{pct}%</strong></span>
+                          </div>
+                        )}
+                      </div>
                     )}
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => openDetailModal(req)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
-                    >
-                      Progress
-                    </button>
-                    {req.status !== "archived" && (
+                    {/* Action Controls + Expandable Toggle */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openDetailModal(req)}
+                          className="px-3 py-1.5 min-h-[36px] rounded-xl border border-slate-200 dark:border-[#2e2e2e] text-xs font-semibold text-slate-700 dark:text-[#F8F8F8] cursor-pointer"
+                        >
+                          Progress
+                        </button>
+                        {req.status !== "archived" && (
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(req)}
+                            className="px-3 py-1.5 min-h-[36px] rounded-xl border border-slate-200 dark:border-[#2e2e2e] text-xs font-semibold text-slate-700 dark:text-[#F8F8F8] cursor-pointer"
+                          >
+                            Edit
+                          </button>
+                        )}
+                        {req.status === "draft" && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmAction({ type: "publish", item: req })}
+                            className="px-3 py-1.5 min-h-[36px] rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
+                          >
+                            Publish
+                          </button>
+                        )}
+                        {req.status === "active" && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmAction({ type: "close", item: req })}
+                            className="px-3 py-1.5 min-h-[36px] rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer"
+                          >
+                            Close
+                          </button>
+                        )}
+                        {isExpanded && (req.status === "active" || req.status === "closed") && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmAction({ type: "archive", item: req })}
+                            className="px-3 py-1.5 min-h-[36px] rounded-xl border border-slate-200 dark:border-[#2e2e2e] text-xs font-semibold text-slate-600 dark:text-[#A3A3A3] cursor-pointer"
+                          >
+                            Archive
+                          </button>
+                        )}
+                        {isExpanded && req.status === "draft" && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmAction({ type: "delete", item: req })}
+                            className="px-3 py-1.5 min-h-[36px] rounded-xl border border-rose-200 dark:border-rose-900/50 text-xs font-semibold text-rose-600 dark:text-rose-400 cursor-pointer"
+                          >
+                            Delete
+                          </button>
+                        )}
+                      </div>
+
                       <button
                         type="button"
-                        onClick={() => openEditModal(req)}
-                        className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                        onClick={() => toggleCardDetails(req.id)}
+                        className="inline-flex items-center gap-1 px-2 py-1.5 min-h-[36px] text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] cursor-pointer"
                       >
-                        Edit
+                        <span>{isExpanded ? "Less" : "Details"}</span>
+                        {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </button>
-                    )}
-                    {req.status === "draft" && (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmAction({ type: "publish", item: req })}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
-                      >
-                        Publish
-                      </button>
-                    )}
-                    {req.status === "active" && (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmAction({ type: "close", item: req })}
-                        className="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold cursor-pointer"
-                      >
-                        Close
-                      </button>
-                    )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
@@ -882,9 +966,9 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                     PGPA Component *
                   </label>
                   <select
@@ -898,7 +982,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                         setFormTitle(getSuggestedTitle(c?.name));
                       }
                     }}
-                    className="w-full h-9 px-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#141414] text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] disabled:opacity-60"
+                    className="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] disabled:opacity-60"
                   >
                     {components.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -909,14 +993,14 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                     Academic Semester *
                   </label>
                   <select
                     value={formSemesterId}
                     disabled={Boolean(editingRequest && editingRequest.status !== "draft")}
                     onChange={(e) => setFormSemesterId(e.target.value)}
-                    className="w-full h-9 px-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#141414] text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] disabled:opacity-60"
+                    className="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] disabled:opacity-60"
                   >
                     {semesters.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -928,7 +1012,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                   Notification Title *
                 </label>
                 <input
@@ -939,12 +1023,12 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                     setTitleManuallyEdited(true);
                   }}
                   placeholder="Internship Submission Required"
-                  className="w-full h-9 px-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#141414] text-xs font-semibold text-slate-900 dark:text-[#F5F5F5]"
+                  className="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                   Notification Message *
                 </label>
                 <textarea
@@ -952,21 +1036,21 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                   value={formMessage}
                   onChange={(e) => setFormMessage(e.target.value)}
                   placeholder="Students who completed their internship during the semester break must submit their internship details and supporting certificate."
-                  className="w-full p-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#141414] text-xs text-slate-900 dark:text-[#F5F5F5] resize-none"
+                  className="w-full p-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                   Submission Deadline (Asia/Kolkata IST) *
                 </label>
                 <div className="relative">
-                  <Calendar className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="datetime-local"
                     value={formDeadline}
                     onChange={(e) => setFormDeadline(e.target.value)}
-                    className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#141414] text-xs font-semibold text-slate-900 dark:text-[#F5F5F5]"
+                    className="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8]"
                   />
                 </div>
               </div>

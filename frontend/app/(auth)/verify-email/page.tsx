@@ -140,16 +140,16 @@ export default function VerifyEmailPage() {
               />
             </svg>
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            Email Verification Portal
+          <h1 className="mt-4 pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
+            Email Verification
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-            CCE-PGPA &bull; Firebase Authentication Security
+          <p className="mt-1.5 pgpa-label text-slate-500 dark:text-[#A3A3A3]">
+            CCE-PGPA &bull; Account Verification Status
           </p>
         </div>
 
         {/* Card Container */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none space-y-6">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs dark:border-[#2e2e2e] dark:bg-[#181818] space-y-5">
           {/* Case 1: Firebase user is currently signed in */}
           {firebaseUser ? (
             <div className="space-y-6">

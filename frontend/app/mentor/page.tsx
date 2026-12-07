@@ -378,18 +378,18 @@ export default function MentorDashboardPage() {
 
 
   return (
-    <div className="min-h-screen bg-[#fafbfc] dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-12 transition-colors">
+    <div className="min-h-screen bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-12 transition-colors">
       {/* Sairam Institutional Header */}
-      <header className="border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs transition-colors">
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:py-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-30 border-b border-slate-200/90 dark:border-[#242424] bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md shadow-2xs transition-colors">
+        <div className="mx-auto max-w-7xl px-3.5 py-2.5 sm:px-6 lg:px-8">
           {/* Mobile Header Bar (< md) */}
           <div className="flex md:hidden items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setIsMobileActionsOpen(true)}
                 aria-label="Open mentor navigation menu"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -403,11 +403,11 @@ export default function MentorDashboardPage() {
                 type="button"
                 onClick={loadData}
                 disabled={isLoadingData}
-                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-600 dark:text-[#D8D8D8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
                 title="Refresh mentor submissions"
                 aria-label="Refresh submissions"
               >
-                <svg className={`w-4 h-4 ${isLoadingData ? "animate-spin text-blue-600" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <svg className={`w-4 h-4 ${isLoadingData ? "animate-spin text-[#FFB347] dark:text-[#5DD62C]" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
               </button>
@@ -419,7 +419,7 @@ export default function MentorDashboardPage() {
                 id="mentor-mobile-header-signout"
                 aria-label="Sign Out"
                 title="Sign Out"
-                className="flex h-8 w-8 sm:h-9 sm:w-auto items-center justify-center sm:px-2.5 sm:py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex h-9 w-9 sm:w-auto items-center justify-center sm:px-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
               >
                 <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
@@ -429,9 +429,9 @@ export default function MentorDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsMobileActionsOpen(true)}
-                className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 font-bold text-xs active:scale-95 transition-all cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 dark:bg-[#202020] border border-slate-200 dark:border-[#2e2e2e] text-slate-700 dark:text-[#5DD62C] font-bold text-xs active:scale-95 transition-all cursor-pointer"
                 aria-label="Open mentor menu"
-                title="Open menu & actions"
+                title="Open menu & tools"
               >
                 {user?.full_name
                   ?.split(" ")
@@ -540,27 +540,27 @@ export default function MentorDashboardPage() {
       {/* Main Container */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6 pb-8 md:pb-10">
         {/* Mentor Overview Banner */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-[#292929] bg-white dark:bg-[#111111] p-5 sm:p-6 shadow-xs">
+        <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-6 shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
+            <div className="min-w-0">
               {user?.role === "hod" ? (
-                <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-950/60 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-950/50 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
-                  HOD Assigned Mentee Portal &bull; {students.length} Assigned Students
+                  HOD Mentee Portal &bull; {students.length} Mentees
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 dark:bg-[#337418]/30 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418] mb-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-                  Faculty Mentorship Portal &bull; Active Evaluation
+                <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 dark:bg-[#222222] px-3 py-1 text-xs font-semibold text-slate-700 dark:text-[#5DD62C] border border-slate-200 dark:border-[#2e2e2e] mb-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFB347] dark:bg-[#5DD62C]" />
+                  Faculty Mentorship Portal
                 </div>
               )}
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5]">
+              <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
                 Welcome, {user?.full_name}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-2xl">
+              </h1>
+              <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-2xl">
                 {user?.role === "hod"
-                  ? "You are managing your personal assigned mentees. Inspect submissions, evaluate certificates, and record verification decisions. Use the Go to HOD Dashboard button to return to department-wide oversight."
-                  : "Review, evaluate, and verify supporting evidence submitted by your assigned cohort mentees. Provide remarks and track performance grade points."}
+                  ? "Evaluate assigned mentee submissions, certificates, and manual component points."
+                  : "Verify mentee evidence, add evaluation remarks, and manage PGPA component points."}
               </p>
               {(user?.role === "hod" || user?.accessible_portals?.includes("hod")) && (
                 <div className="mt-3">
@@ -568,7 +568,7 @@ export default function MentorDashboardPage() {
                     href="/hod"
                     id="btn-goto-hod-dashboard-banner"
                     prefetch={true}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[38px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
                   >
                     <span>Go to HOD Dashboard &rarr;</span>
                   </Link>
@@ -577,38 +577,38 @@ export default function MentorDashboardPage() {
             </div>
 
             {/* Quick Metrics */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-              <div className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/70 dark:bg-[#181818] p-3.5 text-center min-w-[110px]">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A3A3A3]">
-                  Assigned Mentees
+            <div className="grid grid-cols-2 sm:flex items-center gap-3 shrink-0">
+              <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3.5 text-center sm:min-w-[125px]">
+                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">
+                  Mentees
                 </p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
+                <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">
                   {students.length}
                 </p>
-                <p className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">CCE II Year Section A</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">II Year Sec A</p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/70 dark:bg-[#181818] p-3.5 text-center min-w-[110px]">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-[#5DD62C]">
+              <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3.5 text-center sm:min-w-[125px]">
+                <p className="text-xs font-semibold text-slate-700 dark:text-[#5DD62C]">
                   Submissions
                 </p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
+                <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">
                   {submissions.length}
                 </p>
-                <p className="text-[10px] text-blue-600 dark:text-[#5DD62C] font-medium">Recorded activities</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3]">Recorded</p>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-6 flex items-center gap-2 border-t border-slate-100 dark:border-[#292929] pt-4 flex-wrap">
+          <div className="mt-5 flex items-center gap-2 border-t border-slate-100 dark:border-[#292929] pt-4 overflow-x-auto scrollbar-none sm:flex-wrap">
             <button
               type="button"
               onClick={() => setActiveTab("submissions")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-blue-600 text-white shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-[#1E2A33] dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               Mentee Submissions ({submissions.length})
@@ -616,29 +616,29 @@ export default function MentorDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("roster")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "roster"
-                  ? "bg-blue-600 text-white shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-[#1E2A33] dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
-              Assigned Mentee Cohort ({students.length})
+              Mentee Roster ({students.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("messages")}
-              className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 relative rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "messages"
-                  ? "bg-blue-600 text-white shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-[#1E2A33] dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.974-.974 5.96 5.96 0 01.996-3.036A7.48 7.48 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
               </svg>
-              <span>Messages & Remarks</span>
+              <span>Messages &amp; Remarks</span>
               {unreadMessagesCount > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[9px] font-bold text-white animate-pulse">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                   {unreadMessagesCount}
                 </span>
               )}
@@ -662,19 +662,19 @@ export default function MentorDashboardPage() {
 
         {/* Tab 1: Submissions Explorer */}
         {activeTab === "submissions" && (
-          <div className="rounded-2xl border border-slate-200/90 dark:border-[#292929] bg-white dark:bg-[#111111] p-5 sm:p-6 shadow-xs space-y-5">
+          <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs space-y-5">
             {/* Filter and Search Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-[#292929]">
-              <div className="relative flex-1 max-w-md">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pb-4 border-b border-slate-100 dark:border-[#292929]">
+              <div className="relative sm:col-span-2 lg:col-span-5">
                 <input
                   type="text"
-                  placeholder="Search by student, register number, or activity title..."
+                  placeholder="Search student, reg no, or activity..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818] px-3.5 py-2 pl-9 text-xs text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:bg-white dark:focus:bg-[#181818] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-2xs"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] px-3.5 pl-9 text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:bg-white dark:focus:bg-[#202020] focus:border-[#FFB347] dark:focus:border-[#5DD62C]"
                 />
                 <svg
-                  className="absolute left-3 top-2.5 h-4 w-4 text-slate-400 dark:text-[#A3A3A3]"
+                  className="absolute left-3 top-3 h-4 w-4 text-slate-400 dark:text-[#808080]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -684,14 +684,15 @@ export default function MentorDashboardPage() {
                 </svg>
               </div>
 
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="sm:col-span-2 lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {/* Mentee Selector */}
                 <select
                   value={selectedMenteeId}
                   onChange={(e) => setSelectedMenteeId(e.target.value)}
-                  className="rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-blue-500 shadow-2xs"
+                  aria-label="Filter submissions by mentee"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
-                  <option value="all">All Assigned Mentees ({students.length})</option>
+                  <option value="all">All Mentees ({students.length})</option>
                   {students.map((st) => (
                     <option key={st.student_id} value={st.student_id}>
                       {st.full_name} ({st.register_number || "No Reg"})
@@ -703,7 +704,8 @@ export default function MentorDashboardPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-blue-500 shadow-2xs"
+                  aria-label="Filter submissions by status"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Statuses</option>
                   <option value="pending">Submitted (Pending)</option>
@@ -717,7 +719,7 @@ export default function MentorDashboardPage() {
                   value={semesterFilter}
                   onChange={(e) => setSemesterFilter(e.target.value)}
                   aria-label="Filter submissions by semester"
-                  className="rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-blue-500 shadow-2xs"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Semesters</option>
                   <option value="1">Semester 1</option>

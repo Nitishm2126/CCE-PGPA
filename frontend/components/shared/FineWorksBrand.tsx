@@ -46,56 +46,61 @@ export const FineWorksBrand: React.FC<FineWorksBrandProps> = ({
   };
 
   const logoSizes = {
-    sm: "h-7 w-auto",
-    md: "h-8 w-auto sm:h-9",
-    lg: "h-10 w-auto sm:h-11",
+    sm: "h-7 w-7",
+    md: "h-8 w-8 sm:h-9 sm:w-9",
+    lg: "h-10 w-10 sm:h-11 sm:w-11",
   };
 
-  const content = (
-    <div className={`inline-flex items-center gap-2 sm:gap-2.5 shrink-0 ${className}`}>
+  const brandBlock = (
+    <div className={`inline-flex items-center gap-2.5 sm:gap-3 min-w-0 ${className}`}>
       {/* Official Website Logo */}
       <img
         src="/websitelogo.png"
         alt="CCE Logo"
-        className={`${logoSizes[size]} object-contain shrink-0 drop-shadow-2xs`}
+        className={`${logoSizes[size]} object-contain shrink-0`}
       />
 
-      {/* Clean CCE Wordmark */}
-      <div className="flex items-center gap-1.5 shrink-0">
-        <span className={`font-extrabold tracking-tight text-slate-900 dark:text-[#F5F5F5] ${textSizes[size]}`}>
-          CCE
-        </span>
-      </div>
+      {/* Wordmark, Role Pill & Department Identity */}
+      <div className="flex flex-col min-w-0 leading-tight">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`font-bold tracking-tight text-slate-900 dark:text-[#F8F8F8] shrink-0 ${textSizes[size]}`}>
+            CCE-PGPA
+          </span>
 
-      {/* Role Pill - Compact on mobile */}
-      {roleMeta && (
-        <span
-          className={`hidden xs:inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-semibold border shrink-0 ${roleMeta.badgeClass}`}
-        >
-          {roleMeta.label}
-        </span>
-      )}
+          {roleMeta && (
+            <span
+              className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${roleMeta.badgeClass}`}
+            >
+              {roleMeta.label}
+            </span>
+          )}
+        </div>
+
+        {showDepartment && (
+          <>
+            <span className="sm:hidden text-[11px] text-slate-500 dark:text-[#A3A3A3] font-medium truncate mt-0.5">
+              Dept. of CCE &bull; SEC
+            </span>
+            <span className="hidden sm:block text-xs text-slate-500 dark:text-[#A3A3A3] font-medium truncate mt-0.5">
+              Department of Computer and Communication Engineering
+            </span>
+          </>
+        )}
+      </div>
     </div>
   );
 
   return (
-    <div className="flex flex-col min-w-0">
+    <div className="flex items-center min-w-0">
       {href ? (
-        <Link href={href} className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg">
-          {content}
+        <Link
+          href={href}
+          className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] dark:focus-visible:ring-[#5DD62C] rounded-lg min-w-0"
+        >
+          {brandBlock}
         </Link>
       ) : (
-        content
-      )}
-      {showDepartment && (
-        <>
-          <span className="sm:hidden text-[10px] text-slate-500 dark:text-[#A3A3A3] font-medium tracking-normal mt-0.5 truncate">
-            Dept. of CCE
-          </span>
-          <span className="hidden sm:inline-block text-[11px] text-slate-500 dark:text-[#A3A3A3] font-medium tracking-normal mt-0.5 truncate">
-            Department of Computer and Communication Engineering (CCE)
-          </span>
-        </>
+        brandBlock
       )}
     </div>
   );

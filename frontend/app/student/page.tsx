@@ -547,10 +547,10 @@ export default function StudentDashboardPage() {
   const firstName = fullName.split(" ")[0] || "Student";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0A0A0A] flex flex-col font-sans text-slate-900 dark:text-[#F5F5F5] transition-colors">
+    <div className="min-h-screen bg-[#F6F8FA] dark:bg-[#0F0F0F] flex flex-col font-sans text-slate-900 dark:text-[#F8F8F8] transition-colors">
       {/* Toast Notification Banner */}
       {toastMessage && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-xl bg-slate-900 dark:bg-[#181818] text-white dark:text-[#F5F5F5] px-4 py-3 shadow-xl flex items-center justify-between gap-3 text-xs animate-in fade-in slide-in-from-top-2 border border-slate-700 dark:border-[#292929]">
+        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-xl bg-slate-900 dark:bg-[#181818] text-white dark:text-[#F8F8F8] px-4 py-3 shadow-lg flex items-center justify-between gap-3 text-xs sm:text-[13px] animate-in fade-in slide-in-from-top-2 border border-slate-700 dark:border-[#2e2e2e]">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             <span>{toastMessage}</span>
@@ -661,22 +661,22 @@ export default function StudentDashboardPage() {
         {activeTab === "dashboard" && (
           <div className="space-y-6">
             {/* Simplified Student Welcome Section */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+            <div className="bg-white dark:bg-[#181818] rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
               <div className="space-y-1">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
                   Welcome back, {firstName}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Department of Computer and Communication Engineering (CCE)
+                <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3]">
+                  Department of Computer &amp; Communication Engineering &bull; {profile?.semester || "Active Semester"}
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => handleOpenSubmitModal(null)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#337418] dark:hover:bg-[#275913] dark:text-[#F8F8F8] dark:border-[#337418] font-bold text-xs shadow-xs active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] dark:border-transparent font-bold text-xs sm:text-[13px] active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
                 <span>Submit Activity</span>
@@ -684,41 +684,41 @@ export default function StudentDashboardPage() {
             </div>
 
             {/* Academic Summary Strip */}
-            <div className="bg-white dark:bg-[#111111] rounded-2xl border border-slate-200 dark:border-[#292929] p-4 sm:p-5 shadow-2xs transition-colors">
+            <div className="bg-white dark:bg-[#181818] rounded-2xl border border-slate-200 dark:border-[#2e2e2e] p-4 sm:p-5 shadow-2xs transition-colors">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-slate-50/70 dark:bg-[#181818]/70 p-3.5 rounded-xl border border-slate-200/60 dark:border-[#292929]/60">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+                <div className="bg-slate-50/80 dark:bg-[#202020] p-3.5 rounded-xl border border-slate-200/70 dark:border-[#2e2e2e]">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] block">
                     Register Number
                   </span>
-                  <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
+                  <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-[#F8F8F8]">
                     {profile?.register_number || "SEC25CO031"}
                   </p>
                 </div>
 
-                <div className="bg-slate-50/70 dark:bg-[#181818]/70 p-3.5 rounded-xl border border-slate-200/60 dark:border-[#292929]/60">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+                <div className="bg-slate-50/80 dark:bg-[#202020] p-3.5 rounded-xl border border-slate-200/70 dark:border-[#2e2e2e]">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] block">
                     Class Cohort
                   </span>
-                  <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#F5F5F5]">
+                  <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#F8F8F8]">
                     Year {profile?.year || 2} &bull; Sec {profile?.section || "A"} ({profile?.semester || "III SEM"})
                   </p>
                 </div>
 
-                <div className="bg-slate-50/70 dark:bg-[#181818]/70 p-3.5 rounded-xl border border-slate-200/60 dark:border-[#292929]/60">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+                <div className="bg-slate-50/80 dark:bg-[#202020] p-3.5 rounded-xl border border-slate-200/70 dark:border-[#2e2e2e]">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] block">
                     Academic Batch
                   </span>
-                  <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#F5F5F5]">
+                  <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#F8F8F8]">
                     {profile?.batch || "2025-2029"}
                   </p>
                 </div>
 
-                <div className="bg-slate-50/70 dark:bg-[#181818]/70 p-3.5 rounded-xl border border-slate-200/60 dark:border-[#292929]/60">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+                <div className="bg-slate-50/80 dark:bg-[#202020] p-3.5 rounded-xl border border-slate-200/70 dark:border-[#2e2e2e]">
+                  <span className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] block">
                     Assigned Mentor
                   </span>
                   <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <p className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
+                    <p className="text-sm font-bold text-slate-900 dark:text-[#F8F8F8]">
                       {studentData?.assigned_mentor?.full_name || (studentData as any)?.mentor_name || profile?.original_mentor_name || "Assigned Faculty"}
                     </p>
                     <DesignationBadge designation="Torch Bearer" size="sm" />
@@ -740,14 +740,14 @@ export default function StudentDashboardPage() {
             <ManualPointsSection token={token} />
 
             {/* Balanced PGPA Progress Summary Metrics Card */}
-            <div className="bg-white dark:bg-[#111111] rounded-2xl border border-slate-200 dark:border-[#292929] p-5 sm:p-6 shadow-2xs transition-colors">
+            <div className="bg-white dark:bg-[#181818] rounded-2xl border border-slate-200 dark:border-[#2e2e2e] p-5 sm:p-6 shadow-2xs transition-colors">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-[#292929]">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">
-                    Activity Submission Status
+                  <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
+                    Submission Summary
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-                    Real-time status of your student activity submissions and mentor audits
+                  <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                    Live verification breakdown across PGPA components
                   </p>
                 </div>
 
@@ -755,9 +755,9 @@ export default function StudentDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("components")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-blue-200 dark:border-[#337418]/60 bg-blue-50/80 dark:bg-[#337418]/25 hover:bg-blue-100 dark:hover:bg-[#337418]/40 text-blue-700 dark:text-[#5DD62C] font-semibold text-xs shadow-2xs transition-colors cursor-pointer min-h-[36px]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#337418]/60 bg-slate-50 dark:bg-[#337418]/25 hover:bg-slate-100 dark:hover:bg-[#337418]/40 text-slate-800 dark:text-[#5DD62C] font-semibold text-xs transition-colors cursor-pointer min-h-[38px]"
                 >
-                  <span>Browse All 14 Components</span>
+                  <span>Browse 14 Components</span>
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
@@ -766,51 +766,51 @@ export default function StudentDashboardPage() {
 
               {/* Metrics Grid */}
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="rounded-xl bg-emerald-50/60 dark:bg-[#122422] border border-emerald-200/70 dark:border-emerald-800/60 p-3.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-                    Approved Records
+                <div className="rounded-xl bg-emerald-50/70 dark:bg-[#14261c] border border-emerald-200/80 dark:border-emerald-800/50 p-3.5">
+                  <span className="text-xs font-semibold text-emerald-800 dark:text-[#5DD62C]">
+                    Approved
                   </span>
-                  <p className="text-2xl font-extrabold text-emerald-900 dark:text-[#5EEAD4] mt-1">
+                  <p className="text-2xl font-bold text-emerald-900 dark:text-[#F8F8F8] mt-1">
                     {achievementMetrics.approved}
                   </p>
-                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400/80 mt-0.5 block">
-                    Verified by Mentor
+                  <span className="text-xs text-emerald-700 dark:text-[#A3A3A3] mt-0.5 block">
+                    Verified records
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-blue-50/60 dark:bg-[#202020] border border-blue-200/70 dark:border-[#337418]/60 p-3.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-800 dark:text-[#5DD62C]">
+                <div className="rounded-xl bg-amber-50/70 dark:bg-[#202020] border border-amber-200/70 dark:border-[#2e2e2e] p-3.5">
+                  <span className="text-xs font-semibold text-amber-800 dark:text-[#FFB347]">
                     In Review
                   </span>
-                  <p className="text-2xl font-extrabold text-blue-900 dark:text-[#93C5FD] mt-1">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-1">
                     {achievementMetrics.pending}
                   </p>
-                  <span className="text-[10px] text-blue-700 dark:text-[#5DD62C]/80 mt-0.5 block">
-                    Awaiting Audit
+                  <span className="text-xs text-slate-600 dark:text-[#A3A3A3] mt-0.5 block">
+                    Awaiting mentor
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 dark:bg-[#181818] border border-slate-200/70 dark:border-[#292929] p-3.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#A3A3A3]">
-                    Draft Records
+                <div className="rounded-xl bg-slate-50 dark:bg-[#202020] border border-slate-200/80 dark:border-[#2e2e2e] p-3.5">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-[#A3A3A3]">
+                    Drafts
                   </span>
-                  <p className="text-2xl font-extrabold text-slate-900 dark:text-[#F5F5F5] mt-1">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-1">
                     {achievementMetrics.draft}
                   </p>
-                  <span className="text-[10px] text-slate-500 dark:text-[#A3A3A3] mt-0.5 block">
-                    Editable Submissions
+                  <span className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5 block">
+                    Saved locally
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-slate-100/60 dark:bg-[#1E293B]/70 border border-slate-200/80 dark:border-[#334155] p-3.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-[#94A3B8]">
+                <div className="rounded-xl bg-slate-50 dark:bg-[#202020] border border-slate-200/80 dark:border-[#2e2e2e] p-3.5">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-[#D8D8D8]">
                     Total Tracked
                   </span>
-                  <p className="text-2xl font-extrabold text-slate-900 dark:text-[#F5F5F5] mt-1">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-1">
                     {achievementMetrics.total}
                   </p>
-                  <span className="text-[10px] text-slate-600 dark:text-[#94A3B8] mt-0.5 block">
-                    Across 14 Categories
+                  <span className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5 block">
+                    All components
                   </span>
                 </div>
               </div>

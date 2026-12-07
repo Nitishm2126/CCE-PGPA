@@ -192,8 +192,8 @@ export const StudentDesktopNav: React.FC<StudentDesktopNavProps> = ({
   const desktopTabs = getDesktopTabs(unreadMessagesCount);
 
   return (
-    <div className="hidden md:flex items-center justify-between bg-white dark:bg-[#111111] border border-slate-200/90 dark:border-[#292929] px-3 py-1.5 rounded-xl shadow-2xs mb-6 transition-colors">
-      <div className="flex items-center gap-1">
+    <div className="hidden md:flex items-center justify-between bg-white dark:bg-[#141414] border border-slate-200/90 dark:border-[#292929] px-2.5 py-1.5 rounded-xl shadow-2xs mb-6 transition-colors overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-1 min-w-0">
         {desktopTabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -201,16 +201,16 @@ export const StudentDesktopNav: React.FC<StudentDesktopNavProps> = ({
               key={tab.id}
               type="button"
               onClick={() => onSelectTab(tab.id)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] whitespace-nowrap transition-all cursor-pointer min-h-[38px] ${
                 isActive
-                  ? "bg-[#FFB347]/20 dark:bg-[#202020] text-[#1E2A33] dark:text-[#5DD62C] font-bold border border-[#FFB347] dark:border-[#5DD62C]/40 shadow-2xs"
-                  : "text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#181818] font-medium"
+                  ? "bg-[#FFB347]/20 dark:bg-[#222222] text-[#1E2A33] dark:text-[#5DD62C] font-semibold border border-[#FFB347]/70 dark:border-[#5DD62C]/40"
+                  : "text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#1C1C1C] font-medium border border-transparent"
               }`}
             >
               <div className="relative">
                 {tab.icon}
                 {tab.badge !== undefined && tab.badge > 0 && (
-                  <span className="absolute -top-1 -right-1.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-rose-600 px-1 text-[8px] font-bold text-white shadow-xs">
+                  <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                     {tab.badge}
                   </span>
                 )}
@@ -239,7 +239,7 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
   return (
     <nav
       aria-label="Student Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-[70] md:hidden bg-white/98 dark:bg-[#0A0A0A]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#292929] shadow-[0_-2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_16px_rgba(0,0,0,0.6)] pb-[env(safe-area-inset-bottom,0px)] transition-colors !m-0 !mb-0"
+      className="fixed bottom-0 inset-x-0 z-[70] md:hidden bg-white/95 dark:bg-[#0F0F0F]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#242424] shadow-[0_-2px_10px_rgba(0,0,0,0.04)] dark:shadow-[0_-2px_12px_rgba(0,0,0,0.5)] pb-[env(safe-area-inset-bottom,0px)] transition-colors !m-0 !mb-0"
       style={{
         position: "fixed",
         bottom: 0,
@@ -254,7 +254,7 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
         willChange: "transform",
       }}
     >
-      <div className="grid grid-cols-5 items-center justify-around w-full max-w-md mx-auto px-1 py-1">
+      <div className="grid grid-cols-5 items-center justify-around w-full max-w-md mx-auto px-1 py-1.5">
         {mobileNavTabs.map((tab) => {
           const isActive = activeTab === tab.id;
 
@@ -265,28 +265,28 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
               onClick={() => onSelectTab(tab.id)}
               aria-label={tab.label}
               aria-current={isActive ? "page" : undefined}
-              className="relative flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-95 cursor-pointer min-h-[48px] select-none apple-tap-feedback"
+              className="relative flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-95 cursor-pointer min-h-[50px] select-none apple-tap-feedback"
             >
               {/* Fixed Icon Box for uniform baseline across all tabs */}
               <div
                 className={`flex h-5 w-5 items-center justify-center transition-colors relative ${
                   isActive
                     ? "text-[#1E2A33] dark:text-[#5DD62C]"
-                    : "text-slate-400 hover:text-slate-600 dark:text-[#737373] dark:hover:text-[#D4D4D4]"
+                    : "text-slate-400 hover:text-slate-600 dark:text-[#808080] dark:hover:text-[#D8D8D8]"
                 }`}
               >
                 {tab.icon}
                 {tab.badge !== undefined && tab.badge > 0 && (
-                  <span className="absolute -top-1 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-rose-600 px-1 text-[8px] font-bold text-white shadow-xs animate-pulse">
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                     {tab.badge}
                   </span>
                 )}
               </div>
 
               {/* Fixed Text Label Box with single-line truncation */}
-              <div className="h-3.5 flex items-center justify-center mt-1 w-full px-0.5">
+              <div className="h-4 flex items-center justify-center mt-1 w-full px-0.5">
                 <span
-                  className={`text-[10px] leading-none tracking-tight truncate max-w-full text-center ${
+                  className={`text-[11px] leading-none tracking-tight truncate max-w-full text-center ${
                     isActive
                       ? "font-bold text-[#1E2A33] dark:text-[#5DD62C]"
                       : "font-medium text-slate-500 dark:text-[#A3A3A3]"
@@ -299,7 +299,7 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
               {/* Active Indicator Dot / Pill */}
               <div className="h-1 flex items-center justify-center mt-0.5">
                 {isActive ? (
-                  <span className="h-1 w-3 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
+                  <span className="h-1 w-4 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
                 ) : (
                   <span className="h-1 w-1" />
                 )}

@@ -445,17 +445,17 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-100/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans">
+    <div className="min-h-screen flex flex-col bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] font-sans transition-colors">
       {/* 1. Official Administrator Header */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/90 dark:border-slate-800 shadow-xs">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-[#242424] shadow-2xs">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="flex min-h-14 sm:min-h-16 py-2 items-center justify-between gap-3">
             {/* Left: Mobile Toggle & FineWorks Brand */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100"
+                className="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
                 aria-label="Toggle mobile menu"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -980,33 +980,34 @@ export default function AdminDashboardPage() {
           {/* B. Main Content View Area */}
           <main className="flex-1 min-w-0 space-y-6 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] lg:pb-8">
             {/* Contextual Institutional View Banner */}
-            <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-6 shadow-2xs">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-[#5DD62C]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-[#5DD62C]">
                       Sri Sairam Engineering College
                     </span>
-                    <span className="text-slate-300">&bull;</span>
-                    <span className="text-[10px] font-semibold text-slate-500">Autonomous</span>
+                    <span className="text-slate-300 dark:text-[#404040]">&bull;</span>
+                    <span className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Autonomous</span>
                   </div>
-                  <h1 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                    {activeSection === "overview" && "Institutional Governance & Dashboard Overview"}
-                    {activeSection === "students" && "Student Cohort Management Directory"}
-                    {activeSection === "mentors" && "Faculty Mentors & Mentee Allocation"}
-                    {activeSection === "hods" && "Department Head Oversight & Governance"}
-                    {activeSection === "users" && "User Directory & Bulk Login Provisioning"}
-                    {activeSection === "allocation" && "Faculty Mentor Allocation Registry"}
-                    {activeSection === "semesters" && "Academic Configuration & Eight-Semester System"}
-                    {activeSection === "components" && "PGPA Components Catalogue & Semester Matrix"}
-                    {activeSection === "component-points" && "PGPA Component & Semester Point Settings"}
-                    {activeSection === "submissions" && "PGPA Student Achievements Audit"}
-                    {activeSection === "events" && "CCE Events & Forms Console"}
-                    {activeSection === "storage" && "Google Drive OAuth & Binary Storage Health"}
-                    {activeSection === "system" && "Institutional RBAC Permission Matrix"}
+                  <h1 className="mt-1 pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
+                    {activeSection === "overview" && "Dashboard Overview"}
+                    {activeSection === "students" && "Student Cohort Directory"}
+                    {activeSection === "mentors" && "Faculty Mentors & Allocation"}
+                    {activeSection === "hods" && "Department Head Oversight"}
+                    {activeSection === "users" && "User Directory & Login Accounts"}
+                    {activeSection === "allocation" && "Mentor Allocation Registry"}
+                    {activeSection === "semesters" && "Eight-Semester System"}
+                    {activeSection === "components" && "PGPA Components & Matrix"}
+                    {activeSection === "component-points" && "PGPA Component Point Settings"}
+                    {activeSection === "submissions" && "Student Achievements Audit"}
+                    {activeSection === "component-requests" && "Component Submission Requests"}
+                    {activeSection === "events" && "CCE Events & Forms"}
+                    {activeSection === "storage" && "Google Drive Storage Health"}
+                    {activeSection === "system" && "Security & RBAC Matrix"}
                   </h1>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Department of Computer and Communication Engineering (CCE) &bull; Cohort 2025-2029
+                  <p className="mt-1 pgpa-label text-slate-500 dark:text-[#A3A3A3]">
+                    Department of Computer &amp; Communication Engineering &bull; Cohort 2025-2029
                   </p>
                 </div>
 

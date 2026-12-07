@@ -215,20 +215,20 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
   }, [components, selectedSemesterTab]);
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#111111] p-4 sm:p-7 shadow-2xs transition-colors overflow-hidden w-full max-w-full">
+    <section className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs transition-colors overflow-hidden w-full max-w-full">
       {/* Header */}
-      <div className="flex flex-col gap-4 pb-6 border-b border-slate-200 dark:border-[#292929] lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 pb-5 border-b border-slate-200 dark:border-[#292929] lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5]">
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
               PGPA Components Catalogue
             </h2>
-            <span className="rounded-full bg-slate-100 dark:bg-[#181818] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] border border-slate-200 dark:border-[#292929]">
+            <span className="rounded-full bg-slate-100 dark:bg-[#222222] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] border border-slate-200 dark:border-[#2e2e2e]">
               {components.length} Categories
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A3A3A3] font-normal">
-            Component availability and submission rules configured via official PGPA Semester Matrix.
+          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] font-normal">
+            Availability and rules for {activeSemesterLabel}.
           </p>
         </div>
 
@@ -236,14 +236,14 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto max-w-full">
           {/* Semester Selector */}
           {semesters.length > 0 && onSemesterChange && (
-            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#181818] border border-slate-200 dark:border-[#292929] rounded-xl px-2.5 py-1 shrink-0">
-              <svg className="h-3.5 w-3.5 text-blue-600 dark:text-[#FFD84D] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <div className="flex items-center gap-2 bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-[#2e2e2e] rounded-xl px-3 h-10 shrink-0">
+              <svg className="h-4 w-4 text-[#E69528] dark:text-[#5DD62C] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
                 <line x1="16" x2="16" y1="2" y2="6" />
                 <line x1="8" x2="8" y1="2" y2="6" />
                 <line x1="3" x2="21" y1="10" y2="10" />
               </svg>
-              <label htmlFor="comp-sem-select" className="text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider shrink-0">
+              <label htmlFor="comp-sem-select" className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] shrink-0">
                 Semester:
               </label>
               <select
@@ -251,10 +251,10 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
                 value={selectedSemesterId || ""}
                 onChange={(e) => onSemesterChange(e.target.value)}
                 disabled={isLoading}
-                className="bg-transparent text-xs font-bold text-slate-800 dark:text-[#F5F5F5] border-none focus:outline-none cursor-pointer py-1"
+                className="bg-transparent text-xs sm:text-[13px] font-bold text-slate-800 dark:text-[#F8F8F8] border-none focus:outline-none cursor-pointer py-1 w-full sm:w-auto"
               >
                 {semesters.map((s) => (
-                  <option key={s.id} value={s.id} className="bg-white dark:bg-[#111111] text-slate-900 dark:text-[#F5F5F5]">
+                  <option key={s.id} value={s.id} className="bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F8F8F8]">
                     {s.display_name} (Sem {s.semester_number})
                   </option>
                 ))}
@@ -271,10 +271,10 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedSemesterTab(tab.id)}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs transition-all cursor-pointer min-h-[34px] ${
+                  className={`shrink-0 rounded-xl px-3.5 py-2 text-xs transition-all cursor-pointer min-h-[38px] ${
                     isSelected
-                      ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-900/70 font-semibold shadow-2xs"
-                      : "bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#292929] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#181818] hover:border-slate-300 dark:hover:border-[#3B4758] font-medium"
+                      ? "bg-[#FFB347]/20 dark:bg-[#222222] text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/70 dark:border-[#5DD62C]/40 font-semibold"
+                      : "bg-white dark:bg-[#202020] border border-slate-200 dark:border-[#2e2e2e] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] font-medium"
                   }`}
                 >
                   {tab.label}

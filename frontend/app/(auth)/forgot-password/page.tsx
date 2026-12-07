@@ -65,17 +65,17 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="w-full min-h-[100dvh] flex-1 flex flex-col justify-between bg-slate-50/50 dark:bg-[#0A0A0A] text-slate-900 dark:text-slate-100 overflow-x-hidden transition-colors">
-      {/* 1. Header with Brand, Department Name, Subtitle, Theme Toggle & Portal Login */}
-      <header className="w-full shrink-0 border-b border-slate-200/80 dark:border-[#292929] bg-white/80 dark:bg-[#111111]/80 backdrop-blur-xl sticky top-0 z-40 transition-colors">
+    <div className="w-full min-h-[100dvh] flex-1 flex flex-col justify-between bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] overflow-x-hidden transition-colors">
+      {/* 1. Header */}
+      <header className="w-full shrink-0 border-b border-slate-200/80 dark:border-[#242424] bg-white/90 dark:bg-[#141414]/90 backdrop-blur-md sticky top-0 z-40 transition-colors">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-14 sm:h-16 items-center justify-between gap-3 sm:gap-4">
+          <div className="flex min-h-14 sm:min-h-16 py-2 items-center justify-between gap-3 sm:gap-4">
             <FineWorksBrand showDepartment size="md" />
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <ThemeToggle size="sm" />
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#222222] hover:text-[#FFA21A] dark:hover:text-[#5DD62C] dark:hover:border-[#5DD62C]/40 transition-colors shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-semibold border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#222222] transition-colors"
               >
                 <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -88,21 +88,21 @@ export default function ForgotPasswordPage() {
       </header>
 
       {/* 2. Main Recovery Card Section */}
-      <section className="w-full flex-1 flex flex-col justify-center items-center px-4 sm:px-6 py-6 sm:py-8 md:py-10 min-h-0">
-        <div className="w-full max-w-[430px] mx-auto mb-3 flex items-center justify-between text-xs shrink-0">
+      <section className="w-full flex-1 flex flex-col justify-center items-center px-4 sm:px-6 py-6 sm:py-10 min-h-0">
+        <div className="w-full max-w-[440px] mx-auto mb-3.5 flex items-center justify-between text-xs sm:text-[13px] shrink-0">
           <Link
             href="/login"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#1E2A33] dark:text-[#5DD62C] hover:text-[#FFA21A] dark:hover:text-[#4ec224] transition-colors group"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#1E2A33] dark:text-[#5DD62C] hover:text-[#FFA21A] dark:hover:text-[#4ec224] transition-colors group py-1"
           >
             <span className="transition-transform group-hover:-translate-x-0.5">&larr;</span>
             <span>Back to Portal Login</span>
           </Link>
         </div>
 
-        <div className="w-full max-w-[430px] mx-auto rounded-2xl border border-slate-200/80 dark:border-[#292929] bg-white dark:bg-[#111111] p-6 sm:p-7 shadow-xl shadow-slate-200/50 dark:shadow-none space-y-5 transition-colors">
-          <div className="text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFB347]/15 dark:bg-[#5DD62C]/10 text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/30 dark:border-[#5DD62C]/20">
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="w-full max-w-[440px] mx-auto rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-7 shadow-xs space-y-5 transition-colors">
+          <div className="text-center pb-3 border-b border-slate-100 dark:border-[#292929]">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFB347]/15 dark:bg-[#5DD62C]/15 text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/35 dark:border-[#5DD62C]/25">
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -111,11 +111,11 @@ export default function ForgotPasswordPage() {
                 />
               </svg>
             </div>
-            <h1 className="mt-3 text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Password Recovery &amp; Setup
+            <h1 className="mt-3 pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
+              Password Setup &amp; Reset
             </h1>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              First-time activation or password reset for CCE-PGPA
+            <p className="mt-1 pgpa-label text-slate-500 dark:text-[#A3A3A3]">
+              Receive a secure reset link via your official college email
             </p>
           </div>
 
@@ -176,22 +176,14 @@ export default function ForgotPasswordPage() {
                 </div>
               )}
 
-              <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3 text-[11px] text-indigo-900 dark:border-[#292929] dark:bg-[#181818] dark:text-slate-300 space-y-1">
-                <p className="font-semibold text-xs flex items-center gap-1.5 text-indigo-950 dark:text-[#F5F5F5]">
-                  <svg className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  First-Time Student Password Setup
-                </p>
-                <p className="leading-relaxed">
-                  Enter your College Email. A secure password setup link will be dispatched directly to your college email address.
-                </p>
+              <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/70 dark:bg-[#202020] p-3 text-xs text-slate-600 dark:text-[#B0B0B0] leading-relaxed">
+                Enter your official college email (<code className="font-mono text-slate-800 dark:text-[#F8F8F8]">@sairamtap.edu.in</code> or <code className="font-mono text-slate-800 dark:text-[#F8F8F8]">@sairam.edu.in</code>) to receive a setup or reset link.
               </div>
 
               <div>
                 <label
                   htmlFor="recovery-identifier-input"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5"
                 >
                   College Email
                 </label>
@@ -204,18 +196,15 @@ export default function ForgotPasswordPage() {
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="Enter your college email"
                   disabled={isSubmitting}
-                  className="block w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:border-[#FFB347] focus:ring-[#FFB347]/30 dark:focus:border-[#5DD62C] dark:focus:ring-[#5DD62C]/20 disabled:opacity-60 transition duration-150"
+                  className="block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 focus:border-[#FFB347] focus:ring-[#FFB347]/30 dark:focus:border-[#5DD62C] dark:focus:ring-[#5DD62C]/20 disabled:opacity-60 transition duration-150"
                 />
-                <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                  Password setup emails are dispatched strictly to official domains (<code className="font-mono text-slate-700 dark:text-slate-300">@sairamtap.edu.in</code> or <code className="font-mono text-slate-700 dark:text-slate-300">@sairam.edu.in</code>).
-                </p>
               </div>
 
               <div className="pt-1">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:active:bg-[#44a81f] dark:text-[#0F0F0F] dark:border-transparent font-bold py-2.5 sm:py-3 text-xs sm:text-sm transition duration-150 disabled:opacity-60 shadow-xs cursor-pointer"
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:active:bg-[#44a81f] dark:text-[#0F0F0F] dark:border-transparent font-bold py-2.5 px-4 text-sm transition duration-150 disabled:opacity-60 shadow-xs cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>

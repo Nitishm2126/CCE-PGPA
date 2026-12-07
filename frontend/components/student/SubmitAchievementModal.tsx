@@ -936,25 +936,25 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
     <div
       className={
         isModal
-          ? "relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#111111] p-5 sm:p-7 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-7 text-left shadow-2xl transition-all border border-slate-200 dark:border-[#292929] custom-scrollbar"
-          : "w-full max-w-3xl mx-auto rounded-2xl bg-white dark:bg-[#111111] p-5 sm:p-8 text-left shadow-xs transition-all border border-slate-200 dark:border-[#292929]"
+          ? "relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#181818] p-5 sm:p-7 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-7 text-left shadow-xl transition-all border border-slate-200 dark:border-[#2e2e2e] custom-scrollbar"
+          : "w-full max-w-3xl mx-auto rounded-2xl bg-white dark:bg-[#181818] p-4 sm:p-7 text-left shadow-2xs transition-all border border-slate-200 dark:border-[#2e2e2e]"
       }
     >
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-[#292929]">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 id="submit-achievement-modal-title" className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">
+      <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#292929]">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 id="submit-achievement-modal-title" className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
               {currentSlug === "academics-gpa" ? "Record Semester GPA" : "Submit PGPA Achievement"}
             </h2>
-            <span className="rounded-full bg-blue-50 dark:bg-[#337418]/35 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418]">
+            <span className="rounded-full bg-[#FFB347]/20 dark:bg-[#5DD62C]/15 px-2.5 py-0.5 text-xs font-bold text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/50 dark:border-[#5DD62C]/35">
               {currentComponent?.credit_value ?? 3} Credits
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1">
             {currentSlug === "academics-gpa"
-              ? "Enter your verified university semester GPA and attach your marksheet."
-              : `Component-driven evaluation form for ${currentComponent?.name || "selected activity"}.`}
+              ? "Enter your semester GPA and upload your marksheet."
+              : `Form for ${currentComponent?.name || "selected activity"}.`}
           </p>
         </div>
 
@@ -1008,13 +1008,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         {/* ==================================================================== */}
         {/* Section 1 — Basic Details                                           */}
         {/* ==================================================================== */}
-        <div className="space-y-3 pt-1">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100 dark:border-[#292929]/60">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFB347] text-slate-900 text-[10px] font-bold">
+        <div className="space-y-3.5 pt-1">
+          <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFB347] dark:bg-[#5DD62C] text-[#1E2A33] dark:text-[#0F0F0F] text-xs font-bold shrink-0">
               1
             </span>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
-              Section 1 — Basic Details
+            <h3 className="text-sm font-bold text-slate-800 dark:text-[#F8F8F8]">
+              Basic Details
             </h3>
           </div>
 
@@ -1027,41 +1027,41 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     <ComponentIcon slug={lockedRequest.component_slug} className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5] truncate">
+                    <p className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-[#F8F8F8] truncate">
                       {lockedRequest.title}
                     </p>
-                    <p className="text-[11px] text-slate-600 dark:text-[#B0B0B0]">
+                    <p className="text-xs text-slate-600 dark:text-[#B0B0B0]">
                       {lockedRequest.component_name} &bull; {lockedRequest.semester_display_name}
                     </p>
                   </div>
                 </div>
                 {lockedRequest.is_submitted ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-[#5DD62C]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-[#5DD62C]">
                     <CheckCircle2 className="w-3 h-3" />
                     Already Submitted
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/80 dark:bg-[#1e1e1e] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#333]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/80 dark:bg-[#202020] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#333]">
                     <Lock className="w-3 h-3" />
-                    Component &amp; Semester Locked
+                    Locked by Request
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 {lockedRequest.message}
               </p>
-              <p className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-[#A3A3A3]">
-                <Calendar className="w-3 h-3" />
+              <p className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-[#A3A3A3]">
+                <Calendar className="w-3.5 h-3.5" />
                 <span>Deadline: <strong>{lockedRequest.deadline_ist}</strong></span>
               </p>
             </div>
           )}
 
           {/* Top Selectors: Semester and Component */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {/* Semester Selector */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider mb-1">
+              <label className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                 Academic Semester *
               </label>
               <select
@@ -1069,7 +1069,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 onChange={(e) => setSemesterId(e.target.value)}
                 disabled={isRequestLocked || isSubmitting || semesterLoading || isDefaultDisabled || semesters.length === 0}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 min-h-[38px] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] focus:border-[#FFB347] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] h-11 sm:h-10 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {semesterLoading ? (
                   <option value="">Loading active semesters...</option>
@@ -1086,19 +1086,19 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 )}
               </select>
               {isDefaultDisabled ? (
-                <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 font-medium leading-tight">
-                  ⚠️ Default semester ({defaultSemesterName}) is currently closed.
+                <p className="mt-1.5 text-xs text-amber-600 dark:text-amber-400 font-medium leading-snug">
+                  Default semester ({defaultSemesterName}) is currently closed.
                 </p>
               ) : semesters.length === 0 && !semesterLoading && (
-                <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400 font-medium leading-tight">
-                  ⚠️ No academic semesters are currently open for achievement submission.
+                <p className="mt-1.5 text-xs text-amber-600 dark:text-amber-400 font-medium leading-snug">
+                  No academic semesters are currently open for achievement submission.
                 </p>
               )}
             </div>
 
             {/* Component Selector */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider mb-1">
+              <label className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
                 PGPA Component *
               </label>
               <select
@@ -1106,7 +1106,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 onChange={(e) => setComponentId(e.target.value)}
                 disabled={isRequestLocked || isSubmitting}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 min-h-[38px] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] focus:border-[#FFB347] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] h-11 sm:h-10 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {activeComponents.map((c) => {
                   const isLocked = c.is_enabled_for_semester === false || c.submission_mode === "hod_excel_import";
@@ -2626,20 +2626,20 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         {/* ==================================================================== */}
         {/* Section 4 — Additional Remarks                                      */}
         {/* ==================================================================== */}
-        <div className="space-y-2 pt-3">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100 dark:border-[#292929]/60">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold">
+        <div className="space-y-2.5 pt-3">
+          <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFB347] dark:bg-[#5DD62C] text-[#1E2A33] dark:text-[#0F0F0F] text-xs font-bold shrink-0">
               4
             </span>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
-              Section 4 — Additional Remarks
+            <h3 className="text-sm font-bold text-slate-800 dark:text-[#F8F8F8]">
+              Additional Remarks
             </h3>
           </div>
           <div className="flex items-center justify-between mb-1">
-            <label htmlFor="submission-remarks" className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+            <label htmlFor="submission-remarks" className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8]">
               Additional Remarks (Optional)
             </label>
-            <span className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">
+            <span className="text-xs text-slate-400 dark:text-[#A3A3A3]">
               {remarks.length} / 500
             </span>
           </div>
@@ -2651,7 +2651,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
             onChange={(e) => setRemarks(e.target.value)}
             disabled={isSubmitting}
             placeholder="Add any additional details about your activity, organization or participation..."
-            className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#64748B] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none transition-colors"
+            className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:border-[#FFB347] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] resize-none transition-colors"
           />
         </div>
 
@@ -2666,27 +2666,27 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         {/* ==================================================================== */}
         {/* Section 5 — Actions                                                 */}
         {/* ==================================================================== */}
-        <div className="pt-3 border-t border-slate-200 dark:border-[#292929]">
+        <div className="pt-4 border-t border-slate-200 dark:border-[#292929]">
           <div className="flex items-center justify-between pb-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFB347] dark:bg-[#5DD62C] text-[#1E2A33] dark:text-[#0F0F0F] text-xs font-bold shrink-0">
                 5
               </span>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
-                Section 5 — Actions
+              <h3 className="text-sm font-bold text-slate-800 dark:text-[#F8F8F8]">
+                Submit Actions
               </h3>
             </div>
-            <span className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">
+            <span className="text-xs text-slate-400 dark:text-[#A3A3A3]">
               Verification Workflow
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2.5 pb-1">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pb-1">
             <button
               type="button"
               onClick={handleCancel}
               disabled={isSubmitting}
-              className="rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#181818] transition-colors cursor-pointer min-h-[38px]"
+              className="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#282828] transition-colors cursor-pointer min-h-[42px]"
             >
               Cancel
             </button>
@@ -2695,7 +2695,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               type="button"
               onClick={() => handleSubmit(false)}
               disabled={Boolean(lockedRequest?.is_submitted) || isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
-              className="rounded-xl border border-slate-300 dark:border-[#292929] bg-slate-50 dark:bg-[#181818] hover:bg-slate-100 dark:hover:bg-[#181818] px-4 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] transition-colors cursor-pointer min-h-[38px] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] hover:bg-slate-100 dark:hover:bg-[#282828] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#F8F8F8] transition-colors cursor-pointer min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Save as Draft
             </button>
@@ -2704,9 +2704,9 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               type="submit"
               disabled={Boolean(lockedRequest?.is_submitted) || isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
               id="btn-submit-achievement"
-              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2 text-xs font-bold shadow-xs transition-colors min-h-[38px] ${isDefaultDisabled || isComponentLocked
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-[13px] font-bold shadow-2xs transition-colors min-h-[42px] ${isDefaultDisabled || isComponentLocked
                 ? "bg-slate-400 dark:bg-slate-600 text-white cursor-not-allowed opacity-60"
-                : "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#337418] dark:hover:bg-[#275913] dark:text-[#F8F8F8] dark:border-[#337418] cursor-pointer"
+                : "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] dark:border-transparent cursor-pointer"
                 }`}
             >
               {isDefaultDisabled ? (

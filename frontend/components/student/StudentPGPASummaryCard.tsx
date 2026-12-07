@@ -65,22 +65,22 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
   const pgpa = pgpaData?.pgpa ?? null;
 
   return (
-    <div className="bg-white dark:bg-[#111111] rounded-2xl border border-slate-200 dark:border-[#292929] p-4 sm:p-6 shadow-xs space-y-5 transition-colors overflow-x-hidden min-w-0 max-w-full">
+    <div className="bg-white dark:bg-[#181818] rounded-2xl border border-slate-200 dark:border-[#2e2e2e] p-4 sm:p-6 shadow-2xs space-y-5 transition-colors overflow-x-hidden min-w-0 max-w-full">
       {/* 1. Header & Semester Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-[#292929]">
-        <div className="space-y-0.5">
+        <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="p-1.5 rounded-lg bg-[#FFB347]/20 dark:bg-blue-950/60 text-[#1E2A33] dark:text-blue-400">
+            <span className="p-1.5 rounded-lg bg-[#FFB347]/20 dark:bg-[#5DD62C]/15 text-[#1E2A33] dark:text-[#5DD62C]">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
               </svg>
             </span>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
               Point-Grade Performance Audit (PGPA)
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3]">
-            Official institutional evaluation based on the 14-component guidelines formula: PGPA = (A1 &times; 0.6) + (GPA &times; 0.4)
+          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3]">
+            Formula: PGPA = (A1 &times; 0.6) + (GPA &times; 0.4)
           </p>
         </div>
 
@@ -88,7 +88,8 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
           <select
             value={selectedSemesterId}
             onChange={(e) => setSelectedSemesterId(e.target.value)}
-            className="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-800 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-[#FFB347] cursor-pointer max-w-full"
+            aria-label="Select semester for PGPA calculation"
+            className="h-10 px-3 text-xs sm:text-[13px] font-semibold rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-800 dark:text-[#F8F8F8] focus:outline-none focus:ring-2 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] cursor-pointer max-w-full flex-1 sm:flex-initial"
           >
             {semesters.map((s) => (
               <option key={s.id} value={s.id}>
@@ -101,7 +102,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
             <button
               type="button"
               onClick={onNavigateComponents}
-              className="px-3 py-1.5 rounded-xl border border-[#FFB347]/40 dark:border-blue-900/60 bg-[#FFB347]/15 dark:bg-blue-950/40 text-[#1E2A33] dark:text-blue-300 font-bold text-xs hover:bg-[#FFB347]/25 transition cursor-pointer shrink-0"
+              className="h-10 px-3.5 rounded-xl border border-[#FFB347]/50 dark:border-[#5DD62C]/40 bg-[#FFB347]/15 dark:bg-[#5DD62C]/15 text-[#1E2A33] dark:text-[#5DD62C] font-bold text-xs hover:bg-[#FFB347]/25 transition cursor-pointer shrink-0"
             >
               Browse 14 Components
             </button>
@@ -112,7 +113,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
       {/* 2. Main Score Highlights */}
       {loading ? (
         <div className="py-8 text-center text-xs text-slate-500">
-          <div className="inline-block animate-spin rounded-full h-6 w-6 border-3 border-amber-600 dark:border-amber-400 border-t-transparent mb-2" />
+          <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-[#FFB347] dark:border-[#5DD62C] border-t-transparent mb-2" />
           <p>Calculating verified PGPA score...</p>
         </div>
       ) : error ? (
@@ -123,73 +124,73 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {/* Card 1: Final PGPA */}
-            <div className="rounded-2xl bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-900 text-white p-5 shadow-xs relative overflow-hidden">
+            <div className="rounded-2xl bg-[#1E2A33] dark:bg-[#202020] border border-[#1E2A33] dark:border-[#5DD62C]/40 text-white p-5 relative overflow-hidden">
               <div className="relative z-10 flex flex-col justify-between h-full space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300 font-mono">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#FFB347] dark:text-[#5DD62C]">
                     Final PGPA Score
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white border border-white/20">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/15">
                     Sem {pgpaData?.semester_number || 1}
                   </span>
                 </div>
                 <div>
-                  <span className="text-4xl font-extrabold tracking-tight text-white">
+                  <span className="text-4xl font-bold tracking-tight text-white">
                     {pgpa !== null ? pgpa.toFixed(2) : "—"}
                   </span>
                   <span className="text-xs text-slate-300 font-medium ml-1.5">/ 10.0</span>
                 </div>
-                <p className="text-[11px] text-blue-200/80 leading-tight">
+                <p className="text-xs text-slate-300 leading-snug">
                   {pgpa !== null
-                    ? "Combined score: (A1 × 0.6) + (GPA × 0.4)"
+                    ? "(A1 × 0.6) + (GPA × 0.4)"
                     : "Awaiting Semester GPA for final weighting"}
                 </p>
               </div>
             </div>
 
             {/* Card 2: A1 Score (Component Activities) */}
-            <div className="rounded-2xl border border-indigo-100 dark:border-indigo-950/80 bg-indigo-50/50 dark:bg-[#131E2C] p-5 flex flex-col justify-between">
+            <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-5 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-400">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-[#A3A3A3]">
                     A1 Score (60% Weight)
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-[#282828] text-slate-700 dark:text-[#5DD62C] border border-slate-200 dark:border-[#333]">
                     {pgpaData?.total_credits_earned || 0} Credits
                   </span>
                 </div>
                 <div className="mt-2">
-                  <span className="text-3xl font-extrabold text-indigo-900 dark:text-indigo-200">
+                  <span className="text-3xl font-bold text-slate-900 dark:text-[#F8F8F8]">
                     {a1.toFixed(2)}
                   </span>
                   <span className="text-xs text-slate-400 font-medium ml-1">/ 10.0</span>
                 </div>
               </div>
-              <p className="text-[11px] text-indigo-700/80 dark:text-indigo-400/80 mt-2">
-                Formula: &Sigma;(Grade &times; Credit) / &Sigma;(Credits Attempted)
+              <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-2">
+                &Sigma;(Grade &times; Credit) / &Sigma;(Credits)
               </p>
             </div>
 
             {/* Card 3: Semester University GPA */}
-            <div className="rounded-2xl border border-emerald-100 dark:border-emerald-950/80 bg-emerald-50/50 dark:bg-[#122422] p-5 flex flex-col justify-between">
+            <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-[#14261c] p-5 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-emerald-800 dark:text-[#5DD62C]">
                     University GPA (40% Weight)
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-100/80 dark:bg-[#20382a] text-emerald-800 dark:text-[#5DD62C]">
                     Academics
                   </span>
                 </div>
                 <div className="mt-2">
-                  <span className="text-3xl font-extrabold text-emerald-900 dark:text-[#5EEAD4]">
+                  <span className="text-3xl font-bold text-emerald-900 dark:text-[#F8F8F8]">
                     {gpa !== null ? gpa.toFixed(2) : "—"}
                   </span>
                   <span className="text-xs text-slate-400 font-medium ml-1">/ 10.0</span>
                 </div>
               </div>
-              <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 mt-2">
-                {gpa !== null ? "Official university semester grade point average" : "Pending HOD semester GPA import"}
+              <p className="text-xs text-emerald-700/80 dark:text-[#A3A3A3] mt-2">
+                {gpa !== null ? "Official university semester GPA" : "Pending HOD semester GPA import"}
               </p>
             </div>
           </div>
@@ -224,7 +225,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
 
             {/* Collapsible Table of Component Results */}
             {expandedBreakdown && (
-              <div className="mt-3 rounded-xl border border-slate-200 dark:border-[#292929] overflow-hidden">
+              <div className="mt-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] overflow-x-auto">
                 {pgpaData?.results && pgpaData.results.length > 0 ? (
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>

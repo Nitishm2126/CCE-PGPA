@@ -187,11 +187,11 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
   }
 
   return (
-    <div className="w-full min-h-[100dvh] flex flex-col justify-between bg-slate-50/50 dark:bg-[#0A0A0A] text-slate-900 dark:text-slate-100 overflow-x-hidden transition-colors">
+    <div className="w-full min-h-[100dvh] flex flex-col justify-between bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] overflow-x-hidden transition-colors">
       {/* 1. Header with FineWorks Brand & Theme Toggle */}
-      <header className="w-full shrink-0 border-b border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl sticky top-0 z-40 transition-colors">
+      <header className="w-full shrink-0 border-b border-slate-200/80 dark:border-[#242424] bg-white/90 dark:bg-[#141414]/90 backdrop-blur-md sticky top-0 z-40 transition-colors">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-13 sm:h-14 items-center justify-between gap-4">
+          <div className="flex min-h-14 sm:min-h-16 py-2 items-center justify-between gap-3">
             <FineWorksBrand role={role} showDepartment size="md" />
             <ThemeToggle size="sm" />
           </div>
@@ -199,12 +199,12 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
       </header>
 
       {/* 2. Main Login Card Container */}
-      <main className="w-full max-w-md mx-auto px-4 sm:px-6 flex-1 flex flex-col justify-center items-center py-4 sm:py-6 min-h-0">
+      <main className="w-full max-w-[440px] mx-auto px-4 sm:px-6 flex-1 flex flex-col justify-center py-6 sm:py-10 min-h-0">
         {/* Navigation Breadcrumb / Role Switch Bar */}
-        <div className="w-full flex items-center justify-between mb-2 sm:mb-2.5 text-xs shrink-0">
+        <div className="w-full flex items-center justify-between gap-2 mb-4 text-xs sm:text-[13px] shrink-0">
           <Link
             href="/login"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition-colors py-1.5 min-h-[36px]"
           >
             <span>&larr;</span>
             <span>All Portals</span>
@@ -212,17 +212,17 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
 
           {/* Quick role switcher links */}
           {role !== "admin" && (
-            <div className="flex items-center gap-1 text-slate-400 shrink-0">
+            <div className="flex items-center gap-1 rounded-lg bg-slate-200/60 dark:bg-[#181818] p-0.5 border border-slate-200 dark:border-[#292929] shrink-0">
               {PUBLIC_SWITCH_ROLES.map((r) => {
                 const isCurrent = r === role;
                 return (
                   <Link
                     key={r}
                     href={ROLE_CONFIGS[r].path}
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-colors ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors min-h-[30px] inline-flex items-center ${
                       isCurrent
-                        ? "bg-slate-200 dark:bg-[#337418]/30 text-slate-900 dark:text-[#5DD62C] border border-transparent dark:border-[#5DD62C]/40 font-semibold cursor-default"
-                        : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                        ? "bg-white dark:bg-[#242424] text-slate-900 dark:text-[#5DD62C] shadow-2xs font-semibold cursor-default"
+                        : "text-slate-600 hover:text-slate-900 dark:text-[#A3A3A3] dark:hover:text-[#F8F8F8]"
                     }`}
                   >
                     {ROLE_CONFIGS[r].shortTitle}
@@ -233,44 +233,40 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
           )}
         </div>
 
-        {/* Main Heading centered above the Login Card */}
-        <div className="text-center mb-2.5 sm:mb-3.5 shrink-0">
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            CCE-PGPA <span className="text-[#FFB347] dark:text-[#5DD62C]">Management System</span>
-          </h2>
-        </div>
-
         {/* Signed Out Notification */}
         {justSignedOut && !user && (
           <div
             id="signed-out-success-alert"
             role="status"
-            className="w-full mb-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 p-2.5 text-xs text-emerald-900 dark:text-emerald-200 shadow-2xs flex items-center justify-between gap-2 shrink-0"
+            className="w-full mb-4 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/50 px-3.5 py-2.5 text-xs sm:text-[13px] text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-2 shrink-0"
           >
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="font-semibold">Signed out safely.</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+              <span className="font-medium">Signed out safely.</span>
             </div>
             <button
               type="button"
               onClick={() => setJustSignedOut(false)}
-              className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 font-bold cursor-pointer"
+              aria-label="Dismiss notification"
+              className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 font-bold cursor-pointer p-1 min-h-[32px] min-w-[32px]"
             >
-              ✕
+              &times;
             </button>
           </div>
         )}
 
-
         {/* Login Card */}
-        <div className="w-full rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs">
-          {/* Card Header */}
-          <div className="pb-3.5 mb-3.5 border-b border-slate-100 dark:border-slate-800">
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <div className="w-full rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-7 shadow-xs">
+          {/* Card Header with Proper Hierarchy */}
+          <div className="pb-4 mb-5 border-b border-slate-100 dark:border-[#292929]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#E69528] dark:text-[#5DD62C]">
+              CCE-PGPA Management System
+            </p>
+            <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8] mt-1">
               {currentConfig.portalTitle}
             </h1>
-            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Department of Computer and Communication Engineering (CCE)
+            <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1">
+              Sri Sairam Engineering College &bull; Dept. of CCE
             </p>
           </div>
 
@@ -278,25 +274,25 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
           {displayError && (
             <div
               role="alert"
-              className="mb-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/50 p-2.5 text-xs text-rose-800 dark:text-rose-200"
+              className="mb-4 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs sm:text-[13px] text-rose-800 dark:text-rose-200"
             >
-              <p className="font-semibold text-xs">Invalid Credentials</p>
+              <p className="font-semibold">Invalid Credentials</p>
               {displayError !== "Invalid Credentials" &&
                 !displayError.includes("Access Denied") &&
                 !displayError.includes("Unauthorized Role") &&
                 !displayError.includes("portal using") && (
-                  <p className="mt-0.5 text-rose-700 dark:text-rose-300 text-[11px] leading-tight">{displayError}</p>
+                  <p className="mt-0.5 text-rose-700 dark:text-rose-300 text-xs leading-snug">{displayError}</p>
                 )}
             </div>
           )}
 
           {/* Active Email/ID + Password Form (Firebase Authentication) */}
-          <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {/* Email / Identifier Field */}
             <div>
               <label
                 htmlFor="login-email-input"
-                className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5"
               >
                 {role === "student" ? "College Email or Register Number" : "College Email"}
               </label>
@@ -317,22 +313,22 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                     : "Enter your college email"
                 }
                 disabled={isSubmitting}
-                className={`block w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
+                className={`block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
               />
             </div>
 
             {/* Password Field */}
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between mb-1.5 gap-2">
                 <label
                   htmlFor="login-password-input"
-                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8]"
                 >
                   Password
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition-colors"
+                  className="text-xs sm:text-[13px] font-medium text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -348,13 +344,13 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your account password"
                   disabled={isSubmitting}
-                  className={`block w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 pr-10 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
+                  className={`block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 pr-11 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center justify-center w-11 text-slate-400 hover:text-slate-600 dark:hover:text-[#F8F8F8] cursor-pointer"
                 >
                   {showPassword ? (
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -376,7 +372,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                 type="submit"
                 id="login-submit-button"
                 disabled={isSubmitting}
-                className={`w-full flex items-center justify-center gap-2 rounded-xl py-2.5 px-4 font-semibold text-sm transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] ${themeDetails.buttonBg}`}
+                className={`w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl py-2.5 px-4 font-bold text-sm transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] ${themeDetails.buttonBg}`}
               >
                 {isSubmitting ? (
                   <>

@@ -76,7 +76,7 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
   return (
     <nav
       aria-label="HOD Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-[70] md:hidden bg-white/98 dark:bg-[#0A0A0A]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#292929] shadow-[0_-2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_16px_rgba(0,0,0,0.6)] pb-[env(safe-area-inset-bottom,0px)] transition-colors !m-0 !mb-0"
+      className="fixed bottom-0 inset-x-0 z-[70] md:hidden bg-white/95 dark:bg-[#0F0F0F]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#242424] shadow-[0_-2px_10px_rgba(0,0,0,0.04)] dark:shadow-[0_-2px_12px_rgba(0,0,0,0.5)] pb-[env(safe-area-inset-bottom,0px)] transition-colors !m-0 !mb-0"
       style={{
         position: "fixed",
         bottom: 0,
@@ -91,7 +91,7 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
         willChange: "transform",
       }}
     >
-      <div className="grid grid-cols-5 items-center justify-around w-full max-w-md mx-auto px-1 py-1">
+      <div className="grid grid-cols-5 items-center justify-around w-full max-w-md mx-auto px-1 py-1.5">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -101,28 +101,28 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
               onClick={() => onSelectTab(tab.id)}
               aria-label={tab.label}
               aria-current={isActive ? "page" : undefined}
-              className="relative flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-95 cursor-pointer min-h-[48px] select-none apple-tap-feedback"
+              className="relative flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-95 cursor-pointer min-h-[50px] select-none apple-tap-feedback"
             >
               {/* Fixed Icon Box */}
               <div
-                className={`flex h-6 w-6 items-center justify-center transition-colors relative ${
+                className={`flex h-5 w-5 items-center justify-center transition-colors relative ${
                   isActive
                     ? "text-[#1E2A33] dark:text-[#5DD62C]"
-                    : "text-slate-400 hover:text-slate-600 dark:text-[#737373] dark:hover:text-[#D4D4D4]"
+                    : "text-slate-400 hover:text-slate-600 dark:text-[#808080] dark:hover:text-[#D8D8D8]"
                 }`}
               >
                 {tab.icon}
                 {tab.badge !== undefined && tab.badge > 0 && (
-                  <span className="absolute -top-1 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[9px] font-bold text-white shadow-xs animate-pulse">
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                     {tab.badge}
                   </span>
                 )}
               </div>
 
               {/* Fixed Label Box */}
-              <div className="h-3.5 flex items-center justify-center mt-1 w-full px-0.5">
+              <div className="h-4 flex items-center justify-center mt-1 w-full px-0.5">
                 <span
-                  className={`text-[10px] leading-none tracking-tight truncate max-w-full text-center ${
+                  className={`text-[11px] leading-none tracking-tight truncate max-w-full text-center ${
                     isActive
                       ? "font-bold text-[#1E2A33] dark:text-[#5DD62C]"
                       : "font-medium text-slate-500 dark:text-[#A3A3A3]"
@@ -135,7 +135,7 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
               {/* Active Indicator Dot */}
               <div className="h-1 flex items-center justify-center mt-0.5">
                 {isActive ? (
-                  <span className="h-1 w-3 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
+                  <span className="h-1 w-4 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
                 ) : (
                   <span className="h-1 w-1" />
                 )}
@@ -149,10 +149,10 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
           type="button"
           onClick={onOpenMore}
           aria-label="Open more tools and actions"
-          className="relative flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-95 cursor-pointer min-h-[48px] select-none apple-tap-feedback text-slate-500 hover:text-slate-700 dark:text-[#737373] dark:hover:text-[#D4D4D4]"
+          className="relative flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-95 cursor-pointer min-h-[50px] select-none apple-tap-feedback text-slate-500 hover:text-slate-700 dark:text-[#808080] dark:hover:text-[#D8D8D8]"
         >
           <div
-            className={`flex h-6 w-6 items-center justify-center transition-colors ${
+            className={`flex h-5 w-5 items-center justify-center transition-colors ${
               isMoreActive ? "text-[#1E2A33] dark:text-[#5DD62C]" : ""
             }`}
           >
@@ -164,9 +164,9 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
               />
             </svg>
           </div>
-          <div className="h-3.5 flex items-center justify-center mt-1 w-full px-0.5">
+          <div className="h-4 flex items-center justify-center mt-1 w-full px-0.5">
             <span
-              className={`text-[10px] leading-none tracking-tight font-medium text-center ${
+              className={`text-[11px] leading-none tracking-tight font-medium text-center ${
                 isMoreActive
                   ? "font-bold text-[#1E2A33] dark:text-[#5DD62C]"
                   : "text-slate-500 dark:text-[#A3A3A3]"
@@ -177,7 +177,7 @@ export const HODBottomNav: React.FC<HODBottomNavProps> = ({
           </div>
           <div className="h-1 flex items-center justify-center mt-0.5">
             {isMoreActive ? (
-              <span className="h-1 w-3 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
+              <span className="h-1 w-4 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
             ) : (
               <span className="h-1 w-1" />
             )}

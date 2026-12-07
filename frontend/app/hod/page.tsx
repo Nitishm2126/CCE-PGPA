@@ -421,18 +421,18 @@ export default function HODDashboardPage() {
 
 
   return (
-    <div className="min-h-screen bg-[#fafbfc] dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-12 transition-colors">
+    <div className="min-h-screen bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-12 transition-colors">
       {/* Sairam Institutional Header */}
-      <header className="border-b border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs transition-colors">
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:py-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-30 border-b border-slate-200/90 dark:border-[#242424] bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md shadow-2xs transition-colors">
+        <div className="mx-auto max-w-7xl px-3.5 py-2.5 sm:px-6 lg:px-8">
           {/* Mobile Header Bar (< md) */}
           <div className="flex md:hidden items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setIsMobileMoreOpen(true)}
                 aria-label="Open HOD navigation menu"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -446,11 +446,11 @@ export default function HODDashboardPage() {
                 type="button"
                 onClick={() => { void loadDepartmentData(); }}
                 disabled={loadingSubmissions || loadingStudents}
-                className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-600 dark:text-[#D8D8D8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
                 title="Refresh department submissions"
                 aria-label="Refresh submissions"
               >
-                <svg className={`w-4 h-4 ${loadingSubmissions ? "animate-spin text-amber-600" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <svg className={`w-4 h-4 ${loadingSubmissions ? "animate-spin text-[#FFB347] dark:text-[#5DD62C]" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
               </button>
@@ -462,7 +462,7 @@ export default function HODDashboardPage() {
                 id="hod-mobile-header-signout"
                 aria-label="Sign Out"
                 title="Sign Out"
-                className="flex h-8 w-8 sm:h-9 sm:w-auto items-center justify-center sm:px-2.5 sm:py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex h-9 w-9 sm:w-auto items-center justify-center sm:px-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
               >
                 <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
@@ -472,7 +472,7 @@ export default function HODDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsMobileMoreOpen(true)}
-                className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-bold text-xs active:scale-95 transition-all cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 dark:bg-[#202020] border border-amber-200 dark:border-[#2e2e2e] text-amber-800 dark:text-[#5DD62C] font-bold text-xs active:scale-95 transition-all cursor-pointer"
                 aria-label="Open HOD menu"
                 title="Open menu & tools"
               >
@@ -576,26 +576,25 @@ export default function HODDashboardPage() {
       {/* Main Container */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6 pb-8 md:pb-10">
         {/* Department Overview Banner & Key Metrics */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-[#292929] bg-white dark:bg-[#111111] p-5 sm:p-6 shadow-xs">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
+        <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-6 shadow-2xs">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
-                Department-Wide View-Only Access
+                Department Oversight
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5]">
-                Department Submissions & Audit Oversight
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-2xl">
-                Oversight authority for CCE Second-Year student cohort (61 students).
-                Activities and supporting evidence submitted by students are recorded directly without requiring approval.
+              <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
+                Department Submissions &amp; Audit
+              </h1>
+              <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-2xl">
+                CCE Cohort ({students.length || 61} students) &bull; Review submissions, import grades, and issue component requests.
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <Link
                   href="/mentor"
                   id="btn-goto-mentor-portal-banner"
                   prefetch={true}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[38px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
                   title="Switch to Faculty Mentor portal to manage assigned mentees"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -607,83 +606,83 @@ export default function HODDashboardPage() {
             </div>
 
             {/* Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/70 dark:bg-[#181818] p-3 text-center min-w-[100px]">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A3A3A3]">Students</p>
-                <p className="text-xl font-extrabold text-slate-900 dark:text-[#F5F5F5] mt-0.5">{overview?.total_students || students.length || 61}</p>
-                <p className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">II Year Sec A</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+              <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
+                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Students</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{overview?.total_students || students.length || 61}</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">II Year Sec A</p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/70 dark:bg-[#181818] p-3 text-center min-w-[100px]">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A3A3A3]">Mentors</p>
-                <p className="text-xl font-extrabold text-slate-900 dark:text-[#F5F5F5] mt-0.5">{overview?.total_mentors || uniqueMentors.length || 3}</p>
-                <p className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">Allocated</p>
+              <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
+                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Mentors</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{overview?.total_mentors || uniqueMentors.length || 3}</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">Allocated</p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/70 dark:bg-[#181818] p-3 text-center min-w-[100px]">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">Submissions</p>
-                <p className="text-xl font-extrabold text-slate-900 dark:text-[#F5F5F5] mt-0.5">{submissions.length}</p>
-                <p className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">Recorded</p>
+              <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
+                <p className="text-xs font-semibold text-amber-700 dark:text-[#5DD62C]">Submissions</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{submissions.length}</p>
+                <p className="text-xs text-amber-600 dark:text-[#A3A3A3] font-medium">Recorded</p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/70 dark:bg-[#181818] p-3 text-center min-w-[100px]">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A3A3A3]">Components</p>
-                <p className="text-xl font-extrabold text-slate-900 dark:text-[#F5F5F5] mt-0.5">{components.length || 13}</p>
-                <p className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">Catalogue</p>
+              <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
+                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Components</p>
+                <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{components.length || 13}</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">Catalogue</p>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-6 flex items-center gap-2 border-t border-slate-100 dark:border-[#292929] pt-4 flex-wrap">
+          <div className="mt-5 flex items-center gap-2 border-t border-slate-100 dark:border-[#292929] pt-4 overflow-x-auto scrollbar-none md:flex-wrap">
             <button
               type="button"
               onClick={() => setActiveTab("submissions")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
-              Department Submissions ({submissions.length})
+              Submissions ({submissions.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("students")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "students"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
-              Cohort Student Directory ({students.length})
+              Students ({students.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("overview")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
-              Mentorship Allocations
+              Mentors
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("messages")}
-              className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 relative rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "messages"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.974-.974 5.96 5.96 0 01.996-3.036A7.48 7.48 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
               </svg>
-              <span>Messages & Remarks</span>
+              <span>Messages</span>
               {unreadMessagesCount > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[9px] font-bold text-white animate-pulse">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                   {unreadMessagesCount}
                 </span>
               )}
@@ -691,24 +690,24 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("excel-import")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "excel-import"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span>Excel Import & Grading</span>
+              <span>Excel Import</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("pgpa-grades")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "pgpa-grades"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -719,10 +718,10 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("events")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "events"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -733,10 +732,10 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("component-requests")}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "component-requests"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-black font-bold shadow-2xs"
-                  : "bg-white dark:bg-[#181818] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#222222] border border-slate-200 dark:border-[#292929]"
+                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
               <Send className="h-3.5 w-3.5" />
@@ -766,9 +765,9 @@ export default function HODDashboardPage() {
 
         {/* Tab 1: Submissions Explorer */}
         {activeTab === "submissions" && (
-          <div className="rounded-2xl border border-slate-200/90 dark:border-[#292929] bg-white dark:bg-[#111111] p-5 sm:p-6 shadow-xs space-y-5">
+          <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs space-y-5">
             {/* Search and Multi-filter Bar */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pb-4 border-b border-slate-100 dark:border-[#292929]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pb-4 border-b border-slate-100 dark:border-[#292929]">
               {/* Search text */}
               <div className="relative">
                 <input
@@ -776,10 +775,10 @@ export default function HODDashboardPage() {
                   placeholder="Search student, reg no, or title..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818] px-3.5 py-2 pl-9 text-xs text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:bg-white dark:focus:bg-[#181818] focus:border-amber-500 focus:ring-1 focus:ring-amber-500 shadow-2xs"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] px-3.5 pl-9 text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:bg-white dark:focus:bg-[#202020]"
                 />
                 <svg
-                  className="absolute left-3 top-2.5 h-4 w-4 text-slate-400 dark:text-[#A3A3A3]"
+                  className="absolute left-3 top-3 h-4 w-4 text-slate-400 dark:text-[#808080]"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -794,7 +793,8 @@ export default function HODDashboardPage() {
                 <select
                   value={selectedComponentId}
                   onChange={(e) => setSelectedComponentId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-amber-500 shadow-2xs"
+                  aria-label="Filter submissions by component"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All PGPA Components ({components.length})</option>
                   {components.map((c) => (
@@ -810,7 +810,8 @@ export default function HODDashboardPage() {
                 <select
                   value={selectedMentorName}
                   onChange={(e) => setSelectedMentorName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-amber-500 shadow-2xs"
+                  aria-label="Filter submissions by mentor"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Faculty Mentors</option>
                   {uniqueMentors.map((m) => (
@@ -827,7 +828,7 @@ export default function HODDashboardPage() {
                   value={selectedSemester}
                   onChange={(e) => setSelectedSemester(e.target.value)}
                   aria-label="Filter submissions by semester"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-amber-500 shadow-2xs"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Semesters</option>
                   <option value="1">Semester 1</option>
@@ -847,7 +848,8 @@ export default function HODDashboardPage() {
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-[#F5F5F5] focus:border-amber-500 shadow-2xs"
+                  aria-label="Filter submissions by status"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Statuses</option>
                   <option value="pending">Submitted</option>

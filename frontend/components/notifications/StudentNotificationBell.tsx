@@ -260,7 +260,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Notifications"
         title="View Notifications & Submission Requests"
-        className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all cursor-pointer"
+        className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 dark:hover:bg-[#282828] active:scale-95 transition-all cursor-pointer"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (
@@ -272,7 +272,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
 
       {/* Flyout Notification Centre */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-[340px] sm:w-[410px] max-h-[85vh] rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xl z-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-x-3 top-16 sm:inset-x-auto sm:absolute sm:right-0 sm:top-auto sm:mt-2 sm:w-[410px] max-h-[82vh] rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] shadow-xl z-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Header */}
           <div className="px-4 py-3 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between bg-slate-50/60 dark:bg-[#202020]/40">
             <div className="flex items-center gap-2">
@@ -312,22 +312,20 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                filter === "all"
-                  ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
-                  : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              }`}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${filter === "all"
+                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
+                : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
             >
               All
             </button>
             <button
               type="button"
               onClick={() => setFilter("unread")}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                filter === "unread"
-                  ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
-                  : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              }`}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${filter === "unread"
+                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
+                : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
             >
               Unread only ({unreadCount})
             </button>
@@ -363,11 +361,10 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                     <div
                       key={`req_${req.id}`}
                       onClick={() => handleMarkRequestRead(req)}
-                      className={`p-3.5 space-y-2 transition-colors cursor-pointer ${
-                        isUnreadPending
-                          ? "bg-[#FFB347]/10 dark:bg-[#5DD62C]/5"
-                          : "hover:bg-slate-50 dark:hover:bg-[#202020]/40"
-                      }`}
+                      className={`p-3.5 space-y-2 transition-colors cursor-pointer ${isUnreadPending
+                        ? "bg-[#FFB347]/10 dark:bg-[#5DD62C]/5"
+                        : "hover:bg-slate-50 dark:hover:bg-[#202020]/40"
+                        }`}
                     >
                       <div className="flex items-start gap-2.5">
                         <div className="w-8 h-8 rounded-lg bg-[#FFB347]/20 dark:bg-[#5DD62C]/15 text-[#1E2A33] dark:text-[#5DD62C] flex items-center justify-center shrink-0 mt-0.5">
@@ -447,11 +444,10 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                                 type="button"
                                 disabled={!req.can_submit}
                                 onClick={(e) => handleSubmitRequestNow(req, e)}
-                                className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[10px] font-bold transition-colors ${
-                                  req.can_submit
-                                    ? "bg-[#FFB347] hover:bg-[#FFA21A] text-[#1E2A33] dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-black cursor-pointer"
-                                    : "bg-slate-200 dark:bg-[#262626] text-slate-500 dark:text-slate-400 cursor-not-allowed opacity-70"
-                                }`}
+                                className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[10px] font-bold transition-colors ${req.can_submit
+                                  ? "bg-[#FFB347] hover:bg-[#FFA21A] text-[#1E2A33] dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-black cursor-pointer"
+                                  : "bg-slate-200 dark:bg-[#262626] text-slate-500 dark:text-slate-400 cursor-not-allowed opacity-70"
+                                  }`}
                               >
                                 <span>Submit Now</span>
                                 <ArrowRight className="w-3 h-3" />
@@ -474,22 +470,20 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                     <div
                       key={notif.id}
                       onClick={() => handleOpenNotification(notif)}
-                      className={`p-3.5 space-y-2 transition-colors cursor-pointer ${
-                        !notif.is_read
-                          ? "bg-blue-50/40 dark:bg-[#1a2333]/40"
-                          : "hover:bg-slate-50 dark:hover:bg-[#202020]/40"
-                      }`}
+                      className={`p-3.5 space-y-2 transition-colors cursor-pointer ${!notif.is_read
+                        ? "bg-blue-50/40 dark:bg-[#1a2333]/40"
+                        : "hover:bg-slate-50 dark:hover:bg-[#202020]/40"
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
-                              isUrgent
-                                ? "bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-300"
-                                : isImportant
+                            className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${isUrgent
+                              ? "bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-300"
+                              : isImportant
                                 ? "bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300"
                                 : "bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300"
-                            }`}
+                              }`}
                           >
                             {notif.priority}
                           </span>
@@ -505,9 +499,9 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                           <span className="text-[10px] text-slate-400">
                             {notif.published_at || notif.created_at
                               ? new Date(notif.published_at || notif.created_at!).toLocaleDateString(
-                                  [],
-                                  { month: "short", day: "numeric" }
-                                )
+                                [],
+                                { month: "short", day: "numeric" }
+                              )
                               : "Today"}
                           </span>
                           {notif.can_dismiss && (

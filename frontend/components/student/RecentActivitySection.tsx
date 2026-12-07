@@ -81,15 +81,15 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
         );
       case "pending":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-[#181818] px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-[#292929]">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-[#202020] px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-[#2e2e2e]">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
             Pending Mentor Review
           </span>
         );
       case "under_review":
         return (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-[#FFD84D] border border-amber-200 dark:border-amber-800/60">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
             Under Review
           </span>
         );
@@ -112,32 +112,32 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#111111] p-4 sm:p-7 shadow-2xs transition-colors overflow-x-hidden min-w-0 max-w-full">
+    <section className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs transition-colors overflow-x-hidden min-w-0 max-w-full">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-[#292929]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#292929]">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5]">
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
               Recent Activity
             </h2>
             {!isLoading && achievements.length > 0 && (
-              <span className="rounded-full bg-slate-100 dark:bg-[#181818] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] border border-slate-200 dark:border-[#292929]">
+              <span className="rounded-full bg-slate-100 dark:bg-[#222222] px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:text-[#D8D8D8] border border-slate-200 dark:border-[#2e2e2e]">
                 {achievements.length} Records
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A3A3A3] font-normal">
-            Submitted achievements and activity records
+          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] font-normal">
+            Submitted achievements and verification status
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap self-start sm:self-auto">
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap self-start sm:self-auto w-full sm:w-auto">
           {achievements.length > 0 && (
             <select
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(e.target.value)}
               aria-label="Filter activities by semester"
-              className="text-xs px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50 dark:bg-[#181818] text-slate-700 dark:text-[#F5F5F5] outline-hidden focus:ring-2 focus:ring-[#FFB347] font-medium"
+              className="h-10 text-xs sm:text-[13px] px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] outline-hidden focus:ring-2 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] font-medium flex-1 sm:flex-initial"
             >
               <option value="all">All Semesters</option>
               <option value="1">Semester 1</option>
