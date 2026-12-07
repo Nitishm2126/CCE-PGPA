@@ -203,7 +203,7 @@ export const StudentDesktopNav: React.FC<StudentDesktopNavProps> = ({
               onClick={() => onSelectTab(tab.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] whitespace-nowrap transition-all cursor-pointer min-h-[38px] ${
                 isActive
-                  ? "bg-[#FFB347]/20 dark:bg-[#222222] text-[#1E2A33] dark:text-[#5DD62C] font-semibold border border-[#FFB347]/70 dark:border-[#5DD62C]/40"
+                  ? "bg-[#FFB347]/20 dark:bg-[#222222] text-[#337418] dark:text-[#5DD62C] font-semibold border border-[#FFB347]/70 dark:border-[#5DD62C]/40"
                   : "text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#1C1C1C] font-medium border border-transparent"
               }`}
             >
@@ -271,7 +271,7 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
               <div
                 className={`flex h-5 w-5 items-center justify-center transition-colors relative ${
                   isActive
-                    ? "text-[#1E2A33] dark:text-[#5DD62C]"
+                    ? "text-[#337418] dark:text-[#5DD62C]"
                     : "text-slate-400 hover:text-slate-600 dark:text-[#808080] dark:hover:text-[#D8D8D8]"
                 }`}
               >
@@ -288,7 +288,7 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
                 <span
                   className={`text-[11px] leading-none tracking-tight truncate max-w-full text-center ${
                     isActive
-                      ? "font-bold text-[#1E2A33] dark:text-[#5DD62C]"
+                      ? "font-bold text-[#337418] dark:text-[#5DD62C]"
                       : "font-medium text-slate-500 dark:text-[#A3A3A3]"
                   }`}
                 >
@@ -299,7 +299,7 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
               {/* Active Indicator Dot / Pill */}
               <div className="h-1 flex items-center justify-center mt-0.5">
                 {isActive ? (
-                  <span className="h-1 w-4 rounded-full bg-[#FFB347] dark:bg-[#5DD62C] animate-apple-fade" />
+                  <span className="h-1 w-4 rounded-full bg-[#337418] dark:bg-[#5DD62C] animate-apple-fade" />
                 ) : (
                   <span className="h-1 w-1" />
                 )}

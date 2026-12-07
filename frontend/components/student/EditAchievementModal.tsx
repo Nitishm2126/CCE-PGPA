@@ -319,21 +319,22 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#111111] border border-slate-200 dark:border-[#292929] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-colors">
+      <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#292929] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-colors">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-[#292929] shrink-0">
-          <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-              {isApproved ? "Revise Approved Achievement" : "Edit Achievement Details"}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-[#292929] shrink-0">
+          <div className="min-w-0">
+            <h3 className="pgpa-h3 text-slate-900 dark:text-[#F8F8F8]">
+              {isApproved ? "Revise Approved Achievement" : "Edit Achievement"}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-              Update activity title, organizer, outcome, or replace evidence file
+            <p className="text-[13px] text-slate-500 dark:text-[#A3A3A3] mt-0.5 truncate">
+              Update activity details or replace evidence
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#181818] transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+            aria-label="Close edit dialog"
+            className="rounded-lg p-2 text-slate-400 hover:text-slate-700 dark:hover:text-[#F8F8F8] hover:bg-slate-100 dark:hover:bg-[#202020] transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center shrink-0"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -342,7 +343,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
           {error && (
             <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 p-3 text-xs text-rose-700 dark:text-rose-300">
               {error}
@@ -356,9 +357,9 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
               </svg>
               <div>
-                <p className="font-bold">Controlled Revision Workflow</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed">
-                  This achievement was previously approved. Saving changes will initiate an official revision workflow, resetting its status to &quot;Submitted for Review&quot; for your mentor to re-audit while preserving your prior verification history.
+                <p className="font-semibold">Controlled Revision Workflow</p>
+                <p className="mt-0.5 text-xs leading-relaxed">
+                  Saving changes resets this approved record to Pending Review for mentor re-verification.
                 </p>
               </div>
             </div>
@@ -366,22 +367,22 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
           {/* Pending Submission Notice */}
           {isPending && (
-            <div className="rounded-xl bg-blue-50 dark:bg-[#202020] border border-blue-200/80 dark:border-[#337418]/80 p-3 text-xs text-blue-800 dark:text-[#5DD62C] flex items-start gap-2">
-              <svg className="h-4 w-4 text-blue-600 dark:text-[#FFD84D] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <div className="rounded-xl bg-emerald-50/70 dark:bg-[#202020] border border-emerald-200 dark:border-[#337418]/70 p-3 text-xs text-emerald-900 dark:text-[#5DD62C] flex items-start gap-2">
+              <svg className="h-4 w-4 text-[#337418] dark:text-[#5DD62C] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
               </svg>
-              <p className="text-[11px] leading-relaxed">
-                This record is currently in the mentor review queue. You can update any fields or replace evidence files freely.
+              <p className="text-xs leading-relaxed">
+                Currently in the mentor review queue. Update fields or replace evidence anytime.
               </p>
             </div>
           )}
 
           {/* Component Banner */}
-          <div className="rounded-xl bg-slate-50 dark:bg-[#181818] p-3 border border-slate-200 dark:border-[#292929] text-xs">
-            <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-[#A3A3A3] tracking-wider">
-              PGPA Component
+          <div className="rounded-xl bg-slate-50 dark:bg-[#141414] px-3.5 py-2.5 border border-slate-200 dark:border-[#292929] flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-500 dark:text-[#A3A3A3]">
+              Component
             </span>
-            <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
+            <p className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] truncate">
               {achievement.component_name || "PGPA Component"}
             </p>
           </div>
@@ -389,23 +390,23 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
           {/* Component-Specific Form Content */}
           {isAcademics ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-blue-200 dark:border-[#337418] bg-blue-50/60 dark:bg-[#337418]/25 p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-blue-900 dark:text-[#5DD62C]">
-                    Academics / Anna University GPA
+              <div className="rounded-xl border border-emerald-200 dark:border-[#337418]/70 bg-emerald-50/50 dark:bg-[#337418]/20 p-3.5">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[13px] font-semibold text-emerald-950 dark:text-[#5DD62C]">
+                    Academics GPA
                   </span>
                   {calculatedGradePreview && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600 text-white font-bold text-xs shadow-xs">
-                      Tentative Grade: {calculatedGradePreview.grade} ({calculatedGradePreview.gp} GP)
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] font-semibold text-xs">
+                      Grade {calculatedGradePreview.grade} ({calculatedGradePreview.gp} GP)
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-blue-700 dark:text-[#5DD62C] mb-3">
-                  Enter your official Anna University Semester GPA on a 10.00 point scale. Grade Points are computed using Table B authoritative rules.
+                <p className="text-xs text-emerald-800 dark:text-[#CFCFCF] mb-3">
+                  Anna University GPA (0.00–10.00 scale) per Table B rules.
                 </p>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Semester GPA (0.00 – 10.00) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -417,7 +418,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     value={gpa}
                     onChange={(e) => setGpa(e.target.value)}
                     placeholder="e.g. 8.75"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   />
                 </div>
               </div>
@@ -425,23 +426,23 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
           ) : isClubsAndCells ? (
             <div className="space-y-4">
               {/* Clubs & Organizations Participation Header */}
-              <div className="rounded-xl border border-blue-200 dark:border-[#337418]/60 bg-blue-50/60 dark:bg-[#337418]/25 p-3.5 flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-blue-900 dark:text-[#5DD62C]">
-                    Clubs &amp; Organizations Participation
+              <div className="rounded-xl border border-emerald-200 dark:border-[#337418]/70 bg-emerald-50/50 dark:bg-[#337418]/20 p-3.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-emerald-950 dark:text-[#5DD62C]">
+                    Clubs &amp; Cells Participation
                   </p>
-                  <p className="text-[11px] text-blue-700 dark:text-[#5DD62C]">
+                  <p className="text-xs text-emerald-800 dark:text-[#CFCFCF] truncate">
                     {roleCategory} {roleCategory === "Event Participation" || roleCategory === "Winner" ? `(${eventLevel})` : ""}
                   </p>
                 </div>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-600 text-white font-bold text-xs shadow-xs">
-                  {calculatedClubsPointsPreview} Points
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] font-semibold text-xs shrink-0">
+                  {calculatedClubsPointsPreview} Pts
                 </span>
               </div>
 
               {/* Club / Organization Name */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Organization / Club Name (Optional)
                 </label>
                 <input
@@ -449,19 +450,19 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   value={clubName}
                   onChange={(e) => setClubName(e.target.value)}
                   placeholder="e.g. Rotary Club, CSI, GDSC, Music Club or any external org"
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                 />
               </div>
 
               {/* Role Category */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Participation Category
                 </label>
                 <select
                   value={roleCategory}
                   onChange={(e) => setRoleCategory(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                 >
                   <option value="Member">Club Member (100 Points)</option>
                   <option value="Event Participation">Event Participation (100 – 500 Points)</option>
@@ -475,13 +476,13 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               {/* Event Level if Participation or Winner */}
               {(roleCategory === "Event Participation" || roleCategory === "Winner") && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Event Level
                   </label>
                   <select
                     value={eventLevel}
                     onChange={(e) => setEventLevel(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   >
                     <option value="Within College">Within College</option>
                     <option value="Within State (Other College)">Within State (Other College)</option>
@@ -495,7 +496,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               {/* Activity Name & Date */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Activity / Event Name (Optional)
                   </label>
                   <input
@@ -503,42 +504,42 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     value={activityName}
                     onChange={(e) => setActivityName(e.target.value)}
                     placeholder="e.g. Annual Hackathon 2026"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Event Date
                   </label>
                   <input
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   />
                 </div>
               </div>
             </div>
           ) : isOnlineCert ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-blue-200 dark:border-[#337418]/60 bg-blue-50/60 dark:bg-[#337418]/25 p-3.5 flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-blue-900 dark:text-[#5DD62C]">
-                    Online Certification Details
+              <div className="rounded-xl border border-emerald-200 dark:border-[#337418]/70 bg-emerald-50/50 dark:bg-[#337418]/20 p-3.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-emerald-950 dark:text-[#5DD62C]">
+                    Online Certification
                   </p>
-                  <p className="text-[11px] text-blue-700 dark:text-[#5DD62C]">
+                  <p className="text-xs text-emerald-800 dark:text-[#CFCFCF] truncate">
                     {onlineCourse || "Certification"} &bull; {onlineProvider === "Other Approved Platform" ? (onlineCustomProvider || "Other") : onlineProvider}
                   </p>
                 </div>
                 {achievement.outcome && (
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#181818] text-blue-800 dark:text-[#5DD62C]">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white/90 dark:bg-[#141414] text-emerald-800 dark:text-[#5DD62C] shrink-0">
                     {achievement.outcome}
                   </span>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Certification Course Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -547,13 +548,13 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   value={onlineCourse}
                   onChange={(e) => setOnlineCourse(e.target.value)}
                   placeholder="e.g. Python for Data Science and Machine Learning"
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Platform / Provider <span className="text-rose-500">*</span>
                   </label>
                   <select
@@ -565,7 +566,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                         setOnlineCustomProvider("");
                       }
                     }}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   >
                     <option value="IITB Spoken Tutorials">IITB Spoken Tutorials</option>
                     <option value="Coursera">Coursera</option>
@@ -577,21 +578,21 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Completion Date
                   </label>
                   <input
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   />
                 </div>
               </div>
 
               {onlineProvider === "Other Approved Platform" && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Enter Platform / Provider Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -601,7 +602,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     value={onlineCustomProvider}
                     onChange={(e) => setOnlineCustomProvider(e.target.value)}
                     placeholder="Enter the approved platform name"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   />
                 </div>
               )}
@@ -609,14 +610,14 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Brief Description / Highlights (Optional)
                 </label>
                 <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] resize-none"
                   placeholder="Provide context or key learning outcomes..."
                 />
               </div>
@@ -625,7 +626,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
             <>
               {/* Title */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Activity Title <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -633,7 +634,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   placeholder="e.g. NPTEL Elite Gold Cloud Computing"
                 />
               </div>
@@ -641,13 +642,13 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               {/* Activity Type & Event Date */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Activity Type
                   </label>
                   <select
                     value={activityType}
                     onChange={(e) => setActivityType(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   >
                     <option value="Certification" className="dark:bg-[#181818] dark:text-[#F5F5F5]">Online Certification</option>
                     <option value="Hackathon" className="dark:bg-[#181818] dark:text-[#F5F5F5]">Hackathon / Contest</option>
@@ -660,56 +661,56 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Event / Completion Date
                   </label>
                   <input
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   />
                 </div>
               </div>
 
               {/* Organizer */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Organizing Body / Platform
                 </label>
                 <input
                   type="text"
                   value={organizer}
                   onChange={(e) => setOrganizer(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   placeholder="e.g. NPTEL / IIT Madras, Coursera, LeetCode"
                 />
               </div>
 
               {/* Outcome / Score */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Outcome / Score / Grade
                 </label>
                 <input
                   type="text"
                   value={outcome}
                   onChange={(e) => setOutcome(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[36px]"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
                   placeholder="e.g. 92% (Top 1%), First Place, Grade A+"
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Brief Description / Highlights
                 </label>
                 <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] resize-none"
                   placeholder="Provide context or key learning outcomes..."
                 />
               </div>
@@ -718,17 +719,17 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
           {/* Certificate / Supporting Evidence Options */}
           <div className="pt-2 border-t border-slate-200 dark:border-[#292929] space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-slate-800 dark:text-[#F5F5F5]">
-                Certificate / Evidence Status
+            <div className="flex items-center justify-between gap-2">
+              <label className="block text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
+                Evidence Status
               </label>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
                   certificateStatus === "uploaded"
-                    ? "bg-blue-50 text-blue-700 border-blue-200 dark:bg-[#337418]/25 dark:text-[#5DD62C] dark:border-[#337418]"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-[#337418]/25 dark:text-[#5DD62C] dark:border-[#337418]"
                     : certificateStatus === "yet_to_receive"
                     ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
-                    : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
+                    : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-[#202020] dark:text-slate-300 dark:border-[#2e2e2e]"
                 }`}
               >
                 {certificateStatus === "uploaded"
@@ -746,15 +747,15 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 onClick={() => setCertificateStatus("uploaded")}
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   certificateStatus === "uploaded"
-                    ? "border-blue-600 bg-blue-50/70 dark:bg-[#337418]/25 dark:border-[#5DD62C] shadow-2xs ring-1 ring-blue-500"
-                    : "border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818]"
+                    ? "border-emerald-600 bg-emerald-50/60 dark:bg-[#337418]/20 dark:border-[#5DD62C] shadow-2xs ring-1 ring-emerald-500/35 dark:ring-[#5DD62C]/35"
+                    : "border-slate-200 dark:border-[#292929] bg-white dark:bg-[#202020]"
                 }`}
               >
-                <span className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5] block">
-                  Upload Certificate
+                <span className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5] block">
+                  Upload Document
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-[#A3A3A3] block mt-0.5">
-                  Attach or update PDF file
+                <span className="text-xs text-slate-500 dark:text-[#A3A3A3] block mt-0.5">
+                  Attach or replace PDF
                 </span>
               </button>
 
@@ -837,8 +838,8 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
                 {/* Upload Replacement / Additional PDF */}
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 dark:text-[#A3A3A3] mb-1">
-                    {attachedFiles.length > 0 ? "Replace or Add Evidence File (PDF)" : "Upload PDF Evidence"}
+                  <label className="block text-xs font-medium text-slate-600 dark:text-[#CFCFCF] mb-1.5">
+                    {attachedFiles.length > 0 ? "Replace or Add PDF (up to 5 MB)" : "Upload PDF (up to 5 MB)"}
                   </label>
                   <input
                     type="file"
@@ -847,7 +848,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                       const f = e.target.files?.[0] || null;
                       setNewEvidenceFile(f);
                     }}
-                    className="w-full text-xs text-slate-500 dark:text-[#A3A3A3] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 dark:file:bg-[#181818] file:text-blue-700 dark:file:text-[#FFD84D] hover:file:bg-blue-100 cursor-pointer"
+                    className="w-full text-xs text-slate-500 dark:text-[#A3A3A3] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-slate-200 dark:file:border-[#2e2e2e] file:text-xs file:font-semibold file:bg-emerald-50 dark:file:bg-[#202020] file:text-[#2a6113] dark:file:text-[#5DD62C] hover:file:bg-emerald-100/70 dark:hover:file:bg-[#282828] cursor-pointer"
                   />
                   {newEvidenceFile && (
                     <p className="mt-1 text-[11px] text-emerald-600 dark:text-[#5EEAD4] font-medium">
@@ -873,11 +874,11 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
           {/* Student Remarks */}
           <div className="pt-2 border-t border-slate-200 dark:border-[#292929]">
-            <div className="flex items-center justify-between mb-1">
-              <label htmlFor="edit-remarks" className="block text-xs font-bold text-slate-800 dark:text-[#F5F5F5]">
-                Additional Remarks (Optional)
+            <div className="flex items-center justify-between mb-1.5">
+              <label htmlFor="edit-remarks" className="block text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
+                Remarks (Optional)
               </label>
-              <span className="text-[10px] text-slate-400 dark:text-[#A3A3A3]">
+              <span className="text-xs text-slate-400 dark:text-[#A3A3A3]">
                 {remarks.length} / 500
               </span>
             </div>
@@ -887,32 +888,32 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               maxLength={500}
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              placeholder="Add any additional details about your activity, organization or participation..."
-              className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              placeholder="Optional context about your activity..."
+              className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] resize-none"
             />
           </div>
 
           {/* Modal Actions */}
-          <div className="flex items-center justify-end gap-2.5 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] border-t border-slate-200 dark:border-[#292929]">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] border-t border-slate-200 dark:border-[#292929]">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-[#292929] text-slate-700 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#181818] transition-colors cursor-pointer min-h-[36px]"
+              className="w-full sm:w-auto px-4 h-10 text-sm font-medium rounded-xl text-slate-500 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] hover:bg-slate-100/80 dark:hover:bg-[#202020] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting || isApproved}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl text-white shadow-2xs transition-colors min-h-[36px] ${
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 h-10 text-sm font-semibold rounded-xl shadow-2xs transition-colors ${
                 isApproved
-                  ? "bg-slate-400 dark:bg-[#333333] cursor-not-allowed opacity-60"
-                  : "bg-blue-600 hover:bg-blue-700 cursor-pointer disabled:opacity-50"
+                  ? "bg-slate-400 dark:bg-[#333333] text-white cursor-not-allowed opacity-60"
+                  : "bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] cursor-pointer disabled:opacity-50"
               }`}
             >
               {isSubmitting && (
-                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
               )}
               <span>{isApproved ? "Locked (Approved)" : "Save Changes"}</span>
             </button>

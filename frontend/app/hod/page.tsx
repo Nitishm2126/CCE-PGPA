@@ -21,7 +21,11 @@ import { AppleLoadingScreen } from "@/components/shared/AppleLoadingScreen";
 import { HODBottomNav } from "@/components/hod/HODBottomNav";
 import { HODMobileActionsDrawer } from "@/components/hod/HODMobileActionsDrawer";
 import { formatSemester } from "@/lib/format-semester";
-import { FineWorksBrand } from "@/components/shared/FineWorksBrand";
+import {
+  HEADER_ICON_BTN_CLASS,
+  HEADER_ICON_SVG_CLASS,
+  PortalHeader,
+} from "@/components/shared/PortalHeader";
 import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
 import { ActivityInspectionModal } from "@/components/shared/ActivityInspectionModal";
 import { ManualPointsModal } from "@/components/mentor/ManualPointsModal";
@@ -420,187 +424,170 @@ export default function HODDashboardPage() {
   }
 
 
+  const hodInitials =
+    user?.full_name
+      ?.split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase())
+      .join("") || "HOD";
+
   return (
     <div className="min-h-screen bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-12 transition-colors">
-      {/* Sairam Institutional Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/90 dark:border-[#242424] bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md shadow-2xs transition-colors">
-        <div className="mx-auto max-w-7xl px-3.5 py-2.5 sm:px-6 lg:px-8">
-          {/* Mobile Header Bar (< md) */}
-          <div className="flex md:hidden items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <button
-                type="button"
-                onClick={() => setIsMobileMoreOpen(true)}
-                aria-label="Open HOD navigation menu"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
+      {/* Unified Shared Header */}
+      <PortalHeader
+        role="hod"
+        showDepartment={true}
+        maxWidthClass="max-w-7xl"
+        mobileBreakpoint="md"
+        onOpenMobileMenu={() => setIsMobileMoreOpen(true)}
+        mobileMenuAriaLabel="Open HOD navigation menu"
+        mobileActions={
+          <>
+            <button
+              type="button"
+              onClick={() => { void loadDepartmentData(); }}
+              disabled={loadingSubmissions || loadingStudents}
+              className={HEADER_ICON_BTN_CLASS}
+              title="Refresh department submissions"
+              aria-label="Refresh submissions"
+            >
+              <svg
+                className={`${HEADER_ICON_SVG_CLASS} ${loadingSubmissions ? "animate-spin text-[#FFB347] dark:text-[#5DD62C]" : ""}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
               >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-              <FineWorksBrand role="hod" size="sm" />
-            </div>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => { void loadDepartmentData(); }}
-                disabled={loadingSubmissions || loadingStudents}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-600 dark:text-[#D8D8D8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
-                title="Refresh department submissions"
-                aria-label="Refresh submissions"
-              >
-                <svg className={`w-4 h-4 ${loadingSubmissions ? "animate-spin text-[#FFB347] dark:text-[#5DD62C]" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-              </button>
-              <ThemeToggle size="sm" />
-              {/* Direct Sign Out in mobile header */}
-              <button
-                type="button"
-                onClick={handleLogout}
-                id="hod-mobile-header-signout"
-                aria-label="Sign Out"
-                title="Sign Out"
-                className="flex h-9 w-9 sm:w-auto items-center justify-center sm:px-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
-              >
-                <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-                </svg>
-                <span className="hidden sm:inline ml-1 text-xs font-semibold">Sign Out</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsMobileMoreOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 dark:bg-[#202020] border border-amber-200 dark:border-[#2e2e2e] text-amber-800 dark:text-[#5DD62C] font-bold text-xs active:scale-95 transition-all cursor-pointer"
-                aria-label="Open HOD menu"
-                title="Open menu & tools"
-              >
-                {user?.full_name
-                  ?.split(" ")
-                  .filter(Boolean)
-                  .slice(0, 2)
-                  .map((p) => p[0]?.toUpperCase())
-                  .join("") || "HOD"}
-              </button>
-            </div>
-          </div>
+            <ThemeToggle size="sm" />
 
-          {/* Desktop Header Bar (>= md) */}
-          <div className="hidden md:flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <FineWorksBrand role="hod" showDepartment size="md" />
+            <button
+              type="button"
+              onClick={handleLogout}
+              id="hod-mobile-header-signout"
+              aria-label="Sign Out"
+              title="Sign Out"
+              className="flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 min-[400px]:h-9 min-[400px]:w-9 shrink-0 items-center justify-center rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer"
+            >
+              <svg className={HEADER_ICON_SVG_CLASS} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+              </svg>
+            </button>
 
-            <div className="flex items-center gap-3 self-end sm:self-auto flex-wrap">
-              <div className="text-right hidden sm:block">
-                <div className="flex items-center gap-1.5 justify-end">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white">{user?.full_name || "Head of Department"}</p>
-                  <DesignationBadge designation="Torch Bearer" size="sm" />
-                </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">{user?.email}</p>
+            <button
+              type="button"
+              onClick={() => setIsMobileMoreOpen(true)}
+              className={`${HEADER_ICON_BTN_CLASS} rounded-full font-bold text-[11px] min-[375px]:text-xs text-slate-700 dark:text-[#5DD62C]`}
+              aria-label="Open HOD menu"
+              title="Open menu & tools"
+            >
+              {hodInitials}
+            </button>
+          </>
+        }
+        desktopActions={
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="text-right hidden xl:block mr-1">
+              <div className="flex items-center gap-1.5 justify-end">
+                <p className="text-xs font-semibold text-slate-900 dark:text-[#F8F8F8]">{user?.full_name || "Head of Department"}</p>
+                <DesignationBadge designation="Torch Bearer" size="sm" />
               </div>
-              <RoleBadge role="hod" />
-              <Link
-                href="/mentor"
-                id="btn-goto-mentor-portal"
-                prefetch={true}
-                className="rounded-lg border border-blue-500 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm"
-                title="Navigate directly to Faculty Mentor portal to manage assigned mentees"
-              >
-                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                <span>Go to Mentor Portal</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setExportStudentId("all");
-                  setIsExportModalOpen(true);
-                }}
-                id="btn-hod-export-data"
-                className="rounded-lg border border-amber-500 bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
-                title="Export CCE Department PGPA academic report as Excel or PDF"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                </svg>
-                <span>Export Data</span>
-              </button>
-              <ThemeToggle size="sm" />
-              <button
-                type="button"
-                onClick={() => setIsPointsConfigOpen(true)}
-                id="btn-hod-point-settings"
-                className="rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-[#5DD62C] dark:hover:text-[#5DD62C] transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                title="Manage PGPA Component & Semester Points Configuration"
-              >
-                <svg className="w-3.5 h-3.5 text-emerald-500 dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                </svg>
-                <span>PGPA Points</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsSettingsOpen(true)}
-                id="btn-hod-settings"
-                className="rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                title="Account Settings & Email Verification"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>Settings</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => router.push("/change-password")}
-                className="rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
-              >
-                Change Password
-              </button>
-
-              <button
-                type="button"
-                id="hod-signout-btn"
-                onClick={handleLogout}
-                className="rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-              >
-                Sign out
-              </button>
+              <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3]">{user?.email}</p>
             </div>
+            <RoleBadge role="hod" />
+            <Link
+              href="/mentor"
+              id="btn-goto-mentor-portal"
+              prefetch={true}
+              className="rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-3 h-9 text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <span>Mentor Portal</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setExportStudentId("all");
+                setIsExportModalOpen(true);
+              }}
+              id="btn-hod-export-data"
+              className="rounded-lg bg-[#337418] hover:bg-[#2a6113] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>Export</span>
+            </button>
+            <ThemeToggle size="sm" />
+            <button
+              type="button"
+              onClick={() => setIsPointsConfigOpen(true)}
+              id="btn-hod-point-settings"
+              className="rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 h-9 text-xs font-semibold text-slate-600 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#282828] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <svg className="w-3.5 h-3.5 text-emerald-500 dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+              <span>PGPA Points</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsSettingsOpen(true)}
+              id="btn-hod-settings"
+              className="rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 h-9 text-xs font-medium text-slate-600 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#282828] transition-colors cursor-pointer inline-flex items-center"
+            >
+              <span>Settings</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push("/change-password")}
+              className="hidden xl:inline-flex items-center rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 h-9 text-xs font-medium text-slate-600 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#282828] transition-colors cursor-pointer"
+            >
+              Password
+            </button>
+            <button
+              type="button"
+              id="hod-signout-btn"
+              onClick={handleLogout}
+              className="rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 px-3 h-9 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors cursor-pointer"
+            >
+              Sign out
+            </button>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* Main Container */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6 pb-8 md:pb-10">
         {/* Department Overview Banner & Key Metrics */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-6 shadow-2xs">
+        <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
-                Department Oversight
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-[#5DD62C]/15 px-3 py-0.5 text-xs font-medium text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200/70 dark:border-[#5DD62C]/30 mb-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#337418] dark:bg-[#5DD62C]" />
+                HOD Portal
               </div>
               <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
-                Department Submissions &amp; Audit
+                Department Audit
               </h1>
-              <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-2xl">
-                CCE Cohort ({students.length || 61} students) &bull; Review submissions, import grades, and issue component requests.
+              <p className="text-[13px] sm:text-sm text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-xl">
+                {students.length || 61} CCE students &bull; Submissions, PGPA grades, events &amp; requests
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <Link
                   href="/mentor"
                   id="btn-goto-mentor-portal-banner"
                   prefetch={true}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[38px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
-                  title="Switch to Faculty Mentor portal to manage assigned mentees"
+                  className="inline-flex items-center gap-2 px-3.5 h-9 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-800 dark:text-[#F8F8F8] text-xs font-semibold transition cursor-pointer"
+                  title="Switch to Faculty Mentor portal"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
-                  <span>Go to Mentor Portal &rarr;</span>
+                  <span>Switch to Mentor Portal &rarr;</span>
                 </Link>
               </div>
             </div>
@@ -608,27 +595,27 @@ export default function HODDashboardPage() {
             {/* Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
               <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
-                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Students</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-[#A3A3A3]">Students</p>
                 <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{overview?.total_students || students.length || 61}</p>
-                <p className="text-xs text-slate-400 dark:text-[#808080]">II Year Sec A</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">Cohort</p>
               </div>
 
               <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
-                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Mentors</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-[#A3A3A3]">Mentors</p>
                 <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{overview?.total_mentors || uniqueMentors.length || 3}</p>
-                <p className="text-xs text-slate-400 dark:text-[#808080]">Allocated</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">Assigned</p>
               </div>
 
               <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
-                <p className="text-xs font-semibold text-amber-700 dark:text-[#5DD62C]">Submissions</p>
+                <p className="text-xs font-medium text-[#337418] dark:text-[#5DD62C]">Submissions</p>
                 <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{submissions.length}</p>
-                <p className="text-xs text-amber-600 dark:text-[#A3A3A3] font-medium">Recorded</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">Total</p>
               </div>
 
               <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
-                <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">Components</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-[#A3A3A3]">Components</p>
                 <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{components.length || 13}</p>
-                <p className="text-xs text-slate-400 dark:text-[#808080]">Catalogue</p>
+                <p className="text-xs text-slate-400 dark:text-[#808080]">Active</p>
               </div>
             </div>
           </div>
@@ -638,9 +625,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("submissions")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -649,9 +636,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("students")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "students"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -660,9 +647,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("overview")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -671,9 +658,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("messages")}
-              className={`shrink-0 relative rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 relative rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "messages"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -690,9 +677,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("excel-import")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "excel-import"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -704,9 +691,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("pgpa-grades")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "pgpa-grades"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -718,9 +705,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("events")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "events"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -732,9 +719,9 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveTab("component-requests")}
-              className={`shrink-0 rounded-xl px-3.5 py-2 min-h-[38px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "component-requests"
-                  ? "bg-[#FFB347] text-slate-950 dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-bold shadow-2xs"
+                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -811,7 +798,7 @@ export default function HODDashboardPage() {
                   value={selectedMentorName}
                   onChange={(e) => setSelectedMentorName(e.target.value)}
                   aria-label="Filter submissions by mentor"
-                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-sm font-medium text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Faculty Mentors</option>
                   {uniqueMentors.map((m) => (
@@ -828,7 +815,7 @@ export default function HODDashboardPage() {
                   value={selectedSemester}
                   onChange={(e) => setSelectedSemester(e.target.value)}
                   aria-label="Filter submissions by semester"
-                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-sm font-medium text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Semesters</option>
                   <option value="1">Semester 1</option>
@@ -849,7 +836,7 @@ export default function HODDashboardPage() {
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
                   aria-label="Filter submissions by status"
-                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-xs font-semibold text-slate-700 dark:text-[#F8F8F8]"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 text-sm font-medium text-slate-700 dark:text-[#F8F8F8]"
                 >
                   <option value="all">All Statuses</option>
                   <option value="pending">Submitted</option>
@@ -904,15 +891,15 @@ export default function HODDashboardPage() {
                       <div
                         key={sub.id}
                         onClick={() => handleOpenSubmission(sub)}
-                        className="rounded-xl border border-slate-200/90 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818] p-4 shadow-2xs space-y-3 active:scale-[0.99] transition-all cursor-pointer"
+                        className="rounded-xl border border-slate-200/90 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-4 shadow-2xs space-y-3 active:scale-[0.99] transition-all cursor-pointer"
                       >
                         {/* Student Name & Status */}
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="font-bold text-slate-900 dark:text-[#F5F5F5] text-sm leading-snug truncate">
+                            <p className="font-semibold text-slate-900 dark:text-[#F8F8F8] text-sm leading-snug truncate">
                               {sub.student_name || "Student"}
                             </p>
-                            <p className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5">
+                            <p className="font-mono text-xs font-medium text-[#337418] dark:text-[#5DD62C] mt-0.5">
                               {sub.student_register_number || "—"}
                             </p>
                           </div>
@@ -921,14 +908,14 @@ export default function HODDashboardPage() {
 
                         {/* Mentor & Component & Semester */}
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                          <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                            Mentor: {mentorName}
+                          <span className="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#141414] px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-[#D4D4D4] border border-slate-200 dark:border-[#2e2e2e]">
+                            {mentorName}
                           </span>
-                          <span className="inline-flex items-center rounded-md bg-white dark:bg-[#111111] px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-[#F5F5F5] border border-slate-200 dark:border-[#292929]">
+                          <span className="inline-flex items-center rounded-md bg-white dark:bg-[#141414] px-2 py-0.5 text-xs font-medium text-slate-800 dark:text-[#F8F8F8] border border-slate-200 dark:border-[#2e2e2e]">
                             {sub.component_name || "PGPA Component"}
                           </span>
                           {(sub.semester || sub.semester_id || sub.semester_name) && (
-                            <span className="inline-flex items-center rounded-md bg-cyan-50 dark:bg-cyan-950/40 px-1.5 py-0.5 text-[10px] font-bold text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
+                            <span className="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#282828] px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-[#A3A3A3] border border-slate-200 dark:border-[#333]">
                               {formatSemester(sub.semester_id, sub.semester?.display_name || sub.semester_name)}
                             </span>
                           )}
@@ -936,34 +923,34 @@ export default function HODDashboardPage() {
 
                         {/* Title & Organizer */}
                         <div>
-                          <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">
+                          <p className="font-semibold text-slate-900 dark:text-[#F8F8F8] text-[13px] leading-snug">
                             {sub.title}
                           </p>
                           {sub.organizer && (
-                            <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5 truncate">
                               {sub.organizer}
                             </p>
                           )}
                         </div>
 
                         {/* Dates */}
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-[#A3A3A3] pt-2 border-t border-slate-200/60 dark:border-[#292929]">
-                          <span>Submitted: <strong className="text-slate-700 dark:text-slate-300">{formatDate(sub.submitted_at || sub.created_at)}</strong></span>
-                          <span>Event: <strong className="text-slate-700 dark:text-slate-300">{formatDate(sub.event_date)}</strong></span>
+                        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-[#A3A3A3] pt-2 border-t border-slate-200/70 dark:border-[#292929]">
+                          <span>Submitted: <strong className="font-medium text-slate-700 dark:text-slate-300">{formatDate(sub.submitted_at || sub.created_at)}</strong></span>
+                          <span>Event: <strong className="font-medium text-slate-700 dark:text-slate-300">{formatDate(sub.event_date)}</strong></span>
                         </div>
 
                         {/* Actions Row */}
-                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-[#292929]" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-[#292929]" onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center gap-2">
                             {hasFiles && (
                               <button
                                 type="button"
                                 onClick={() => handleViewEvidence(sub.files[0].id)}
                                 disabled={isOpeningFile === sub.files[0].id}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-[11px] font-semibold text-amber-700 dark:text-amber-300 active:scale-95 transition-all cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-emerald-200 dark:border-[#337418] bg-emerald-50/70 dark:bg-[#337418]/20 text-xs font-medium text-[#2a6113] dark:text-[#5DD62C] active:scale-95 transition-all cursor-pointer"
                               >
                                 {isOpeningFile === sub.files[0].id ? (
-                                  <span className="h-3 w-3 animate-spin rounded-full border-2 border-amber-600 border-t-transparent" />
+                                  <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
                                 ) : (
                                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -985,9 +972,9 @@ export default function HODDashboardPage() {
                                 });
                                 setIsMessageDrawerOpen(true);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] text-[11px] font-semibold text-slate-700 dark:text-[#F5F5F5] active:scale-95 transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] text-xs font-medium text-slate-700 dark:text-[#E5E5E5] active:scale-95 transition-all cursor-pointer"
                             >
-                              <svg className="h-3.5 w-3.5 text-amber-700 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                              <svg className="h-3.5 w-3.5 text-[#337418] dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.974-.974 5.96 5.96 0 01.996-3.036A7.48 7.48 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                               </svg>
                               <span>Remarks</span>
@@ -1002,7 +989,7 @@ export default function HODDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenSubmission(sub)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold text-xs active:scale-95 transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] font-semibold text-xs active:scale-95 transition-all cursor-pointer shadow-2xs"
                           >
                             <span>Inspect</span>
                             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>

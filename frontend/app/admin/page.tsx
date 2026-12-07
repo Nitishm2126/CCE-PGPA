@@ -7,7 +7,10 @@ import { useAuth } from "@/lib/auth-context";
 import { RoleBadge } from "@/components/RoleBadge";
 import { DesignationBadge } from "@/components/DesignationBadge";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { FineWorksBrand } from "@/components/shared/FineWorksBrand";
+import {
+  HEADER_ICON_SVG_CLASS,
+  PortalHeader,
+} from "@/components/shared/PortalHeader";
 import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
 import { api, HealthResponse } from "@/lib/api-client";
 import {
@@ -446,72 +449,68 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] font-sans transition-colors">
-      {/* 1. Official Administrator Header */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-[#242424] shadow-2xs">
-        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-          <div className="flex min-h-14 sm:min-h-16 py-2 items-center justify-between gap-3">
-            {/* Left: Mobile Toggle & FineWorks Brand */}
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
-                aria-label="Toggle mobile menu"
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
-
-              <FineWorksBrand role="admin" showDepartment size="md" />
+      {/* 1. Unified Administrator Header */}
+      <PortalHeader
+        role="admin"
+        showDepartment={true}
+        maxWidthClass="max-w-7xl"
+        mobileBreakpoint="lg"
+        onOpenMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)}
+        mobileMenuAriaLabel="Toggle admin navigation menu"
+        mobileActions={
+          <>
+            <ThemeToggle size="sm" />
+            <button
+              type="button"
+              onClick={handleLogout}
+              id="admin-mobile-header-signout"
+              aria-label="Sign Out"
+              title="Sign out of administrative session"
+              className="flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 min-[400px]:h-9 min-[400px]:w-9 shrink-0 items-center justify-center rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer"
+            >
+              <svg className={HEADER_ICON_SVG_CLASS} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+              </svg>
+            </button>
+          </>
+        }
+        desktopActions={
+          <div className="flex items-center gap-2.5">
+            <div className="hidden xl:flex flex-col items-end text-right mr-1">
+              <span className="text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] leading-tight">
+                {user?.full_name || "System Administrator"}
+              </span>
+              <span className="text-[11px] text-slate-500 dark:text-[#A3A3A3] font-mono">
+                {user?.email}
+              </span>
             </div>
 
-            {/* Right: Administrator Profile, Session Actions */}
-            <div className="flex items-center gap-3 sm:gap-4">
-              <div className="hidden md:flex flex-col items-end text-right">
-                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight">
-                  {user?.full_name || "System Administrator"}
-                </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                  {user?.email}
-                </span>
-              </div>
+            <ThemeToggle size="sm" />
+            <RoleBadge role="admin" size="sm" />
 
-              <ThemeToggle size="sm" />
+            <Link
+              href="/change-password"
+              className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border border-slate-200 dark:border-[#2e2e2e] text-xs font-medium text-slate-700 dark:text-[#D8D8D8] hover:bg-slate-50 dark:hover:bg-[#222222] transition"
+            >
+              <span>Password</span>
+            </Link>
 
-              <div className="hidden sm:block">
-                <RoleBadge role="admin" size="sm" />
-              </div>
-
-              <div className="flex items-center gap-2 border-l border-slate-200 dark:border-slate-800 pl-3">
-                <Link
-                  href="/change-password"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
-                >
-                  <svg className="h-3.5 w-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                  </svg>
-                  <span>Password</span>
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  id="admin-header-signout"
-                  aria-label="Sign Out"
-                  title="Sign out of administrative session"
-                  className="flex h-8 w-8 sm:h-auto sm:w-auto items-center justify-center sm:px-2.5 sm:py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
-                >
-                  <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-                  </svg>
-                  <span className="hidden sm:inline ml-1 text-xs font-semibold">Sign Out</span>
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              id="admin-header-signout"
+              aria-label="Sign Out"
+              title="Sign out of administrative session"
+              className="inline-flex h-9 items-center justify-center px-3 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0 gap-1.5 text-xs font-semibold"
+            >
+              <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+              </svg>
+              <span>Sign Out</span>
+            </button>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* 3. Main Dashboard Body: Collapsible Sidebar + Content View */}
       <div className="flex-1 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-6 pb-6 lg:pb-12">

@@ -198,50 +198,61 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Banner */}
-      <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-        <div>
+      <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xs">
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-[#5DD62C]" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-              Department Events &amp; CCE Forms
+            <span className="h-2 w-2 rounded-full bg-[#337418] dark:bg-[#5DD62C] shrink-0" />
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8] truncate">
+              Events &amp; CCE Forms
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-            Discover workshops, hackathons, and guest lectures. Register and submit requested forms directly.
+          <p className="text-[13px] text-slate-500 dark:text-[#A3A3A3] mt-0.5 truncate">
+            Workshops, hackathons &amp; form submissions
           </p>
         </div>
 
         <button
           type="button"
           onClick={loadEvents}
-          className="p-2 rounded-xl border border-slate-200 dark:border-[#292929] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer self-start sm:self-auto"
-          title="Refresh Events"
+          className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] hover:bg-slate-100 dark:hover:bg-[#282828] text-xs font-medium text-slate-700 dark:text-[#E5E5E5] cursor-pointer shrink-0 transition-colors"
+          title="Refresh events"
         >
-          ↻ Refresh
+          <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Refresh</span>
         </button>
       </div>
 
       {/* Dismissible Action Notice */}
       {actionNotice && (
-        <div className="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 text-xs font-semibold text-amber-800 dark:text-amber-300 flex items-center justify-between gap-3">
-          <span>⚠️ {actionNotice}</span>
+        <div className="rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/80 dark:bg-amber-950/30 px-4 py-3 text-xs font-medium text-amber-800 dark:text-amber-300 flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 min-w-0">
+            <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9.303 3.376c-.866 1.5.217 3.374 1.948 3.374H2.697c-1.73 0-2.813-1.874-1.948-3.374L10.05 3.378c.866-1.5 3.032-1.5 3.898 0l7.355 12.748z" />
+            </svg>
+            <span className="truncate">{actionNotice}</span>
+          </span>
           <button
             type="button"
             onClick={() => setActionNotice(null)}
-            className="text-current opacity-70 hover:opacity-100 cursor-pointer"
+            aria-label="Dismiss notice"
+            className="p-1 rounded-lg text-current opacity-70 hover:opacity-100 cursor-pointer shrink-0"
           >
-            ✕
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-2 shadow-2xs">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-2 shadow-2xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none sm:flex-wrap">
           {[
             { id: "all", label: `All Events (${events.length})` },
             { id: "upcoming", label: "Upcoming" },
-            { id: "open", label: "Registration Open" },
+            { id: "open", label: "Open" },
             { id: "registered", label: `Registered (${events.filter((e) => e.has_submitted).length})` },
             { id: "completed", label: "Completed" },
           ].map((tab) => (
@@ -249,9 +260,9 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${activeTab === tab.id
-                ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black shadow-2xs"
-                : "bg-slate-50 dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900"
+              className={`shrink-0 whitespace-nowrap px-3.5 h-8 text-xs font-semibold rounded-xl transition-all cursor-pointer ${activeTab === tab.id
+                ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                : "bg-slate-50 dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8]"
                 }`}
             >
               {tab.label}
@@ -557,9 +568,12 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setViewingEventDetails(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 cursor-pointer"
+                aria-label="Close event details"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-700 dark:hover:text-[#F8F8F8] cursor-pointer"
               >
-                ✕
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </div>
 
@@ -739,9 +753,12 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setRegisteringEvent(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                aria-label="Close registration modal"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-700 dark:hover:text-[#F8F8F8] cursor-pointer"
               >
-                ✕
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </div>
 
@@ -836,9 +853,12 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setViewingSubmission(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                aria-label="Close submission preview"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-700 dark:hover:text-[#F8F8F8] cursor-pointer"
               >
-                ✕
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </div>
 

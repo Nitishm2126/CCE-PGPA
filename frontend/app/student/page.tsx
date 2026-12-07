@@ -660,21 +660,21 @@ export default function StudentDashboardPage() {
         {/* TAB 1: DASHBOARD (Balanced Spacing & Clean Overview - NO duplicate components catalogue) */}
         {activeTab === "dashboard" && (
           <div className="space-y-6">
-            {/* Simplified Student Welcome Section */}
-            <div className="bg-white dark:bg-[#181818] rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
-              <div className="space-y-1">
-                <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
+            {/* Student Welcome Section */}
+            <div className="bg-white dark:bg-[#181818] rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] p-4 sm:p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+              <div className="space-y-1 min-w-0">
+                <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8] truncate">
                   Welcome back, {firstName}
                 </h1>
-                <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3]">
-                  Department of Computer &amp; Communication Engineering &bull; {profile?.semester || "Active Semester"}
+                <p className="text-[13px] sm:text-sm text-slate-500 dark:text-[#A3A3A3]">
+                  {profile?.semester || "Active Semester"} &bull; PGPA Progress Overview
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => handleOpenSubmitModal(null)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] dark:border-transparent font-bold text-xs sm:text-[13px] active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-[#337418] hover:bg-[#295f13] active:bg-[#235210] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] font-semibold text-sm active:scale-[0.99] transition-all cursor-pointer self-start sm:self-auto shrink-0"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />

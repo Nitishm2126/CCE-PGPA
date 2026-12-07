@@ -40,19 +40,19 @@ export const FineWorksBrand: React.FC<FineWorksBrandProps> = ({
   const roleMeta = role ? roleLabelMap[role] : null;
 
   const textSizes = {
-    sm: "text-sm",
-    md: "text-base",
-    lg: "text-lg sm:text-xl",
+    sm: "text-[13px] min-[375px]:text-sm",
+    md: "text-[13px] min-[375px]:text-sm sm:text-base",
+    lg: "text-base sm:text-lg",
   };
 
   const logoSizes = {
-    sm: "h-7 w-7",
-    md: "h-8 w-8 sm:h-9 sm:w-9",
-    lg: "h-10 w-10 sm:h-11 sm:w-11",
+    sm: "h-6 w-6 min-[360px]:h-7 min-[360px]:w-7",
+    md: "h-6 w-6 min-[360px]:h-7 min-[360px]:w-7 sm:h-8 sm:w-8",
+    lg: "h-8 w-8 sm:h-10 sm:w-10",
   };
 
   const brandBlock = (
-    <div className={`inline-flex items-center gap-2.5 sm:gap-3 min-w-0 ${className}`}>
+    <div className={`inline-flex items-center gap-1.5 min-[375px]:gap-2.5 min-w-0 max-w-full ${className}`}>
       {/* Official Website Logo */}
       <img
         src="/websitelogo.png"
@@ -61,15 +61,15 @@ export const FineWorksBrand: React.FC<FineWorksBrandProps> = ({
       />
 
       {/* Wordmark, Role Pill & Department Identity */}
-      <div className="flex flex-col min-w-0 leading-tight">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className={`font-bold tracking-tight text-slate-900 dark:text-[#F8F8F8] shrink-0 ${textSizes[size]}`}>
+      <div className="flex flex-col min-w-0 flex-1 leading-tight overflow-hidden">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className={`font-bold tracking-tight text-slate-900 dark:text-[#F8F8F8] truncate ${textSizes[size]}`}>
             CCE-PGPA
           </span>
 
           {roleMeta && (
             <span
-              className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${roleMeta.badgeClass}`}
+              className={`hidden min-[414px]:inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-medium border shrink-0 ${roleMeta.badgeClass}`}
             >
               {roleMeta.label}
             </span>
@@ -78,10 +78,10 @@ export const FineWorksBrand: React.FC<FineWorksBrandProps> = ({
 
         {showDepartment && (
           <>
-            <span className="sm:hidden text-[11px] text-slate-500 dark:text-[#A3A3A3] font-medium truncate mt-0.5">
-              Dept. of CCE &bull; SEC
+            <span className="sm:hidden text-[11px] text-slate-500 dark:text-[#A3A3A3] font-normal truncate mt-0.5">
+              Dept. of CCE
             </span>
-            <span className="hidden sm:block text-xs text-slate-500 dark:text-[#A3A3A3] font-medium truncate mt-0.5">
+            <span className="hidden sm:block text-xs text-slate-500 dark:text-[#A3A3A3] font-normal truncate mt-0.5">
               Department of Computer and Communication Engineering
             </span>
           </>
@@ -91,11 +91,11 @@ export const FineWorksBrand: React.FC<FineWorksBrandProps> = ({
   );
 
   return (
-    <div className="flex items-center min-w-0">
+    <div className="flex items-center min-w-0 flex-1 overflow-hidden">
       {href ? (
         <Link
           href={href}
-          className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] dark:focus-visible:ring-[#5DD62C] rounded-lg min-w-0"
+          className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB347] dark:focus-visible:ring-[#5DD62C] rounded-lg min-w-0 max-w-full"
         >
           {brandBlock}
         </Link>

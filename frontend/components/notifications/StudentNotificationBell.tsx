@@ -260,11 +260,11 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Notifications"
         title="View Notifications & Submission Requests"
-        className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 dark:hover:bg-[#282828] active:scale-95 transition-all cursor-pointer"
+        className="relative flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 min-[400px]:h-9 min-[400px]:w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 dark:hover:bg-[#282828] active:scale-95 transition-all cursor-pointer"
       >
-        <Bell className="h-4 w-4" />
+        <Bell className="h-3.5 w-3.5 min-[360px]:h-4 min-[360px]:w-4" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-xs">
+          <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white shadow-2xs">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}

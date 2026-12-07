@@ -93,31 +93,31 @@ body {
 
 /* Consistent PGPA Responsive Typography & Surface Tokens */
 .pgpa-h1 {
-  font-size: 1.5rem; /* 24px */
+  font-size: 1.375rem; /* 22px */
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 @media (min-width: 640px) {
   .pgpa-h1 {
-    font-size: 1.75rem; /* 28px */
+    font-size: 1.625rem; /* 26px */
   }
 }
 
 .pgpa-h2 {
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.0625rem; /* 17px */
   line-height: 1.3;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 @media (min-width: 640px) {
   .pgpa-h2 {
-    font-size: 1.25rem; /* 20px */
+    font-size: 1.1875rem; /* 19px */
   }
 }
 
 .pgpa-h3 {
-  font-size: 1rem; /* 16px */
+  font-size: 0.9375rem; /* 15px */
   line-height: 1.35;
   font-weight: 600;
 }
@@ -129,7 +129,8 @@ body {
 
 .pgpa-body {
   font-size: 0.875rem; /* 14px */
-  line-height: 1.55;
+  line-height: 1.5;
+  font-weight: 400;
 }
 @media (min-width: 640px) {
   .pgpa-body {
@@ -138,13 +139,31 @@ body {
 }
 
 .pgpa-label {
-  font-size: 0.75rem; /* 12px */
+  font-size: 0.8125rem; /* 13px */
   line-height: 1.4;
+  font-weight: 500;
 }
 @media (min-width: 640px) {
   .pgpa-label {
+    font-size: 0.875rem; /* 14px */
+  }
+}
+
+.pgpa-helper {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.4;
+  font-weight: 400;
+}
+@media (min-width: 640px) {
+  .pgpa-helper {
     font-size: 0.8125rem; /* 13px */
   }
+}
+
+.pgpa-meta {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.35;
+  font-weight: 400;
 }
 
 .scrollbar-none {
@@ -186,11 +205,9 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Prevent auto-zoom on mobile inputs */
-@media (pointer: coarse) {
-  input, select, textarea {
-    font-size: 16px !important;
-  }
+/* Natural mobile input typography (prevents oversized dropdown/placeholder clipping) */
+input, select, textarea {
+  font-size: 0.875rem;
 }
 
 /* Apple-inspired subtle keyframes */

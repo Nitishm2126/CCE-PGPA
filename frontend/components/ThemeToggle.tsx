@@ -18,8 +18,13 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   const isDark = theme === "dark";
 
   const btnSize =
-    size === "sm" ? "h-9 w-9 text-xs" : "h-10 w-10 sm:h-9 sm:w-9 text-sm";
-  const iconSize = size === "sm" ? "h-4 w-4" : "h-4.5 w-4.5";
+    size === "sm"
+      ? "h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 min-[400px]:h-9 min-[400px]:w-9 text-xs"
+      : "h-9 w-9 sm:h-9 sm:w-9 text-sm";
+  const iconSize =
+    size === "sm"
+      ? "h-3.5 w-3.5 min-[360px]:h-4 min-[360px]:w-4"
+      : "h-4.5 w-4.5";
 
   return (
     <button

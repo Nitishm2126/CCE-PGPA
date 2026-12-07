@@ -439,12 +439,12 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {/* Mentee Switcher Banner */}
-          <div className="p-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-3.5 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#808080]">
-                Target Mentee
+              <span className="text-xs font-medium text-slate-500 dark:text-[#A3A3A3]">
+                Mentee
               </span>
-              <p className="font-bold text-sm text-slate-900 dark:text-[#F8F8F8]">
+              <p className="font-semibold text-sm text-slate-900 dark:text-[#F8F8F8]">
                 {activeStudent.full_name}
               </p>
               <p className="text-xs font-mono text-slate-500 dark:text-[#B0B0B0]">
@@ -454,8 +454,8 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
 
             {/* If multiple students available, let mentor switch mentee */}
             {students.length > 1 && onSelectStudent && (
-              <div className="sm:w-60">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#808080] mb-1">
+              <div className="sm:w-64">
+                <label className="block text-xs font-medium text-slate-600 dark:text-[#CFCFCF] mb-1">
                   Switch Mentee
                 </label>
                 <select
@@ -464,7 +464,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                     const found = students.find((s) => s.student_id === e.target.value);
                     if (found) onSelectStudent(found);
                   }}
-                  className="w-full text-xs rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8] px-2.5 py-1.5 focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-[#5DD62C]"
+                  className="w-full h-10 text-sm font-medium rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8] px-3 focus:outline-hidden focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C]"
                 >
                   {students.map((st) => (
                     <option key={st.student_id} value={st.student_id}>

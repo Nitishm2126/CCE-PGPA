@@ -941,20 +941,20 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
       }
     >
       {/* Header */}
-      <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#292929]">
+      <div className="flex items-start sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200 dark:border-[#292929]">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h2 id="submit-achievement-modal-title" className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
-              {currentSlug === "academics-gpa" ? "Record Semester GPA" : "Submit PGPA Achievement"}
+              {currentSlug === "academics-gpa" ? "Record Semester GPA" : "Submit Achievement"}
             </h2>
-            <span className="rounded-full bg-[#FFB347]/20 dark:bg-[#5DD62C]/15 px-2.5 py-0.5 text-xs font-bold text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/50 dark:border-[#5DD62C]/35">
+            <span className="rounded-full bg-emerald-50 dark:bg-[#5DD62C]/15 px-2.5 py-0.5 text-xs font-semibold text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200/80 dark:border-[#5DD62C]/35">
               {currentComponent?.credit_value ?? 3} Credits
             </span>
           </div>
-          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1">
+          <p className="text-[13px] text-slate-500 dark:text-[#A3A3A3] mt-0.5 truncate">
             {currentSlug === "academics-gpa"
-              ? "Enter your semester GPA and upload your marksheet."
-              : `Form for ${currentComponent?.name || "selected activity"}.`}
+              ? "Semester GPA and marksheet upload"
+              : `${currentComponent?.name || "Selected activity"} submission`}
           </p>
         </div>
 
@@ -1010,10 +1010,10 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3.5 pt-1">
           <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFB347] dark:bg-[#5DD62C] text-[#1E2A33] dark:text-[#0F0F0F] text-xs font-bold shrink-0">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-[#5DD62C]/20 text-[#2a6113] dark:text-[#5DD62C] text-xs font-bold shrink-0">
               1
             </span>
-            <h3 className="text-sm font-bold text-slate-800 dark:text-[#F8F8F8]">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8F8]">
               Basic Details
             </h3>
           </div>
@@ -1061,7 +1061,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {/* Semester Selector */}
             <div>
-              <label className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
+              <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                 Academic Semester *
               </label>
               <select
@@ -1069,12 +1069,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 onChange={(e) => setSemesterId(e.target.value)}
                 disabled={isRequestLocked || isSubmitting || semesterLoading || isDefaultDisabled || semesters.length === 0}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] focus:border-[#FFB347] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] h-11 sm:h-10 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F8F8F8] focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none h-10 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {semesterLoading ? (
                   <option value="">Loading active semesters...</option>
                 ) : isDefaultDisabled ? (
-                  <option value="">Default semester is closed — submissions paused</option>
+                  <option value="">Default semester closed</option>
                 ) : semesters.length === 0 ? (
                   <option value="">No semesters currently open</option>
                 ) : (
@@ -1087,18 +1087,18 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               </select>
               {isDefaultDisabled ? (
                 <p className="mt-1.5 text-xs text-amber-600 dark:text-amber-400 font-medium leading-snug">
-                  Default semester ({defaultSemesterName}) is currently closed.
+                  Default semester ({defaultSemesterName}) is closed.
                 </p>
               ) : semesters.length === 0 && !semesterLoading && (
                 <p className="mt-1.5 text-xs text-amber-600 dark:text-amber-400 font-medium leading-snug">
-                  No academic semesters are currently open for achievement submission.
+                  No open semesters for submissions.
                 </p>
               )}
             </div>
 
             {/* Component Selector */}
             <div>
-              <label className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8] mb-1.5">
+              <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                 PGPA Component *
               </label>
               <select
@@ -1106,13 +1106,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 onChange={(e) => setComponentId(e.target.value)}
                 disabled={isRequestLocked || isSubmitting}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm sm:text-xs font-semibold text-slate-900 dark:text-[#F8F8F8] focus:border-[#FFB347] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] h-11 sm:h-10 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F8F8F8] focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none h-10 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {activeComponents.map((c) => {
                   const isLocked = c.is_enabled_for_semester === false || c.submission_mode === "hod_excel_import";
                   return (
                     <option key={c.id} value={c.id}>
-                      #{String(c.display_order).padStart(2, "0")} — {c.name} {isLocked ? `🔒 [Locked for ${formatSemester(selectedSemester?.id, selectedSemester?.display_name)}]` : `(${c.credit_value ?? 3} Cr)`}
+                      #{String(c.display_order).padStart(2, "0")} — {c.name} {isLocked ? `[Locked]` : `(${c.credit_value ?? 3} Cr)`}
                     </option>
                   );
                 })}
@@ -1146,12 +1146,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         {/* Section 2 — Activity Details (Relevant Fields Only)                 */}
         {/* ==================================================================== */}
         <div className="space-y-3 pt-2">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100 dark:border-[#292929]/60">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold">
+          <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-[#5DD62C]/20 text-[#2a6113] dark:text-[#5DD62C] text-xs font-bold shrink-0">
               2
             </span>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
-              Section 2 — Activity Details
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8F8]">
+              Activity Details
             </h3>
           </div>
 
@@ -1168,7 +1168,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Semester Grade Point Average (GPA) *
                 </label>
                 <input
@@ -1209,7 +1209,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "skillrack" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Skillrack Coding Assessment (Table 1.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1219,7 +1219,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Cumulative Skillrack Points *
                   </label>
                   <input
@@ -1230,12 +1230,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={skillrackPoints}
                     onChange={(e) => setSkillrackPoints(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Milestone / Assessment Date *
                   </label>
                   <input
@@ -1243,13 +1243,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={skillrackDate}
                     onChange={(e) => setSkillrackDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Assessment / Track Title (Optional)
                 </label>
                 <input
@@ -1258,7 +1258,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   value={skillrackMilestone}
                   onChange={(e) => setSkillrackMilestone(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                 />
               </div>
             </div>
@@ -1268,7 +1268,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "amcat" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   AMCAT Employability Assessment (Table 2.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1278,7 +1278,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     AMCAT Overall Score (0.0 – 10.0) *
                   </label>
                   <input
@@ -1291,12 +1291,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={amcatScore}
                     onChange={(e) => setAmcatScore(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Assessment Date *
                   </label>
                   <input
@@ -1304,13 +1304,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={amcatDate}
                     onChange={(e) => setAmcatDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Assessment Batch / Cycle Title
                 </label>
                 <input
@@ -1319,7 +1319,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   value={amcatTitle}
                   onChange={(e) => setAmcatTitle(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                 />
               </div>
             </div>
@@ -1329,7 +1329,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "internship" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Industrial Internship Evaluation (Table 3.3)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1339,7 +1339,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Host Company / Organization *
                   </label>
                   <input
@@ -1349,19 +1349,19 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={internCompany}
                     onChange={(e) => setInternCompany(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Company Classification *
                   </label>
                   <select
                     value={internClassification}
                     onChange={(e) => setInternClassification(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Core / with stipend">Core / with stipend (Min A+ Grade)</option>
                     <option value="Others">Others (Upto A Grade)</option>
@@ -1371,7 +1371,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Domain / Role
                   </label>
                   <input
@@ -1380,12 +1380,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={internDomain}
                     onChange={(e) => setInternDomain(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Duration
                   </label>
                   <input
@@ -1394,12 +1394,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={internDuration}
                     onChange={(e) => setInternDuration(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Completion Date *
                   </label>
                   <input
@@ -1407,7 +1407,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={internDate}
                     onChange={(e) => setInternDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1418,7 +1418,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "sairam-sdg-action-programme" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Sairam SDG Action Programme (Table 4.1 &amp; 4.2)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1428,14 +1428,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     SAP Activity Category *
                   </label>
                   <select
                     value={sapCategory}
                     onChange={(e) => setSapCategory(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Member (10 pts)">Member (10 pts)</option>
                     <option value="1 Activity (15 pts)">1 Activity (15 pts)</option>
@@ -1448,7 +1448,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     SAP Points Awarded *
                   </label>
                   <input
@@ -1458,14 +1458,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sapPoints}
                     onChange={(e) => setSapPoints(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Initiative / Project Details
                   </label>
                   <input
@@ -1474,12 +1474,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sapTitle}
                     onChange={(e) => setSapTitle(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Date of Activity *
                   </label>
                   <input
@@ -1487,7 +1487,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sapDate}
                     onChange={(e) => setSapDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1498,7 +1498,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "sairam-innovation-eco-system" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Innovation Eco-System (Table 5.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1508,14 +1508,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Innovation Event *
                   </label>
                   <select
                     value={innovEventName}
                     onChange={(e) => setInnovEventName(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Ideathon">Ideathon</option>
                     <option value="Solvethon">Solvethon</option>
@@ -1526,14 +1526,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Achievement Outcome (Table 5.1) *
                   </label>
                   <select
                     value={innovCategory}
                     onChange={(e) => setInnovCategory(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Overall Winners 3 Teams">Overall Winners 3 Teams (Grade O, 10 GP)</option>
                     <option value="SDG wise winners 51 teams">SDG wise winners 51 teams (Grade A+, 9 GP)</option>
@@ -1547,7 +1547,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Project / Innovation Title *
                   </label>
                   <input
@@ -1557,12 +1557,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={innovTitle}
                     onChange={(e) => setInnovTitle(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Event / Presentation Date *
                   </label>
                   <input
@@ -1570,7 +1570,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={innovDate}
                     onChange={(e) => setInnovDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1581,7 +1581,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "sail" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Sairam AI Learning — SAIL (Table 6.2)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1591,7 +1591,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Cumulative SAIL Points *
                   </label>
                   <input
@@ -1602,12 +1602,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sailPoints}
                     onChange={(e) => setSailPoints(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Completion Date *
                   </label>
                   <input
@@ -1615,13 +1615,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sailDate}
                     onChange={(e) => setSailDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   AI Track / Module Name
                 </label>
                 <input
@@ -1630,7 +1630,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   value={sailModule}
                   onChange={(e) => setSailModule(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                 />
               </div>
             </div>
@@ -1640,7 +1640,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "sports-and-games" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Sports &amp; Games Competition (Table 8.1 &amp; 8.2)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1650,7 +1650,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Sport / Game Name *
                   </label>
                   <input
@@ -1660,12 +1660,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sportName}
                     onChange={(e) => setSportName(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Competition / Tournament Name *
                   </label>
                   <input
@@ -1675,21 +1675,21 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={sportCompetitionName}
                     onChange={(e) => setSportCompetitionName(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Competition Level (Table 8.1) *
                   </label>
                   <select
                     value={sportLevel}
                     onChange={(e) => setSportLevel(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Sports Day (Intra-College)">Sports Day (Intra-College)</option>
                     <option value="AU Zonal / District Level">AU Zonal / District Level</option>
@@ -1700,14 +1700,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Position / Achievement (Table 8.1) *
                   </label>
                   <select
                     value={sportPosition}
                     onChange={(e) => setSportPosition(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Gold / 1st Place">Gold / 1st Place</option>
                     <option value="Silver / 2nd Place">Silver / 2nd Place</option>
@@ -1718,7 +1718,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Event Date *
                 </label>
                 <input
@@ -1726,7 +1726,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   value={sportDate}
                   onChange={(e) => setSportDate(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                 />
               </div>
 
@@ -1789,7 +1789,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "online-certifications" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Online Course Certifications (IITB Spoken Tutorials &amp; MOOCs)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1799,7 +1799,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Course Title *
                   </label>
                   <input
@@ -1809,13 +1809,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={onlineCourse}
                     onChange={(e) => setOnlineCourse(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Platform / Provider *
                     </label>
                     <select
@@ -1828,7 +1828,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                         }
                       }}
                       disabled={isSubmitting}
-                      className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                      className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                     >
                       <option value="IITB Spoken Tutorials">IITB Spoken Tutorials</option>
                       <option value="Coursera">Coursera</option>
@@ -1840,7 +1840,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Completion Date *
                     </label>
                     <input
@@ -1848,14 +1848,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                       value={onlineDate}
                       onChange={(e) => setOnlineDate(e.target.value)}
                       disabled={isSubmitting}
-                      className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                      className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 {onlineProvider === "Other Approved Platform" && (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Enter Platform / Provider Name *
                     </label>
                     <input
@@ -1866,7 +1866,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                       value={onlineCustomProvider}
                       onChange={(e) => setOnlineCustomProvider(e.target.value)}
                       disabled={isSubmitting}
-                      className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 )}
@@ -1878,7 +1878,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "nptel-non-credit-transfer" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   NPTEL Non-Credit Transfer (Table 10.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1888,7 +1888,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     NPTEL Course Title *
                   </label>
                   <input
@@ -1898,19 +1898,19 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={nptelCourse}
                     onChange={(e) => setNptelCourse(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Course Duration *
                   </label>
                   <select
                     value={nptelDuration}
                     onChange={(e) => setNptelDuration(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="4 Weeks">4 Weeks</option>
                     <option value="8 Weeks">8 Weeks</option>
@@ -1921,14 +1921,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Certificate Classification (Table 10.1) *
                   </label>
                   <select
                     value={nptelCategory}
                     onChange={(e) => setNptelCategory(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Topper">Topper (Grade O, 10 GP)</option>
                     <option value="Gold (>=90%)">Gold &gt;= 90% (Grade A+, 9 GP)</option>
@@ -1940,7 +1940,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Final Exam Date *
                   </label>
                   <input
@@ -1948,7 +1948,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={nptelDate}
                     onChange={(e) => setNptelDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1959,7 +1959,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "gate" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   GATE Examination (Table 11.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -1969,7 +1969,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     GATE Registration / Roll Number *
                   </label>
                   <input
@@ -1979,19 +1979,19 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={gateRegNumber}
                     onChange={(e) => setGateRegNumber(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Exam Result Category (Table 11.1) *
                   </label>
                   <select
                     value={gateCategory}
                     onChange={(e) => setGateCategory(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Percentile (>90)">Percentile &gt; 90 (Grade O, 10 GP)</option>
                     <option value="Score (>400)">Score &gt; 400 (Grade A+, 9 GP)</option>
@@ -2005,7 +2005,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     GATE Score (Optional)
                   </label>
                   <input
@@ -2015,12 +2015,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={gateScore}
                     onChange={(e) => setGateScore(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Exam Date / Session *
                   </label>
                   <input
@@ -2028,7 +2028,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={gateDate}
                     onChange={(e) => setGateDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -2039,7 +2039,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "scouts-for-sdgs" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Scouts for SDGs (Table 12.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -2049,14 +2049,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Activity Classification *
                   </label>
                   <select
                     value={scoutsCategory}
                     onChange={(e) => setScoutsCategory(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   >
                     <option value="Service (20 hrs)">Service (20 hrs) (Grade O, 10 GP)</option>
                     <option value="Scout Online Courses (2)">Scout Online Courses (2) (Grade A+, 9 GP)</option>
@@ -2066,7 +2066,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Service Hours Logged
                   </label>
                   <input
@@ -2076,14 +2076,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={scoutsHours}
                     onChange={(e) => setScoutsHours(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Initiative / Project Details
                   </label>
                   <input
@@ -2092,12 +2092,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={scoutsTitle}
                     onChange={(e) => setScoutsTitle(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Date of Activity *
                   </label>
                   <input
@@ -2105,7 +2105,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={scoutsDate}
                     onChange={(e) => setScoutsDate(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -2116,7 +2116,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "fit-india-certifications" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818]/40 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Fit India Initiatives (Table 13.1)
                 </span>
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-[#5DD62C]">
@@ -2126,7 +2126,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Fitness Challenge / Quiz Title *
                   </label>
                   <input
@@ -2136,12 +2136,12 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={fitIndiaTitle}
                     onChange={(e) => setFitIndiaTitle(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     FIT INDIA Score (Table 13.1) *
                   </label>
                   <input
@@ -2153,13 +2153,13 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     value={fitIndiaScore}
                     onChange={(e) => setFitIndiaScore(e.target.value)}
                     disabled={isSubmitting}
-                    className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                    className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Event / Quiz Date *
                 </label>
                 <input
@@ -2167,7 +2167,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   value={fitIndiaDate}
                   onChange={(e) => setFitIndiaDate(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                 />
               </div>
             </div>
@@ -2179,7 +2179,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {currentSlug === "clubs-and-cells" && (
             <div className="rounded-xl border border-slate-200 dark:border-[#337418]/60 bg-slate-50/70 dark:bg-[#337418]/15 p-4 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-800 dark:text-[#5DD62C] uppercase tracking-wider">
+                <span className="text-[13px] font-semibold text-slate-800 dark:text-[#5DD62C]">
                   Clubs &amp; Organizations Participation
                 </span>
                 <span className="text-[10px] font-semibold text-slate-500 dark:text-[#5DD62C]">
@@ -2189,7 +2189,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
 
               {/* Club Name */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                   Organization / Club Name
                 </label>
                 <input
@@ -2206,7 +2206,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               {/* Role / Participation Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                     Participation Category
                   </label>
                   <select
@@ -2227,7 +2227,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 {/* Event Level (conditionally displayed for Event Participation or Winner) */}
                 {(clubRoleCategory === "Event Participation" || clubRoleCategory === "Winner") ? (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Event Level
                     </label>
                     <select
@@ -2245,7 +2245,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   </div>
                 ) : (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Completion / Activity Date
                     </label>
                     <input
@@ -2253,7 +2253,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                       value={clubDate}
                       onChange={(e) => setClubDate(e.target.value)}
                       disabled={isSubmitting}
-                      className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#181818] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] min-h-[38px]"
+                      className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 py-2 text-sm font-medium text-slate-900 dark:text-[#F5F5F5] h-10 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none"
                     />
                   </div>
                 )}
@@ -2263,7 +2263,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               {clubRoleCategory === "Event Coordinator" && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Activity Title <span className="text-amber-500">*</span>
                     </label>
                     <input
@@ -2281,7 +2281,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               {clubRoleCategory === "Volunteer" && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Activity Title <span className="text-amber-500">*</span>
                     </label>
                     <input
@@ -2295,7 +2295,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Event Date *
                     </label>
                     <input
@@ -2312,7 +2312,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               {(clubRoleCategory === "Event Participation" || clubRoleCategory === "Winner") && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Activity Title <span className="text-amber-500">*</span>
                     </label>
                     <input
@@ -2326,7 +2326,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] mb-1">
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
                       Event Date *
                     </label>
                     <input
@@ -2361,37 +2361,37 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         {/* Section 3 — Supporting Evidence (Three Clear Options)               */}
         {/* ==================================================================== */}
         <div className="space-y-3 pt-3">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100 dark:border-[#292929]/60">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold">
+          <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-[#5DD62C]/20 text-[#2a6113] dark:text-[#5DD62C] text-xs font-bold shrink-0">
               3
             </span>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F5F5F5]">
-              Section 3 — Supporting Evidence
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8F8]">
+              Supporting Evidence
             </h3>
           </div>
-          <div className="flex items-center justify-between">
-            <label className="block text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] uppercase tracking-wider">
+          <div className="flex items-center justify-between gap-2">
+            <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF]">
               {currentSlug === "academics-gpa"
-                ? "Semester Marksheet / Grade Sheet"
-                : "Certificate / Supporting Evidence"}
+                ? "Marksheet / Grade Sheet"
+                : "Certificate / Proof"}
             </label>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border ${certificateStatus === "uploaded"
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${certificateStatus === "uploaded"
                 ? isPdfRequired
                   ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800"
-                  : "bg-blue-50 text-blue-700 border-blue-200 dark:bg-[#337418]/25 dark:text-[#5DD62C] dark:border-[#337418]"
+                  : "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-[#337418]/25 dark:text-[#5DD62C] dark:border-[#337418]"
                 : certificateStatus === "yet_to_receive"
                   ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
-                  : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
+                  : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-[#202020] dark:text-slate-300 dark:border-[#2e2e2e]"
                 }`}
             >
               {certificateStatus === "uploaded"
                 ? isPdfRequired
-                  ? "Mandatory PDF • Up to 5 MB"
-                  : "Optional PDF • Up to 5 MB"
+                  ? "Mandatory • Up to 5 MB"
+                  : "Optional • Up to 5 MB"
                 : certificateStatus === "yet_to_receive"
-                  ? "Pending Issuance • Submit Now"
-                  : "No Certificate • Submit Now"}
+                  ? "Pending Issuance"
+                  : "No Certificate"}
             </span>
           </div>
 
@@ -2405,27 +2405,27 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               }}
               disabled={isSubmitting}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${certificateStatus === "uploaded"
-                ? "border-blue-600 bg-blue-50/70 dark:bg-[#337418]/25 dark:border-[#5DD62C] shadow-2xs ring-1 ring-blue-500"
-                : "border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] hover:border-slate-300 dark:hover:border-slate-600"
+                ? "border-emerald-600 bg-emerald-50/60 dark:bg-[#337418]/20 dark:border-[#5DD62C] shadow-2xs ring-1 ring-emerald-500/35 dark:ring-[#5DD62C]/35"
+                : "border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] hover:border-slate-300 dark:hover:border-[#3a3a3a]"
                 }`}
             >
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-2 mb-0.5">
                 <div
                   className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 ${certificateStatus === "uploaded"
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-300 dark:border-slate-600"
+                    ? "border-emerald-600 bg-emerald-600 dark:border-[#5DD62C] dark:bg-[#5DD62C] text-white"
+                    : "border-slate-300 dark:border-[#404040]"
                     }`}
                 >
                   {certificateStatus === "uploaded" && (
-                    <div className="h-1.5 w-1.5 rounded-full bg-white" />
+                    <div className="h-1.5 w-1.5 rounded-full bg-white dark:bg-[#0F0F0F]" />
                   )}
                 </div>
-                <span className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5]">
-                  Upload Certificate
+                <span className="text-[13px] font-semibold text-slate-900 dark:text-[#F5F5F5]">
+                  Upload Document
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] leading-snug pl-6">
-                Attach official PDF evidence document.
+              <p className="text-xs text-slate-500 dark:text-[#A3A3A3] leading-snug pl-6">
+                Attach official certificate
               </p>
             </button>
 
@@ -2499,17 +2499,11 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           {/* Conditional file uploader / reassurance message */}
           {certificateStatus === "uploaded" && (
             <div>
-              <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] mb-1.5">
-                {isPdfDisabled
-                  ? "System Admin policy: Evidence document upload is disabled for this component. You can proceed with submission directly."
-                  : currentSlug === "academics-gpa"
-                    ? isPdfRequired
-                      ? "Attach your official university marksheet or grade report PDF for faculty verification (Mandatory)."
-                      : "Attach your official university marksheet or grade report PDF if available (Optional for this component)."
-                    : isPdfRequired
-                      ? "Attach official certificate, event receipt, score card, or completion record (Mandatory PDF)."
-                      : "Attach official certificate, event receipt, or completion record if available (Optional for this component)."}
-              </p>
+              {isPdfDisabled && (
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mb-2">
+                  Evidence document upload is disabled for this component. Submit directly.
+                </p>
+              )}
 
               {!isPdfDisabled && (
                 <>
@@ -2537,23 +2531,23 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                           fileInputRef.current.click();
                         }
                       }}
-                      className={`rounded-xl border-2 border-dashed p-4 text-center cursor-pointer transition-all ${isDragging
-                        ? "border-blue-500 bg-blue-50/50 dark:bg-[#337418]/15"
+                      className={`rounded-xl border border-dashed p-3.5 text-center cursor-pointer transition-colors ${isDragging
+                        ? "border-[#337418] bg-emerald-50/50 dark:border-[#5DD62C] dark:bg-[#337418]/15"
                         : fileError
                           ? "border-rose-300 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20"
-                          : "border-slate-300 dark:border-[#292929] hover:border-blue-400 dark:hover:border-[#5DD62C] bg-slate-50/40 dark:bg-[#181818]/40"
+                          : "border-slate-300 dark:border-[#2e2e2e] hover:border-[#337418] dark:hover:border-[#5DD62C] bg-slate-50/50 dark:bg-[#141414]"
                         }`}
                     >
-                      <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 dark:bg-[#337418]/35 text-blue-600 dark:text-[#5DD62C] mb-2">
-                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
+                      <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-[#337418]/30 text-[#337418] dark:text-[#5DD62C] mb-1.5">
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                         </svg>
                       </div>
-                      <p className="text-xs font-semibold text-slate-800 dark:text-[#F5F5F5]">
-                        {isPdfRequired ? "Click to browse or drop your mandatory PDF here" : "Click to browse or drop optional PDF here"}
+                      <p className="text-[13px] font-medium text-slate-800 dark:text-[#F5F5F5]">
+                        Drop {allowOtherEvidence ? "file" : "PDF"} here or tap to browse
                       </p>
-                      <p className="text-[11px] text-slate-400 dark:text-[#A3A3A3] mt-0.5">
-                        {allowOtherEvidence ? "PDF, PNG, JPEG format • Up to 5 MB" : "PDF format only • Up to 5 MB"}
+                      <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                        {allowOtherEvidence ? "PDF, PNG, or JPG up to 5 MB" : "PDF up to 5 MB"}
                       </p>
                     </div>
                   ) : (
@@ -2623,21 +2617,19 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           )}
         </div>
 
-        {/* ==================================================================== */}
-        {/* Section 4 — Additional Remarks                                      */}
-        {/* ==================================================================== */}
-        <div className="space-y-2.5 pt-3">
+        {/* Additional Remarks */}
+        <div className="space-y-2.5 pt-2">
           <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFB347] dark:bg-[#5DD62C] text-[#1E2A33] dark:text-[#0F0F0F] text-xs font-bold shrink-0">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-[#5DD62C]/20 text-[#2a6113] dark:text-[#5DD62C] text-xs font-bold shrink-0">
               4
             </span>
-            <h3 className="text-sm font-bold text-slate-800 dark:text-[#F8F8F8]">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-[#F8F8F8]">
               Additional Remarks
             </h3>
           </div>
           <div className="flex items-center justify-between mb-1">
-            <label htmlFor="submission-remarks" className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8]">
-              Additional Remarks (Optional)
+            <label htmlFor="submission-remarks" className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF]">
+              Remarks (Optional)
             </label>
             <span className="text-xs text-slate-400 dark:text-[#A3A3A3]">
               {remarks.length} / 500
@@ -2650,8 +2642,8 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
             value={remarks}
             onChange={(e) => setRemarks(e.target.value)}
             disabled={isSubmitting}
-            placeholder="Add any additional details about your activity, organization or participation..."
-            className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:border-[#FFB347] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] resize-none transition-colors"
+            placeholder="Optional context about your activity or participation..."
+            className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] focus:outline-none resize-none transition-colors"
           />
         </div>
 
@@ -2663,30 +2655,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
           </div>
         )}
 
-        {/* ==================================================================== */}
-        {/* Section 5 — Actions                                                 */}
-        {/* ==================================================================== */}
+        {/* Actions */}
         <div className="pt-4 border-t border-slate-200 dark:border-[#292929]">
-          <div className="flex items-center justify-between pb-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFB347] dark:bg-[#5DD62C] text-[#1E2A33] dark:text-[#0F0F0F] text-xs font-bold shrink-0">
-                5
-              </span>
-              <h3 className="text-sm font-bold text-slate-800 dark:text-[#F8F8F8]">
-                Submit Actions
-              </h3>
-            </div>
-            <span className="text-xs text-slate-400 dark:text-[#A3A3A3]">
-              Verification Workflow
-            </span>
-          </div>
-
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pb-1">
             <button
               type="button"
               onClick={handleCancel}
               disabled={isSubmitting}
-              className="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#282828] transition-colors cursor-pointer min-h-[42px]"
+              className="w-full sm:w-auto rounded-xl px-4 h-10 text-sm font-medium text-slate-500 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] hover:bg-slate-100/80 dark:hover:bg-[#202020] transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -2695,7 +2671,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               type="button"
               onClick={() => handleSubmit(false)}
               disabled={Boolean(lockedRequest?.is_submitted) || isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
-              className="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] hover:bg-slate-100 dark:hover:bg-[#282828] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#F8F8F8] transition-colors cursor-pointer min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-transparent hover:bg-slate-50 dark:hover:bg-[#222222] px-4 h-10 text-sm font-medium text-slate-700 dark:text-[#E5E5E5] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Save as Draft
             </button>
@@ -2704,9 +2680,9 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
               type="submit"
               disabled={Boolean(lockedRequest?.is_submitted) || isSubmitting || semesterLoading || isComponentLocked || isDefaultDisabled || !semesterId}
               id="btn-submit-achievement"
-              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-[13px] font-bold shadow-2xs transition-colors min-h-[42px] ${isDefaultDisabled || isComponentLocked
-                ? "bg-slate-400 dark:bg-slate-600 text-white cursor-not-allowed opacity-60"
-                : "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] dark:border-transparent cursor-pointer"
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 h-10 text-sm font-semibold shadow-2xs transition-colors ${isDefaultDisabled || isComponentLocked
+                ? "bg-slate-400 dark:bg-slate-700 text-white cursor-not-allowed opacity-60"
+                : "bg-[#337418] hover:bg-[#295f13] active:bg-[#235210] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] cursor-pointer"
                 }`}
             >
               {isDefaultDisabled ? (
@@ -2715,7 +2691,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
-                  <span>Default Semester Closed</span>
+                  <span>Semester Closed</span>
                 </>
               ) : isComponentLocked ? (
                 <>
@@ -2727,7 +2703,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                 </>
               ) : isSubmitting ? (
                 <>
-                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
                   <span>Submitting...</span>
                 </>
               ) : (
@@ -2735,7 +2711,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                   </svg>
-                  <span>Submit for Mentor Verification</span>
+                  <span>Submit for Verification</span>
                 </>
               )}
             </button>
