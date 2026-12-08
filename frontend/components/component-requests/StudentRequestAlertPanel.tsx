@@ -74,26 +74,26 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
 
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#A3A3A3]">
+                <span className="text-xs sm:text-[13px] font-medium text-slate-600 dark:text-[#A3A3A3]">
                   {req.component_name}
                 </span>
                 {prominent && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFB347]/25 dark:bg-[#5DD62C]/15 text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/60 dark:border-[#5DD62C]/30">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200 dark:border-[#5DD62C]/30">
                     New Request
                   </span>
                 )}
                 {isSubmitted ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-emerald-800/60">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-emerald-800/60">
                     <CheckCircle2 className="w-3 h-3" />
                     Submitted
                   </span>
                 ) : isExpired ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
                     <Clock className="w-3 h-3" />
                     Deadline Passed
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
                     Pending Submission
                   </span>
                 )}
@@ -104,7 +104,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
               </h3>
 
               {/* Scannable Metadata Row: Semester & Deadline */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-[#B0B0B0]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-[13px] text-slate-600 dark:text-[#B0B0B0]">
                 <span>
                   Semester:{" "}
                   <strong className="text-slate-900 dark:text-[#F8F8F8]">
@@ -172,7 +172,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
             )}
 
             {isSubmitted ? (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-[#5DD62C] text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-[#5DD62C] text-[13px] font-semibold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Submitted</span>
               </span>
@@ -181,9 +181,9 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
                 type="button"
                 disabled={!canSubmit}
                 onClick={() => onSubmitNow(req)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all min-h-[40px] ${
+                className={`inline-flex items-center gap-1.5 px-4 h-10 rounded-xl text-[13px] font-semibold transition-all ${
                   canSubmit
-                    ? "bg-[#FFB347] hover:bg-[#FFA21A] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] dark:border-[#5DD62C] active:scale-[0.98] cursor-pointer"
+                    ? "bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] active:scale-[0.98] cursor-pointer"
                     : "bg-slate-200 dark:bg-[#252525] text-slate-500 dark:text-[#808080] border border-slate-300 dark:border-[#333] cursor-not-allowed opacity-70"
                 }`}
               >
@@ -215,12 +215,12 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
             className="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-[#1a1a1a] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Bell className="w-4 h-4 text-[#1E2A33] dark:text-[#5DD62C] shrink-0" />
-              <span className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5] truncate">
-                Active Component Submission Requests ({secondaryRequests.length})
+              <Bell className="w-4 h-4 text-[#337418] dark:text-[#5DD62C] shrink-0" />
+              <span className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] truncate">
+                Active Submission Requests ({secondaryRequests.length})
               </span>
               {secondaryRequests.some((r) => !r.is_submitted) && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 shrink-0">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 shrink-0">
                   {secondaryRequests.filter((r) => !r.is_submitted).length} Pending
                 </span>
               )}

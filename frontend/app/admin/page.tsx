@@ -557,7 +557,7 @@ export default function AdminDashboardPage() {
               {/* Group 1: Core Management */}
               <div>
                 {!sidebarCollapsed && (
-                  <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+                  <p className="px-3 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
                     Institutional Governance
                   </p>
                 )}
@@ -669,7 +669,7 @@ export default function AdminDashboardPage() {
               {/* Group 2: Academic Portfolio & Allocations */}
               <div>
                 {!sidebarCollapsed && (
-                  <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+                  <p className="px-3 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
                     Academic Governance
                   </p>
                 )}
@@ -838,7 +838,7 @@ export default function AdminDashboardPage() {
               {/* Group 3: Infrastructure & Security */}
               <div>
                 {!sidebarCollapsed && (
-                  <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+                  <p className="px-3 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
                     System Infrastructure
                   </p>
                 )}
@@ -983,7 +983,7 @@ export default function AdminDashboardPage() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-[#5DD62C]">
+                    <span className="text-xs font-semibold text-[#337418] dark:text-[#5DD62C]">
                       Sri Sairam Engineering College
                     </span>
                     <span className="text-slate-300 dark:text-[#404040]">&bull;</span>
@@ -1309,8 +1309,8 @@ export default function AdminDashboardPage() {
 
                   {overviewData?.recent_submissions && overviewData.recent_submissions.length > 0 ? (
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 uppercase font-semibold text-[11px] border-b border-slate-200 dark:border-slate-800">
+                      <table className="w-full text-left text-[13px]">
+                        <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold text-xs border-b border-slate-200 dark:border-slate-800">
                           <tr>
                             <th className="px-4 py-3">Student Name</th>
                             <th className="px-4 py-3">Register Number</th>
@@ -1497,8 +1497,8 @@ export default function AdminDashboardPage() {
                   </div>
                 ) : filteredAllocations.length > 0 ? (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 uppercase font-semibold text-[11px] border-b border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-[13px]">
+                      <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold text-xs border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="px-4 py-3">Register Number</th>
                           <th className="px-4 py-3">Student Name</th>
@@ -1677,8 +1677,8 @@ export default function AdminDashboardPage() {
                   </div>
                 ) : filteredSubmissions.length > 0 ? (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 uppercase font-semibold text-[11px] border-b border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-[13px]">
+                      <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold text-xs border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="px-4 py-3">Register No</th>
                           <th className="px-4 py-3">Student Name</th>
@@ -2099,8 +2099,8 @@ export default function AdminDashboardPage() {
 
                   {/* Student Drive Table */}
                   <div className="overflow-x-auto max-h-[460px]">
-                    <table className="w-full text-left text-xs">
-                      <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase text-[11px] border-b border-slate-200 dark:border-slate-700">
+                    <table className="w-full text-left text-[13px]">
+                      <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs border-b border-slate-200 dark:border-slate-700">
                         <tr>
                           <th className="px-4 py-3">Register No</th>
                           <th className="px-4 py-3">Student Name</th>
@@ -2180,8 +2180,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400">
+                  <table className="w-full text-left text-[13px]">
+                    <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-xs font-semibold text-slate-600 dark:text-slate-300">
                       <tr>
                         <th className="px-4 py-3">Role</th>
                         <th className="px-4 py-3">Scope of Authority</th>

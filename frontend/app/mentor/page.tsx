@@ -856,9 +856,9 @@ export default function MentorDashboardPage() {
 
                 {/* Desktop Table View (>= md) */}
                 <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
+                  <table className="w-full text-left text-[13px] border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200/80 dark:border-[#292929] text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider bg-slate-50/50 dark:bg-[#181818]">
+                    <tr className="border-b border-slate-200/80 dark:border-[#292929] text-xs font-semibold text-slate-600 dark:text-[#B0B0B0] bg-slate-50/70 dark:bg-[#202020]">
                       <th className="py-3 px-4">Student</th>
                       <th className="py-3 px-4">Component</th>
                       <th className="py-3 px-4">Activity Title</th>

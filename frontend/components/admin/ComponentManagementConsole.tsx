@@ -283,31 +283,31 @@ export const ComponentManagementConsole: React.FC<ComponentManagementConsoleProp
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                 </svg>
               </span>
-              <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                PGPA Component Management & Semester Matrix
+              <h1 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
+                PGPA Component Management &amp; Semester Matrix
               </h1>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
               Configure credits, submission channels (Student Submission vs. HOD Excel Import), and semester availability across Semesters 1 through 8.
             </p>
           </div>
 
           {/* Quick Stats Pill */}
           <div className="flex items-center gap-3">
-            <div className="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3 text-xs">
+            <div className="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3.5 text-xs">
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Components</span>
-                <span className="font-bold text-slate-900 dark:text-white">14 Official</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Components</span>
+                <span className="font-semibold text-slate-900 dark:text-white text-[13px]">14 Official</span>
               </div>
               <div className="h-6 w-px bg-slate-200 dark:bg-slate-700" />
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Semesters</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400">8 Configured</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Semesters</span>
+                <span className="font-semibold text-emerald-600 dark:text-emerald-400 text-[13px]">8 Configured</span>
               </div>
               <div className="h-6 w-px bg-slate-200 dark:bg-slate-700" />
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Grading</span>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400">Table B (O-C)</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Grading</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200 text-[13px]">Table B (O–C)</span>
               </div>
             </div>
 
@@ -435,9 +435,9 @@ export const ComponentManagementConsole: React.FC<ComponentManagementConsoleProp
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-[13px]">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold">
+                <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs">
                   <th className="py-3 px-4 min-w-[200px]">Component Name</th>
                   <th className="py-3 px-3 min-w-[140px]">Student Submission</th>
                   <th className="py-3 px-3 min-w-[230px]">PDF Evidence Requirement</th>
@@ -457,10 +457,10 @@ export const ComponentManagementConsole: React.FC<ComponentManagementConsoleProp
                       {/* 1. Component Name */}
                       <td className="py-3.5 px-4">
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 dark:text-white text-xs">
+                          <span className="font-semibold text-slate-900 dark:text-white text-[13px]">
                             {comp.name}
                           </span>
-                          <span className="font-mono text-[10px] text-slate-400 mt-0.5">
+                          <span className="font-mono text-[11px] text-slate-400 mt-0.5">
                             {comp.slug} &bull; {comp.credit_value} Credits
                           </span>
                         </div>
@@ -589,9 +589,9 @@ export const ComponentManagementConsole: React.FC<ComponentManagementConsoleProp
         /* ================= MATRIX VIEW ================= */
         <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-[13px]">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold">
+                <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs">
                   <th className="py-3 px-4 min-w-[220px]">PGPA Component</th>
                   <th className="py-3 px-3 min-w-[90px]">Credits</th>
                   <th className="py-3 px-3 min-w-[130px]">Mode</th>
@@ -822,7 +822,7 @@ export const ComponentManagementConsole: React.FC<ComponentManagementConsoleProp
           <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
+                <h3 className="pgpa-h3 text-slate-900 dark:text-[#F8F8F8]">
                   Configure {editingComp.name}
                 </h3>
                 <p className="font-mono text-xs text-slate-400">{editingComp.slug}</p>
@@ -970,7 +970,7 @@ export const ComponentManagementConsole: React.FC<ComponentManagementConsoleProp
           <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <h3 className="font-extrabold text-base text-slate-900 dark:text-white">
+                <h3 className="pgpa-h3 text-slate-900 dark:text-[#F8F8F8]">
                   {visibilityModalComp.is_visible !== false ? "Hide Component" : "Show Component"}
                 </h3>
                 <p className="font-mono text-xs text-slate-400">{visibilityModalComp.name}</p>

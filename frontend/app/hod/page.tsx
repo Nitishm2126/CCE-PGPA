@@ -1004,9 +1004,9 @@ export default function HODDashboardPage() {
 
                 {/* Desktop Table View (>= md) */}
                 <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
+                  <table className="w-full text-left text-[13px] border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200/80 dark:border-[#292929] text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider bg-slate-50/50 dark:bg-[#181818]">
+                    <tr className="border-b border-slate-200/80 dark:border-[#292929] text-xs font-semibold text-slate-600 dark:text-[#B0B0B0] bg-slate-50/70 dark:bg-[#202020]">
                       <th className="py-3 px-4">Student & Reg No</th>
                       <th className="py-3 px-4">Assigned Mentor</th>
                       <th className="py-3 px-4">Component</th>
@@ -1051,7 +1051,7 @@ export default function HODDashboardPage() {
                                 {sub.component_name || "PGPA Component"}
                               </span>
                               {(sub.semester || sub.semester_id || sub.semester_name) && (
-                                <span className="inline-flex items-center rounded-md bg-cyan-50 dark:bg-cyan-950/40 px-1.5 py-0.2 text-[10px] font-bold text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
+                                <span className="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#222222] px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:text-[#D4D4D4] border border-slate-200 dark:border-[#2e2e2e]">
                                   {formatSemester(sub.semester_id, sub.semester?.display_name || sub.semester_name)}
                                 </span>
                               )}
@@ -1215,7 +1215,7 @@ export default function HODDashboardPage() {
                               {st.register_number || "—"}
                             </p>
                           </div>
-                          <span className="inline-flex items-center rounded-md bg-white dark:bg-[#111111] px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-[#A3A3A3] border border-slate-200 dark:border-[#292929]">
+                          <span className="inline-flex items-center rounded-md bg-white dark:bg-[#141414] px-2 py-0.5 text-xs font-medium text-slate-700 dark:text-[#D4D4D4] border border-slate-200 dark:border-[#292929]">
                             Sec {st.section || "A"}
                           </span>
                         </div>
@@ -1290,9 +1290,9 @@ export default function HODDashboardPage() {
 
                 {/* Desktop Table View (>= md) */}
                 <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
+                  <table className="w-full text-left text-[13px] border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200/80 dark:border-[#292929] text-[11px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider bg-slate-50/50 dark:bg-[#181818]">
+                    <tr className="border-b border-slate-200/80 dark:border-[#292929] text-xs font-semibold text-slate-600 dark:text-[#B0B0B0] bg-slate-50/70 dark:bg-[#202020]">
                       <th className="py-3 px-4">#</th>
                       <th className="py-3 px-4">Student Name</th>
                       <th className="py-3 px-4">Register Number</th>
@@ -1415,7 +1415,7 @@ export default function HODDashboardPage() {
                     className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818] p-5 space-y-4 hover:border-amber-300 dark:hover:border-amber-500 hover:bg-white dark:hover:bg-[#222222] transition-all shadow-2xs"
                   >
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                      <span className="text-xs font-semibold text-[#337418] dark:text-[#5DD62C]">
                         Faculty Mentor
                       </span>
                       <h4 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">{mentorName}</h4>
@@ -1424,11 +1424,11 @@ export default function HODDashboardPage() {
 
                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/60 dark:border-[#292929] text-center">
                       <div className="p-2 bg-white dark:bg-[#111111] rounded-lg border border-slate-200/60 dark:border-[#292929]">
-                        <span className="block text-[10px] uppercase text-slate-400 dark:text-[#A3A3A3] font-semibold">Mentees</span>
+                        <span className="block text-xs text-slate-500 dark:text-[#A3A3A3] font-medium">Mentees</span>
                         <span className="text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">{mentees.length}</span>
                       </div>
                       <div className="p-2 bg-white dark:bg-[#111111] rounded-lg border border-slate-200/60 dark:border-[#292929]">
-                        <span className="block text-[10px] uppercase text-amber-700 dark:text-amber-400 font-semibold">Submissions</span>
+                        <span className="block text-xs text-[#337418] dark:text-[#5DD62C] font-medium">Submissions</span>
                         <span className="text-lg font-bold text-amber-700 dark:text-amber-400">{mentorSubmissions.length}</span>
                       </div>
                     </div>

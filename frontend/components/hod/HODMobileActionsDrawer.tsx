@@ -120,8 +120,8 @@ export const HODMobileActionsDrawer: React.FC<HODMobileActionsDrawerProps> = ({
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-bold text-blue-900 dark:text-blue-100 text-xs">Go to Mentor Portal</p>
-                <p className="text-[10px] text-blue-700 dark:text-blue-300">Evaluate your 11 assigned mentees</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F8F8F8] text-[13px]">Go to Mentor Portal</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Evaluate assigned mentees</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -145,8 +145,8 @@ export const HODMobileActionsDrawer: React.FC<HODMobileActionsDrawerProps> = ({
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">PGPA Grades Matrix</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">5-Component calculation &amp; credits breakdown</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">PGPA Grades Matrix</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Component calculations &amp; credits</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -170,8 +170,8 @@ export const HODMobileActionsDrawer: React.FC<HODMobileActionsDrawerProps> = ({
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">Component Submission Requests</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Request PGPA submissions &amp; notify all students</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">Submission Requests</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Issue notices &amp; track submissions</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -195,8 +195,8 @@ export const HODMobileActionsDrawer: React.FC<HODMobileActionsDrawerProps> = ({
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">CCE Events &amp; Forms</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Create events, design forms &amp; track responses</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">CCE Events &amp; Forms</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Create events &amp; track responses</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -220,8 +220,8 @@ export const HODMobileActionsDrawer: React.FC<HODMobileActionsDrawerProps> = ({
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">Excel Batch Import</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Batch upload semester credits &amp; grades</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">Excel Batch Import</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Upload semester credits &amp; grades</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>

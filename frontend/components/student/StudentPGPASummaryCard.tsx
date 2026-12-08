@@ -127,7 +127,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
             <div className="rounded-2xl bg-[#1E2A33] dark:bg-[#202020] border border-[#1E2A33] dark:border-[#5DD62C]/40 text-white p-5 relative overflow-hidden">
               <div className="relative z-10 flex flex-col justify-between h-full space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#FFB347] dark:text-[#5DD62C]">
+                  <span className="text-xs sm:text-[13px] font-medium text-[#FFB347] dark:text-[#5DD62C]">
                     Final PGPA Score
                   </span>
                   <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/15">

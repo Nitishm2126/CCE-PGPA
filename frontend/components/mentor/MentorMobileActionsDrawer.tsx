@@ -174,8 +174,8 @@ export const MentorMobileActionsDrawer: React.FC<MentorMobileActionsDrawerProps>
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">Export Mentee PGPA Data</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Official Excel &amp; PDF Department Reports</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">Export Mentee PGPA Data</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Excel &amp; PDF department reports</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -199,8 +199,8 @@ export const MentorMobileActionsDrawer: React.FC<MentorMobileActionsDrawerProps>
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">Refresh Submissions</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Sync authoritative records from database</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">Refresh Submissions</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Sync latest database records</p>
               </div>
             </div>
           </button>
@@ -218,8 +218,8 @@ export const MentorMobileActionsDrawer: React.FC<MentorMobileActionsDrawerProps>
                 </svg>
               </div>
               <div className="text-left">
-                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-xs">Security &amp; Password</p>
-                <p className="text-[10px] text-slate-500 dark:text-[#A3A3A3]">Update login credentials</p>
+                <p className="font-semibold text-slate-900 dark:text-[#F5F5F5] text-[13px]">Security &amp; Password</p>
+                <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">Update login credentials</p>
               </div>
             </div>
             <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>

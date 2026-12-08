@@ -368,7 +368,7 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
                       {/* Status / Lock Badges */}
                       <div className="flex items-center gap-1.5 flex-wrap justify-end">
                         {isLocked ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 dark:bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400 border border-amber-300/40 dark:border-amber-600/30">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 dark:bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-400 border border-amber-300/40 dark:border-amber-600/30">
                             <svg className="h-3 w-3 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                               <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -427,7 +427,7 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
 
                   {/* Card Footer: Semester Label & Submit Action */}
                   <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-[#292929]/60 flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-slate-400 dark:text-[#A3A3A3] uppercase tracking-wider">
+                    <span className="text-xs font-medium text-slate-500 dark:text-[#A3A3A3]">
                       {component.semester_label || "All Sem"}
                     </span>
 

@@ -367,7 +367,7 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
                               <span className="truncate max-w-[200px]" title={f.original_filename}>
                                 {f.original_filename}
                               </span>
-                              <span className="text-slate-400 dark:text-[#A3A3A3] shrink-0 text-[10px]">
+                              <span className="text-slate-400 dark:text-[#A3A3A3] shrink-0 text-[11px]">
                                 ({(f.size_bytes / 1024).toFixed(0)} KB)
                               </span>
                             </span>
