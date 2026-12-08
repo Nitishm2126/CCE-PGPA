@@ -24,10 +24,9 @@ import {
   AlertTriangle,
   AlignLeft,
   ArrowLeft,
-  Bell,
+  ArrowRight,
   BookOpen,
   BookmarkPlus,
-  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -37,7 +36,6 @@ import {
   FileDown,
   GitBranch,
   Image as ImageIcon,
-  Info,
   LayoutTemplate,
   Monitor,
   Palette,
@@ -48,10 +46,10 @@ import {
   RotateCcw,
   Rows3,
   Save,
+  SlidersHorizontal,
   Smartphone,
   Trash2,
   Type,
-  Users,
   Video,
   X,
 } from "lucide-react";
@@ -365,12 +363,12 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   const [totalStudentCount, setTotalStudentCount] = useState<number>(61);
   const [loadingAudience, setLoadingAudience] = useState<boolean>(true);
 
-  // Collapsible metadata canvas panels (Details open by default for new events)
+  // Collapsible Stage 2 settings panels (Event Info/Schedule/Rules, Audience & Notifications open)
   const [openPanels, setOpenPanels] = useState<Record<MetadataPanelKey, boolean>>({
-    details: !initialEvent,
+    details: true,
     media: false,
-    audience: !initialEvent,
-    notifications: false,
+    audience: true,
+    notifications: true,
   });
 
   const detailsPanelRef = useRef<HTMLDivElement | null>(null);
@@ -542,8 +540,17 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   const [isDirty, setIsDirty] = useState<boolean>(!initialEvent);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
 
-  // Overlays / Drawers / Modes
+  // Overlays / Drawers / Modes / Two-Stage Flow
+  const [editorStage, setEditorStage] = useState<"form" | "settings">("form");
   const [viewMode, setViewMode] = useState<"editor" | "preview">("editor");
+  const [pendingLocalDraft, setPendingLocalDraft] = useState<{
+    meta: UnifiedEventMetaState;
+    fields: EventFormField[];
+    sections: FormSection[];
+    formSettings: FormSettings;
+    layoutMode: FormLayoutMode;
+    savedAt: string;
+  } | null>(null);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [showThemeDrawer, setShowThemeDrawer] = useState<boolean>(false);
   const [showImportModal, setShowImportModal] = useState<boolean>(false);
@@ -580,6 +587,8 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
   };
 
   const focusPanel = (panel: MetadataPanelKey) => {
+    setViewMode("editor");
+    setEditorStage("settings");
     setOpenPanels((prev) => ({ ...prev, [panel]: true }));
     const refMap: Record<MetadataPanelKey, React.RefObject<HTMLDivElement | null>> = {
       details: detailsPanelRef,
@@ -589,7 +598,74 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     };
     setTimeout(() => {
       refMap[panel]?.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 60);
+    }, 80);
+  };
+
+  // Safe local draft autosave & restore for unsaved work
+  const localDraftStorageKey = `cce_forms_draft_${initialEvent?.id || "new"}`;
+
+  useEffect(() => {
+    if (initialEvent) return;
+    try {
+      const raw = window.localStorage.getItem(localDraftStorageKey);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.fields) && (parsed.fields.length > 0 || parsed.meta?.title)) {
+        queueMicrotask(() => setPendingLocalDraft(parsed));
+      }
+    } catch {
+      // Ignore malformed local draft
+    }
+  }, [initialEvent, localDraftStorageKey]);
+
+  useEffect(() => {
+    if (!isDirty) return;
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(
+          localDraftStorageKey,
+          JSON.stringify({
+            meta,
+            fields,
+            sections,
+            formSettings,
+            layoutMode,
+            savedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          })
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [isDirty, meta, fields, sections, formSettings, layoutMode, localDraftStorageKey]);
+
+  const handleRestoreLocalDraft = () => {
+    if (!pendingLocalDraft) return;
+    setMeta(pendingLocalDraft.meta);
+    setFields(pendingLocalDraft.fields);
+    if (Array.isArray(pendingLocalDraft.sections) && pendingLocalDraft.sections.length > 0) {
+      setSections(pendingLocalDraft.sections);
+      setActiveSectionId(pendingLocalDraft.sections[0].id);
+    }
+    if (pendingLocalDraft.formSettings) {
+      setFormSettings(pendingLocalDraft.formSettings);
+    }
+    if (pendingLocalDraft.layoutMode) {
+      setLayoutMode(pendingLocalDraft.layoutMode);
+    }
+    setPendingLocalDraft(null);
+    setIsDirty(true);
+    setSaveSuccess("Restored unsaved form draft.");
+  };
+
+  const handleDismissLocalDraft = () => {
+    setPendingLocalDraft(null);
+    try {
+      window.localStorage.removeItem(localDraftStorageKey);
+    } catch {
+      // Ignore
+    }
   };
 
   // Detect invalid destination IDs or circular loops before saving
@@ -1149,6 +1225,12 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     setEventStatus(refreshed.status);
     setIsDirty(false);
     setLastSavedAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+    try {
+      window.localStorage.removeItem(localDraftStorageKey);
+    } catch {
+      // Ignore
+    }
+    setPendingLocalDraft(null);
     if (meta.sendUpdateNotification) {
       setMeta((m) => ({ ...m, sendUpdateNotification: false, updateMessage: "" }));
     }
@@ -1270,19 +1352,19 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
     [currentEvent, meta, layoutMode]
   );
 
-  // Floating 8-icon CCE Forms insert toolbar
+  // Floating 7-icon CCE Forms insert toolbar
   const floatingTools: Array<{ icon: React.ReactNode; shortLabel: string; label: string; action: () => void }> = [
     { icon: <PlusCircle className="w-[18px] h-[18px]" />, shortLabel: "Question", label: "Add Question", action: () => insertBlockAtCursor("radio") },
     { icon: <FileDown className="w-[18px] h-[18px]" />, shortLabel: "Import", label: "Import Questions", action: () => setShowImportModal(true) },
-    { icon: <Type className="w-[18px] h-[18px]" />, shortLabel: "Title", label: "Add Title Block", action: () => insertBlockAtCursor("title_block") },
+    { icon: <Type className="w-[18px] h-[18px]" />, shortLabel: "Title", label: "Add Title", action: () => insertBlockAtCursor("title_block") },
     { icon: <AlignLeft className="w-[18px] h-[18px]" />, shortLabel: "Text", label: "Add Description / Text", action: () => insertBlockAtCursor("description") },
     { icon: <ImageIcon className="w-[18px] h-[18px]" />, shortLabel: "Image", label: "Add Image", action: () => insertBlockAtCursor("image_block") },
     { icon: <Video className="w-[18px] h-[18px]" />, shortLabel: "Video", label: "Add Video", action: () => insertBlockAtCursor("video_block") },
     { icon: <Rows3 className="w-[18px] h-[18px]" />, shortLabel: "Section", label: "Add Section", action: handleAddSection },
-    { icon: <Info className="w-[18px] h-[18px]" />, shortLabel: "Info", label: "Add Event Information Block", action: () => insertBlockAtCursor("info_card") },
   ];
 
   const resolvedHeroBanner = theme.banner_image_url || meta.posterUrl;
+  const questionCount = fields.filter((f) => !LAYOUT_TYPES.includes(f.field_type)).length;
 
   return (
     <div className="space-y-4">
@@ -1312,44 +1394,51 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#242424] text-slate-700 dark:text-[#D4D4D4] border border-slate-200/80 dark:border-[#303030]">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#242424] text-slate-700 dark:text-[#D4D4D4] border border-slate-200/80 dark:border-[#303030]">
                 CCE Forms
               </span>
               <h2
-                onClick={() => titleInputRef.current?.focus()}
-                className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] truncate cursor-pointer max-w-[210px] sm:max-w-[300px]"
-                title={meta.title || "Untitled Event"}
+                onClick={() => {
+                  setEditorStage("form");
+                  setViewMode("editor");
+                  setTimeout(() => titleInputRef.current?.focus(), 40);
+                }}
+                className="text-sm font-semibold text-slate-900 dark:text-[#F8F8F8] truncate cursor-pointer max-w-[200px] sm:max-w-[280px]"
+                title={meta.title || "Untitled Form"}
               >
-                {meta.title.trim() || "Untitled Event"}
+                {meta.title.trim() || "Untitled Form"}
               </h2>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 border ${
+                className={`px-2 py-0.5 rounded-full text-[11px] font-medium shrink-0 border ${
                   eventStatus === "published"
                     ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60"
                     : "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60"
                 }`}
               >
-                {currentEvent ? eventStatus : "New Draft"}
+                {currentEvent ? eventStatus : "Draft"}
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50/70 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200/70 dark:border-[#5DD62C]/30">
+                {editorStage === "form" ? "Stage 1: Form Editor" : "Stage 2: Event Settings"}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] flex items-center gap-2 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#A3A3A3] flex items-center gap-2 mt-0.5">
               <span>
-                {sections.length} Section{sections.length > 1 ? "s" : ""} &bull; {fields.length} Block{fields.length !== 1 ? "s" : ""}
+                {sections.length} Section{sections.length > 1 ? "s" : ""} &bull; {questionCount} Question{questionCount !== 1 ? "s" : ""}
               </span>
               <span>&bull;</span>
               <span
                 className={`inline-flex items-center gap-1 ${
                   isSaving || isPublishing
-                    ? "text-blue-600 dark:text-[#5DD62C] font-semibold"
+                    ? "text-[#337418] dark:text-[#5DD62C] font-medium"
                     : isDirty
-                      ? "text-amber-600 dark:text-amber-400 font-semibold"
-                      : "text-emerald-600 dark:text-[#5DD62C] font-semibold"
+                      ? "text-amber-600 dark:text-amber-400 font-medium"
+                      : "text-emerald-600 dark:text-[#5DD62C] font-medium"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
                     isSaving || isPublishing
-                      ? "bg-blue-500 dark:bg-[#5DD62C] animate-pulse"
+                      ? "bg-[#337418] dark:bg-[#5DD62C] animate-pulse"
                       : isDirty
                       ? "bg-amber-500"
                       : "bg-emerald-500 dark:bg-[#5DD62C]"
@@ -1371,115 +1460,189 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
         {/* Grouped Action Controls */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {/* Group 1: View & Theme */}
-          <button
-            type="button"
-            onClick={() => setShowThemeDrawer(true)}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-            title="Customize CCE Forms Theme & Settings"
-          >
-            <Palette className="w-3.5 h-3.5" />
-            <span>Theme</span>
-          </button>
+          {editorStage === "form" ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setShowThemeDrawer(true)}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                title="Customize form theme, colors, fonts & header image"
+              >
+                <Palette className="w-3.5 h-3.5" />
+                <span>Theme</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
-            className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
-              viewMode === "preview"
-                ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/15 text-blue-700 dark:text-[#5DD62C]"
-                : "border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-700 dark:text-slate-200"
-            }`}
-            title={viewMode === "preview" ? "Return to Editor Canvas" : "Open CCE Forms Student Preview"}
-          >
-            {viewMode === "preview" ? <PenLine className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span>{viewMode === "preview" ? "Back to Editor" : "Preview"}</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
+                className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                  viewMode === "preview"
+                    ? "border-[#337418] dark:border-[#5DD62C] bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C]"
+                    : "border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-700 dark:text-slate-200"
+                }`}
+                title={viewMode === "preview" ? "Return to Editor Canvas" : "Preview Form (Desktop & Mobile)"}
+              >
+                {viewMode === "preview" ? <PenLine className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>{viewMode === "preview" ? "Back to Editor" : "Preview"}</span>
+              </button>
 
-          <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#2e2e2e] mx-0.5" />
+              <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#2e2e2e] mx-0.5" />
 
-          {/* Group 2: Templates & Form Actions */}
-          <button
-            type="button"
-            onClick={() => setShowTemplatesModal(true)}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-            title="Choose from CCE Forms Templates"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Templates</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => setShowTemplatesModal(true)}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                title="Choose from CCE Forms Templates"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Templates</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setTplName(`${meta.title || "Event"} Template`);
-              setTplCategory(meta.category || "Workshop");
-              setShowSaveTemplateModal(true);
-            }}
-            disabled={fields.length === 0}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-40"
-            title="Save Current Form as Reusable Template"
-          >
-            <BookmarkPlus className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Save Tpl</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTplName(`${meta.title || "Event"} Template`);
+                  setTplCategory(meta.category || "Workshop");
+                  setShowSaveTemplateModal(true);
+                }}
+                disabled={fields.length === 0}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-40"
+                title="Save Current Form as Reusable Template"
+              >
+                <BookmarkPlus className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Save Tpl</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={handleDuplicateEvent}
-            disabled={isDuplicating}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
-            title="Save & Duplicate Entire Event & Form"
-          >
-            <Copy className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">{isDuplicating ? "Cloning..." : "Duplicate"}</span>
-          </button>
+              <button
+                type="button"
+                onClick={handleDuplicateEvent}
+                disabled={isDuplicating}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+                title="Duplicate Form & Event as New Draft"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">{isDuplicating ? "Cloning..." : "Duplicate"}</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => setConfirmScratch(true)}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-900/60 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-            title="Reset Form Blocks"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Clear</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => setConfirmScratch(true)}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-900/60 text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+                title="Reset Form Blocks"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Clear</span>
+              </button>
 
-          <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#2e2e2e] mx-0.5" />
+              <span className="hidden sm:block h-5 w-px bg-slate-200 dark:bg-[#2e2e2e] mx-0.5" />
 
-          {/* Group 3: Persistence & Primary Publish CTA */}
-          <button
-            type="button"
-            onClick={handleSaveDraft}
-            disabled={isSaving || isPublishing}
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#222222] hover:bg-slate-50 dark:hover:bg-[#2c2c2c] text-xs font-bold text-slate-800 dark:text-[#F5F5F5] transition-colors cursor-pointer disabled:opacity-50"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>{isSaving ? "Saving..." : "Save Draft"}</span>
-          </button>
+              <button
+                type="button"
+                onClick={handleSaveDraft}
+                disabled={isSaving || isPublishing}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#222222] hover:bg-slate-50 dark:hover:bg-[#2c2c2c] text-xs font-semibold text-slate-800 dark:text-[#F5F5F5] transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>{isSaving ? "Saving..." : "Save Draft"}</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={handlePublishForm}
-            disabled={isSaving || isPublishing}
-            style={{ backgroundColor: theme.theme_color }}
-            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg text-white text-xs font-bold shadow-xs hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
-          >
-            {eventStatus === "published" && currentEvent ? (
-              <Check className="w-3.5 h-3.5" />
-            ) : (
-              <Rocket className="w-3.5 h-3.5" />
-            )}
-            <span>
-              {isPublishing
-                ? "Publishing..."
-                : eventStatus === "published" && currentEvent
-                ? "Update Published"
-                : "Publish Event"}
-            </span>
-          </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode("editor");
+                  setEditorStage("settings");
+                }}
+                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-xs font-semibold shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
+              >
+                <span>Continue to Event Settings</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setViewMode("editor");
+                  setEditorStage("form");
+                }}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Form Editor</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
+                className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                  viewMode === "preview"
+                    ? "border-[#337418] dark:border-[#5DD62C] bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C]"
+                    : "border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-700 dark:text-slate-200"
+                }`}
+              >
+                {viewMode === "preview" ? <PenLine className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>{viewMode === "preview" ? "Back to Settings" : "Preview"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSaveDraft}
+                disabled={isSaving || isPublishing}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#222222] hover:bg-slate-50 dark:hover:bg-[#2c2c2c] text-xs font-semibold text-slate-800 dark:text-[#F5F5F5] transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>{isSaving ? "Saving..." : "Save Draft"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePublishForm}
+                disabled={isSaving || isPublishing}
+                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-xs font-semibold shadow-2xs active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+              >
+                {eventStatus === "published" && currentEvent ? (
+                  <Check className="w-3.5 h-3.5" />
+                ) : (
+                  <Rocket className="w-3.5 h-3.5" />
+                )}
+                <span>
+                  {isPublishing
+                    ? "Publishing..."
+                    : eventStatus === "published" && currentEvent
+                    ? "Update Published"
+                    : "Publish Event"}
+                </span>
+              </button>
+            </>
+          )}
         </div>
       </div>
+
+      {/* Unsaved Local Draft Restore Banner */}
+      {pendingLocalDraft && (
+        <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-[#5DD62C]/10 border border-emerald-200 dark:border-[#5DD62C]/30 text-xs sm:text-[13px] text-slate-800 dark:text-[#E5E5E5] flex flex-wrap items-center justify-between gap-2">
+          <span>
+            Unsaved CCE Forms draft found from <strong>{pendingLocalDraft.savedAt}</strong>. Restore your previous work?
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={handleDismissLocalDraft}
+              className="px-3 h-8 rounded-lg border border-slate-300 dark:border-[#333] bg-white dark:bg-[#222222] text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+            >
+              Dismiss
+            </button>
+            <button
+              type="button"
+              onClick={handleRestoreLocalDraft}
+              className="px-3 h-8 rounded-lg bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] text-xs font-semibold cursor-pointer"
+            >
+              Restore Draft
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Inline Warnings & Feedback Banners */}
       {navigationWarnings.length > 0 && (
@@ -1716,9 +1879,131 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             />
           </div>
         </div>
+      ) : editorStage === "settings" ? (
+        /* =================================================================== */
+        /* STAGE 2: FINAL EVENT CONFIGURATION & PUBLISHING                     */
+        /* =================================================================== */
+        <div className="rounded-3xl border border-slate-200 dark:border-[#292929] bg-[#F2F5F7] dark:bg-[#121212] p-4 sm:p-8 min-h-[78vh] transition-colors">
+          <div className="max-w-3xl mx-auto space-y-5">
+            {/* Stage 2 Review Summary Bar */}
+            <div className="rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 text-[#337418] dark:text-[#5DD62C] shrink-0" />
+                  <h3 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8] truncate">
+                    Final Event Configuration
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-[13px] text-slate-500 dark:text-[#A3A3A3] mt-1 truncate">
+                  Form: <strong className="font-medium text-slate-800 dark:text-[#E5E5E5]">{meta.title || "Untitled Form"}</strong> &bull;{" "}
+                  {sections.length} Section{sections.length > 1 ? "s" : ""} &bull; {questionCount} Question{questionCount !== 1 ? "s" : ""}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("preview")}
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Review Form</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditorStage("form")}
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] hover:bg-slate-50 dark:hover:bg-[#282828] text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Edit Form</span>
+                </button>
+              </div>
+            </div>
+
+            <EventMetadataCanvasCards
+              eventId={currentEvent?.id}
+              isEdit={Boolean(currentEvent)}
+              meta={meta}
+              onChange={updateMeta}
+              layoutMode={layoutMode}
+              onChangeLayoutMode={(m) => {
+                setIsDirty(true);
+                setLayoutMode(m);
+              }}
+              semesters={semesters}
+              audienceOptions={effectiveAudienceOptions}
+              selectedAudienceOption={selectedAudienceOption}
+              recipientCount={recipientCount}
+              loadingAudience={loadingAudience}
+              openPanels={openPanels}
+              onTogglePanel={togglePanel}
+              themeColor={theme.theme_color}
+              radiusClass={radiusCls}
+              onError={(msg) => setErrorMessage(msg)}
+              panelRefs={{
+                details: detailsPanelRef,
+                media: mediaPanelRef,
+                audience: audiencePanelRef,
+                notifications: notificationsPanelRef,
+              }}
+            />
+
+            {/* Stage 2 Final Action Bar */}
+            <div className="rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] p-4 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setEditorStage("form")}
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-slate-300 dark:border-[#2e2e2e] text-sm font-medium text-slate-700 dark:text-[#E5E5E5] hover:bg-slate-50 dark:hover:bg-[#222222] transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to Form Editor</span>
+              </button>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSaveDraft}
+                  disabled={isSaving || isPublishing}
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-transparent hover:bg-slate-50 dark:hover:bg-[#222222] text-sm font-medium text-slate-700 dark:text-[#E5E5E5] transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>{isSaving ? "Saving..." : "Save Draft"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setViewMode("preview")}
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-transparent hover:bg-slate-50 dark:hover:bg-[#222222] text-sm font-medium text-slate-700 dark:text-[#E5E5E5] transition-colors cursor-pointer"
+                >
+                  <Eye className="w-4 h-4" />
+                  <span>Preview</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePublishForm}
+                  disabled={isSaving || isPublishing}
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-sm font-semibold shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+                >
+                  {eventStatus === "published" && currentEvent ? (
+                    <Check className="w-4 h-4" />
+                  ) : (
+                    <Rocket className="w-4 h-4" />
+                  )}
+                  <span>
+                    {isPublishing
+                      ? "Publishing..."
+                      : eventStatus === "published" && currentEvent
+                      ? "Update Published"
+                      : "Publish Event"}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       ) : (
         /* =================================================================== */
-        /* VIEW 2: UNIFIED CCE FORMS CENTERED CANVAS + FLOATING TOOLBAR        */
+        /* STAGE 1: DEDICATED CCE FORMS BUILDER CANVAS + FLOATING TOOLBAR      */
         /* =================================================================== */
         <div
           className="rounded-3xl border border-slate-200 dark:border-[#292929] bg-[#F2F5F7] dark:bg-[#121212] p-4 sm:p-8 min-h-[78vh] transition-colors"
@@ -1730,31 +2015,54 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
           <div className="max-w-4xl mx-auto flex items-start justify-center gap-4">
             {/* MAIN CCE FORMS EDITING COLUMN */}
             <div className="flex-1 max-w-3xl space-y-4">
-              {/* Optional Hero Banner Image */}
-              {resolvedHeroBanner && (
-                <div className={`overflow-hidden border border-slate-200 dark:border-[#2d2d2d] shadow-xs bg-white dark:bg-[#181818] ${radiusCls}`}>
+              {/* Optional Header / Banner Image */}
+              {resolvedHeroBanner ? (
+                <div className={`relative group overflow-hidden border border-slate-200 dark:border-[#2d2d2d] shadow-xs bg-white dark:bg-[#181818] ${radiusCls}`}>
                   <img
                     src={resolveEventAssetUrl(resolvedHeroBanner, authToken)}
-                    alt="Event & Form Banner"
-                    className="w-full h-36 sm:h-48 object-cover"
+                    alt="Form Header Banner"
+                    className="w-full h-36 sm:h-44 object-cover"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowThemeDrawer(true)}
+                    className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 h-8 rounded-lg bg-slate-900/75 hover:bg-slate-900 text-white text-xs font-medium backdrop-blur-xs cursor-pointer transition-opacity"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    <span>Change Header Image</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowThemeDrawer(true)}
+                    className="inline-flex items-center gap-1.5 px-3 h-8 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] hover:bg-slate-50 dark:hover:bg-[#222222] text-xs font-medium text-slate-600 dark:text-[#B0B0B0] cursor-pointer transition-colors"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    <span>Add Header Image</span>
+                  </button>
                 </div>
               )}
 
-              {/* UNIFIED EVENT & FORM HEADER CARD */}
+              {/* CLEAN CCE FORMS HEADER CARD */}
               <div
                 className={`bg-white dark:bg-[#181818] border border-slate-200 dark:border-[#2d2d2d] p-5 sm:p-6 shadow-sm space-y-3 border-t-[10px] ${radiusCls} ${theme.content_alignment === "center" ? "text-center" : "text-left"
                   }`}
                 style={{ borderTopColor: theme.theme_color }}
               >
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <input
                     ref={titleInputRef}
                     type="text"
                     value={meta.title}
-                    placeholder="Event Title * (e.g. AI & Cloud Architecture Workshop)"
-                    onChange={(e) => updateMeta({ title: e.target.value })}
-                    className={`w-full font-bold text-slate-900 dark:text-[#F5F5F5] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-blue-500 focus:outline-hidden pb-1.5 ${theme.content_alignment === "center" ? "text-center" : ""
+                    placeholder="Untitled Form (e.g. AI & Cloud Architecture Registration)"
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      updateMeta({ title: val });
+                      setFormSettings((s) => ({ ...s, form_title: val }));
+                    }}
+                    className={`w-full font-bold text-slate-900 dark:text-[#F8F8F8] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-hidden pb-1.5 ${theme.content_alignment === "center" ? "text-center" : ""
                       } ${theme.heading_font_size === "xl"
                         ? "text-2xl sm:text-3xl"
                         : theme.heading_font_size === "sm"
@@ -1767,9 +2075,9 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   <input
                     type="text"
                     value={meta.subtitle}
-                    placeholder="Event Subtitle / Tagline (optional)..."
+                    placeholder="Optional form subtitle..."
                     onChange={(e) => updateMeta({ subtitle: e.target.value })}
-                    className={`w-full text-xs sm:text-sm font-medium text-blue-600 dark:text-[#5DD62C] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden pb-0.5 ${theme.content_alignment === "center" ? "text-center" : ""
+                    className={`w-full text-sm font-medium text-[#337418] dark:text-[#5DD62C] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-hidden pb-0.5 ${theme.content_alignment === "center" ? "text-center" : ""
                       }`}
                   />
                 </div>
@@ -1777,97 +2085,13 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                 <textarea
                   rows={2}
                   value={meta.shortDescription}
-                  placeholder="Short event & registration description shown to students..."
+                  placeholder="Form description shown to students at the top of the form..."
                   onChange={(e) => updateMeta({ shortDescription: e.target.value })}
                   maxLength={220}
-                  className={`w-full text-xs sm:text-sm text-slate-600 dark:text-[#A3A3A3] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-blue-500 focus:outline-hidden resize-none ${theme.content_alignment === "center" ? "text-center" : ""
+                  className={`w-full text-sm text-slate-600 dark:text-[#A3A3A3] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-hidden resize-none ${theme.content_alignment === "center" ? "text-center" : ""
                     }`}
                 />
-
-                {/* Optional Custom Form Title Override when distinct from Event Title */}
-                <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
-                  <span className="text-[11px] font-semibold text-slate-400 shrink-0">Form Header Title:</span>
-                  <input
-                    type="text"
-                    value={formSettings.form_title ?? ""}
-                    placeholder={`Same as Event Title (${meta.title || "Untitled Event"})`}
-                    onChange={(e) => {
-                      setIsDirty(true);
-                      setFormSettings((s) => ({ ...s, form_title: e.target.value }));
-                    }}
-                    className="flex-1 text-xs px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#141414] border border-slate-200/80 dark:border-[#2a2a2a] text-slate-700 dark:text-slate-200"
-                  />
-                </div>
-
-                {/* Interactive Quick-Jump Configuration Chips */}
-                <div className="pt-2 border-t border-slate-100 dark:border-[#262626] flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <button
-                    type="button"
-                    onClick={() => focusPanel("details")}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold transition-colors cursor-pointer"
-                  >
-                    <Calendar className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                    <span>{meta.category} &bull; {meta.mode} &bull; {meta.eventStartDate || "Set Dates"}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => focusPanel("media")}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#222222] hover:bg-slate-200 dark:hover:bg-[#2c2c2c] text-slate-700 dark:text-slate-200 font-semibold transition-colors cursor-pointer"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>Poster &amp; Files ({meta.attachments.length + (meta.posterUrl ? 1 : 0)})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => focusPanel("audience")}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-semibold transition-colors cursor-pointer"
-                  >
-                    <Users className="w-3.5 h-3.5" />
-                    <span>{selectedAudienceOption.title} ({recipientCount})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => focusPanel("notifications")}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
-                      meta.notifyStudents
-                        ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-[#5DD62C]"
-                        : "bg-slate-100 dark:bg-[#222222] text-slate-600 dark:text-slate-300"
-                    }`}
-                  >
-                    <Bell className="w-3.5 h-3.5" />
-                    <span>Notify: {meta.notifyStudents ? "On" : "Off"}</span>
-                  </button>
-                </div>
               </div>
-
-              {/* INLINE COLLAPSIBLE EVENT DETAILS, MEDIA, AUDIENCE & NOTIFICATION CARDS */}
-              <EventMetadataCanvasCards
-                eventId={currentEvent?.id}
-                isEdit={Boolean(currentEvent)}
-                meta={meta}
-                onChange={updateMeta}
-                layoutMode={layoutMode}
-                onChangeLayoutMode={(m) => {
-                  setIsDirty(true);
-                  setLayoutMode(m);
-                }}
-                semesters={semesters}
-                audienceOptions={effectiveAudienceOptions}
-                selectedAudienceOption={selectedAudienceOption}
-                recipientCount={recipientCount}
-                loadingAudience={loadingAudience}
-                openPanels={openPanels}
-                onTogglePanel={togglePanel}
-                themeColor={theme.theme_color}
-                radiusClass={radiusCls}
-                onError={(msg) => setErrorMessage(msg)}
-                panelRefs={{
-                  details: detailsPanelRef,
-                  media: mediaPanelRef,
-                  audience: audiencePanelRef,
-                  notifications: notificationsPanelRef,
-                }}
-              />
 
               {/* SECTIONS & ORDERED BLOCKS */}
               {sections.map((sec, secIdx) => {
@@ -2180,6 +2404,34 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   </div>
                 );
               })}
+
+              {/* Stage 1 Bottom Continue Bar */}
+              <div className="pt-4">
+                <div className="rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                  <span className="text-xs sm:text-[13px] text-slate-500 dark:text-[#A3A3A3]">
+                    Finished designing your form? Configure schedule, audience &amp; notifications next.
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handleSaveDraft}
+                      disabled={isSaving || isPublishing}
+                      className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-transparent hover:bg-slate-50 dark:hover:bg-[#222222] text-sm font-medium text-slate-700 dark:text-[#E5E5E5] transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <Save className="w-4 h-4" />
+                      <span>{isSaving ? "Saving..." : "Save Draft"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditorStage("settings")}
+                      className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-sm font-semibold shadow-2xs transition-all cursor-pointer"
+                    >
+                      <span>Continue to Event Settings</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* FLOATING RIGHT-SIDE CCE FORMS INSERT TOOLBAR (Desktop Sticky Column) */}

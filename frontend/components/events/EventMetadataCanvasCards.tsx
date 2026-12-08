@@ -182,9 +182,9 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
   const semesterLabel = semesters.find((s) => s.id === meta.semesterId)?.display_name || "All Semesters";
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* =================================================================== */}
-      {/* CARD 1: EVENT DETAILS, SCHEDULE, VENUE & RULES                      */}
+      {/* A. EVENT INFORMATION, B. SCHEDULE, C. ACADEMIC, E. RULES            */}
       {/* =================================================================== */}
       <div
         ref={panelRefs?.details}
@@ -193,380 +193,433 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
         <button
           type="button"
           onClick={() => onTogglePanel("details")}
-          className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-[#202020]/60 transition-colors cursor-pointer"
+          className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-[#202020]/60 transition-colors cursor-pointer"
         >
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
             <span
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0"
               style={{ backgroundColor: themeColor }}
             >
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
-                Event Information, Schedule &amp; Controls
+              <h3 className="pgpa-h3 text-slate-900 dark:text-[#F8F8F8]">
+                A. Event Information, Schedule &amp; Rules
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] truncate">
+              <p className="text-xs text-slate-500 dark:text-[#A3A3A3] truncate mt-0.5">
                 {meta.category === "Other" && meta.customCategory ? meta.customCategory : meta.category} &bull;{" "}
                 {meta.mode} &bull; {meta.venue || "Venue TBD"} &bull;{" "}
                 {meta.eventStartDate || "Dates not set"} &bull; {semesterLabel}
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-            <span>{openPanels.details ? "Collapse" : "Edit Details"}</span>
-            {openPanels.details ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
+            <span>{openPanels.details ? "Collapse" : "Configure"}</span>
+            {openPanels.details ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </span>
         </button>
 
         {openPanels.details && (
-          <div className="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-[#262626] space-y-4">
-            {/* Category, Mode, Academic Year, Semester */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Category
-                </label>
-                <select
-                  value={meta.category}
-                  onChange={(e) => onChange({ category: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
-                >
-                  <option value="Workshop">Workshop</option>
-                  <option value="Seminar">Seminar</option>
-                  <option value="Hackathon">Hackathon</option>
-                  <option value="Competition">Competition</option>
-                  <option value="Cultural">Cultural</option>
-                  <option value="Sports">Sports</option>
-                  <option value="Placement">Placement &amp; Training</option>
-                  <option value="Certification">Certification Drive</option>
-                  <option value="Internship">Internship / Industry</option>
-                  <option value="Other">Custom / Other</option>
-                </select>
-              </div>
+          <div className="px-5 pb-5 pt-3 border-t border-slate-100 dark:border-[#262626] space-y-5">
+            {/* A. Event Information */}
+            <div className="space-y-3.5">
+              <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] border-b border-slate-100 dark:border-[#262626] pb-1.5">
+                A. Event Information
+              </h4>
 
-              {meta.category === "Other" && (
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                    Custom Category
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="sm:col-span-2 lg:col-span-1">
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Event Title *
                   </label>
                   <input
                     type="text"
-                    value={meta.customCategory}
-                    onChange={(e) => onChange({ customCategory: e.target.value })}
-                    placeholder="e.g. Alumni Talk"
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
+                    value={meta.title}
+                    onChange={(e) => onChange({ title: e.target.value })}
+                    placeholder="Event title (pre-filled from form title)"
+                    className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
                   />
                 </div>
-              )}
 
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Event Mode
-                </label>
-                <select
-                  value={meta.mode}
-                  onChange={(e) => onChange({ mode: e.target.value as EventMode })}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
-                >
-                  <option value="Offline">Offline (On Campus)</option>
-                  <option value="Online">Online (Virtual)</option>
-                  <option value="Hybrid">Hybrid (In-Person + Stream)</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Academic Year
-                </label>
-                <input
-                  type="text"
-                  value={meta.academicYear}
-                  onChange={(e) => onChange({ academicYear: e.target.value })}
-                  placeholder="2024-2025"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Semester
-                </label>
-                <select
-                  value={meta.semesterId}
-                  onChange={(e) => onChange({ semesterId: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
-                >
-                  <option value="">All Semesters</option>
-                  {semesters.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.display_name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Venue & Meeting Link */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Venue / Campus Location
-                </label>
-                <input
-                  type="text"
-                  value={meta.venue}
-                  onChange={(e) => onChange({ venue: e.target.value })}
-                  placeholder="e.g. CCE Computing Lab 3 / Sigma Auditorium"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
-                />
-              </div>
-
-              {meta.mode !== "Offline" && (
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                    Online Meeting Link
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Category
+                  </label>
+                  <select
+                    value={meta.category}
+                    onChange={(e) => onChange({ category: e.target.value })}
+                    className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
+                  >
+                    <option value="Workshop">Workshop</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Hackathon">Hackathon</option>
+                    <option value="Competition">Competition</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Placement">Placement &amp; Training</option>
+                    <option value="Certification">Certification Drive</option>
+                    <option value="Internship">Internship / Industry</option>
+                    <option value="Other">Custom / Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Event Mode
+                  </label>
+                  <select
+                    value={meta.mode}
+                    onChange={(e) => onChange({ mode: e.target.value as EventMode })}
+                    className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
+                  >
+                    <option value="Offline">Offline (On Campus)</option>
+                    <option value="Online">Online (Virtual)</option>
+                    <option value="Hybrid">Hybrid (In-Person + Stream)</option>
+                  </select>
+                </div>
+
+                {meta.category === "Other" && (
+                  <div>
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                      Custom Category
+                    </label>
+                    <input
+                      type="text"
+                      value={meta.customCategory}
+                      onChange={(e) => onChange({ customCategory: e.target.value })}
+                      placeholder="e.g. Alumni Talk"
+                      className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Venue / Location
                   </label>
                   <input
-                    type="url"
-                    value={meta.meetingUrl}
-                    onChange={(e) => onChange({ meetingUrl: e.target.value })}
-                    placeholder="https://meet.google.com/..."
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5]"
+                    type="text"
+                    value={meta.venue}
+                    onChange={(e) => onChange({ venue: e.target.value })}
+                    placeholder="e.g. CCE Computing Lab 3 / Sigma Auditorium"
+                    className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
                   />
                 </div>
-              )}
-            </div>
 
-            {/* Detailed Overview & Agenda */}
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                Detailed Event Overview &amp; Agenda
-              </label>
-              <textarea
-                rows={3}
-                value={meta.detailedDescription}
-                onChange={(e) => onChange({ detailedDescription: e.target.value })}
-                placeholder="Complete event details, agenda, keynote topics, and prerequisites shown to students..."
-                className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 py-2 text-xs text-slate-900 dark:text-[#F5F5F5] resize-y"
-              />
-            </div>
-
-            {/* Event Schedule & Registration Schedule */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/60 dark:bg-[#141414] p-3 space-y-2.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">
-                  Event Schedule Window
-                </span>
-                <div className="space-y-2">
+                {meta.mode !== "Offline" && (
                   <div>
-                    <label className="block text-[10px] font-semibold text-slate-500 mb-1">Event Starts *</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="date"
-                        value={meta.eventStartDate}
-                        onChange={(e) => onChange({ eventStartDate: e.target.value })}
-                        className="flex-1 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 py-1.5 text-xs"
-                      />
-                      <input
-                        type="time"
-                        value={meta.eventStartTime}
-                        onChange={(e) => onChange({ eventStartTime: e.target.value })}
-                        className="w-24 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 py-1.5 text-xs"
-                      />
-                    </div>
+                    <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                      Online Meeting Link
+                    </label>
+                    <input
+                      type="url"
+                      value={meta.meetingUrl}
+                      onChange={(e) => onChange({ meetingUrl: e.target.value })}
+                      placeholder="https://meet.google.com/..."
+                      className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
+                    />
                   </div>
-                  <div>
-                    <label className="block text-[10px] font-semibold text-slate-500 mb-1">Event Ends *</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="date"
-                        value={meta.eventEndDate}
-                        onChange={(e) => onChange({ eventEndDate: e.target.value })}
-                        className="flex-1 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 py-1.5 text-xs"
-                      />
-                      <input
-                        type="time"
-                        value={meta.eventEndTime}
-                        onChange={(e) => onChange({ eventEndTime: e.target.value })}
-                        className="w-24 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 py-1.5 text-xs"
-                      />
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/60 dark:bg-[#141414] p-3 space-y-2.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block">
-                  Registration Window
-                </span>
-                <div className="space-y-2">
-                  <div>
-                    <label className="block text-[10px] font-semibold text-slate-500 mb-1">Registration Opens *</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="date"
-                        value={meta.regStartDate}
-                        onChange={(e) => onChange({ regStartDate: e.target.value })}
-                        className="flex-1 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 py-1.5 text-xs"
-                      />
-                      <input
-                        type="time"
-                        value={meta.regStartTime}
-                        onChange={(e) => onChange({ regStartTime: e.target.value })}
-                        className="w-24 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 py-1.5 text-xs"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-semibold text-slate-500 mb-1">Registration Closes *</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="date"
-                        value={meta.regDeadlineDate}
-                        onChange={(e) => onChange({ regDeadlineDate: e.target.value })}
-                        className="flex-1 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 py-1.5 text-xs"
-                      />
-                      <input
-                        type="time"
-                        value={meta.regDeadlineTime}
-                        onChange={(e) => onChange({ regDeadlineTime: e.target.value })}
-                        className="w-24 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 py-1.5 text-xs"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Coordinator Contact & Rules */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label className="block text-[10px] font-semibold text-slate-500 mb-1">Coordinator Name</label>
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                  Short Description
+                </label>
                 <input
                   type="text"
-                  placeholder="e.g. Dr. Priya"
-                  value={meta.contactPerson}
-                  onChange={(e) => onChange({ contactPerson: e.target.value })}
-                  className="w-full text-xs px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  maxLength={220}
+                  value={meta.shortDescription}
+                  onChange={(e) => onChange({ shortDescription: e.target.value })}
+                  placeholder="Concise summary shown in event listings"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
                 />
               </div>
-              <div>
-                <label className="block text-[10px] font-semibold text-slate-500 mb-1">Contact Email</label>
-                <input
-                  type="email"
-                  placeholder="cce.events@sairam.edu.in"
-                  value={meta.contactEmail}
-                  onChange={(e) => onChange({ contactEmail: e.target.value })}
-                  className="w-full text-xs px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
-                />
-              </div>
-              <div>
-                <label className="block text-[10px] font-semibold text-slate-500 mb-1">Contact Phone</label>
-                <input
-                  type="tel"
-                  placeholder="+91 98400 12345"
-                  value={meta.contactPhone}
-                  onChange={(e) => onChange({ contactPhone: e.target.value })}
-                  className="w-full text-xs px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
-                />
-              </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Student Instructions / Preparation
+                <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                  Detailed Event Overview
                 </label>
                 <textarea
-                  rows={2}
-                  value={meta.instructions}
-                  onChange={(e) => onChange({ instructions: e.target.value })}
-                  placeholder="e.g. Carry college ID card and laptop..."
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  rows={3}
+                  value={meta.detailedDescription}
+                  onChange={(e) => onChange({ detailedDescription: e.target.value })}
+                  placeholder="Complete event details, agenda, keynote topics, and prerequisites..."
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] p-3 text-sm text-slate-900 dark:text-[#F8F8F8] resize-y"
                 />
               </div>
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Terms &amp; Conditions
-                </label>
-                <textarea
-                  rows={2}
-                  value={meta.termsConditions}
-                  onChange={(e) => onChange({ termsConditions: e.target.value })}
-                  placeholder="e.g. Mandatory attendance for registered teams..."
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
-                />
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Coordinator Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Dr. Priya"
+                    value={meta.contactPerson}
+                    onChange={(e) => onChange({ contactPerson: e.target.value })}
+                    className="w-full h-10 text-sm px-3 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Contact Email
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="cce.events@sairam.edu.in"
+                    value={meta.contactEmail}
+                    onChange={(e) => onChange({ contactEmail: e.target.value })}
+                    className="w-full h-10 text-sm px-3 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Contact Phone
+                  </label>
+                  <input
+                    type="tel"
+                    placeholder="+91 98400 12345"
+                    value={meta.contactPhone}
+                    onChange={(e) => onChange({ contactPhone: e.target.value })}
+                    className="w-full h-10 text-sm px-3 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Display Mode, Capacity & Response Controls */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Student Form Presentation
-                </label>
-                <select
-                  value={layoutMode}
-                  onChange={(e) => onChangeLayoutMode(e.target.value as FormLayoutMode)}
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
-                >
-                  <option value="single_page">Single-Page Continuous Form</option>
-                  <option value="multi_step">Section-by-Section Navigation (Next / Back)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-700 dark:text-[#D4D4D4] mb-1">
-                  Registration Capacity Limit
-                </label>
-                <input
-                  type="number"
-                  min={1}
-                  placeholder="Leave blank for unlimited"
-                  value={meta.registrationCapacity}
-                  onChange={(e) => onChange({ registrationCapacity: e.target.value })}
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
-                />
+            {/* B. Schedule */}
+            <div className="space-y-3 pt-1">
+              <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] border-b border-slate-100 dark:border-[#262626] pb-1.5">
+                B. Schedule
+              </h4>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                <div className="rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/60 dark:bg-[#141414] p-3.5 space-y-3">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 block">
+                    Event Duration
+                  </span>
+                  <div className="space-y-2.5">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Event Starts *</label>
+                      <div className="flex gap-2">
+                        <input
+                          type="date"
+                          value={meta.eventStartDate}
+                          onChange={(e) => onChange({ eventStartDate: e.target.value })}
+                          className="flex-1 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 text-sm"
+                        />
+                        <input
+                          type="time"
+                          value={meta.eventStartTime}
+                          onChange={(e) => onChange({ eventStartTime: e.target.value })}
+                          className="w-28 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 text-sm"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Event Ends *</label>
+                      <div className="flex gap-2">
+                        <input
+                          type="date"
+                          value={meta.eventEndDate}
+                          onChange={(e) => onChange({ eventEndDate: e.target.value })}
+                          className="flex-1 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 text-sm"
+                        />
+                        <input
+                          type="time"
+                          value={meta.eventEndTime}
+                          onChange={(e) => onChange({ eventEndTime: e.target.value })}
+                          className="w-28 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 text-sm"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/60 dark:bg-[#141414] p-3.5 space-y-3">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 block">
+                    Registration Window
+                  </span>
+                  <div className="space-y-2.5">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Registration Opens *</label>
+                      <div className="flex gap-2">
+                        <input
+                          type="date"
+                          value={meta.regStartDate}
+                          onChange={(e) => onChange({ regStartDate: e.target.value })}
+                          className="flex-1 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 text-sm"
+                        />
+                        <input
+                          type="time"
+                          value={meta.regStartTime}
+                          onChange={(e) => onChange({ regStartTime: e.target.value })}
+                          className="w-28 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 text-sm"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Registration Closes *</label>
+                      <div className="flex gap-2">
+                        <input
+                          type="date"
+                          value={meta.regDeadlineDate}
+                          onChange={(e) => onChange({ regDeadlineDate: e.target.value })}
+                          className="flex-1 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2.5 text-sm"
+                        />
+                        <input
+                          type="time"
+                          value={meta.regDeadlineTime}
+                          onChange={(e) => onChange({ regDeadlineTime: e.target.value })}
+                          className="w-28 h-9 rounded-lg border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] px-2 text-sm"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-xs">
-                <input
-                  type="checkbox"
-                  checked={!meta.allowMultipleResponses}
-                  onChange={(e) => onChange({ allowMultipleResponses: !e.target.checked })}
-                  className="rounded text-blue-600"
-                />
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Limit to 1 response per student</span>
-              </label>
-              <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-xs">
-                <input
-                  type="checkbox"
-                  checked={meta.allowEditSubmission}
-                  onChange={(e) => onChange({ allowEditSubmission: e.target.checked })}
-                  className="rounded text-blue-600"
-                />
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Allow editing after submit</span>
-              </label>
-              <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-xs">
-                <input
-                  type="checkbox"
-                  checked={meta.closeAfterDeadline}
-                  onChange={(e) => onChange({ closeAfterDeadline: e.target.checked })}
-                  className="rounded text-blue-600"
-                />
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Auto-close on registration deadline</span>
-              </label>
-              <label className="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-xs">
-                <input
-                  type="checkbox"
-                  checked={meta.isRegistrationEnabled}
-                  onChange={(e) => onChange({ isRegistrationEnabled: e.target.checked })}
-                  className="rounded text-blue-600"
-                />
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Registration active</span>
-              </label>
+            {/* C. Academic Configuration */}
+            <div className="space-y-3 pt-1">
+              <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] border-b border-slate-100 dark:border-[#262626] pb-1.5">
+                C. Academic Configuration
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Academic Year
+                  </label>
+                  <input
+                    type="text"
+                    value={meta.academicYear}
+                    onChange={(e) => onChange({ academicYear: e.target.value })}
+                    placeholder="2025-2026"
+                    className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Semester
+                  </label>
+                  <select
+                    value={meta.semesterId}
+                    onChange={(e) => onChange({ semesterId: e.target.value })}
+                    className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414] px-3 text-sm text-slate-900 dark:text-[#F8F8F8]"
+                  >
+                    <option value="">All Semesters</option>
+                    {semesters.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.display_name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* E. Rules & Guidelines */}
+            <div className="space-y-3 pt-1">
+              <h4 className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] border-b border-slate-100 dark:border-[#262626] pb-1.5">
+                E. Rules &amp; Guidelines
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Student Instructions &amp; Prerequisites
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={meta.instructions}
+                    onChange={(e) => onChange({ instructions: e.target.value })}
+                    placeholder="e.g. Carry college ID card and laptop..."
+                    className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Terms &amp; Conditions
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={meta.termsConditions}
+                    onChange={(e) => onChange({ termsConditions: e.target.value })}
+                    placeholder="e.g. Mandatory attendance for registered teams..."
+                    className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Student Form Presentation
+                  </label>
+                  <select
+                    value={layoutMode}
+                    onChange={(e) => onChangeLayoutMode(e.target.value as FormLayoutMode)}
+                    className="w-full h-10 text-sm px-3 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  >
+                    <option value="single_page">Single-Page Continuous Form</option>
+                    <option value="multi_step">Section-by-Section Navigation (Next / Back)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-700 dark:text-[#CFCFCF] mb-1.5">
+                    Registration Capacity Limit
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    placeholder="Leave blank for unlimited"
+                    value={meta.registrationCapacity}
+                    onChange={(e) => onChange({ registrationCapacity: e.target.value })}
+                    className="w-full h-10 text-sm px-3 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50/70 dark:bg-[#141414]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-[13px]">
+                  <input
+                    type="checkbox"
+                    checked={!meta.allowMultipleResponses}
+                    onChange={(e) => onChange({ allowMultipleResponses: !e.target.checked })}
+                    className="rounded text-[#337418]"
+                  />
+                  <span className="font-medium text-slate-800 dark:text-slate-200">Limit to 1 response per student</span>
+                </label>
+                <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-[13px]">
+                  <input
+                    type="checkbox"
+                    checked={meta.allowEditSubmission}
+                    onChange={(e) => onChange({ allowEditSubmission: e.target.checked })}
+                    className="rounded text-[#337418]"
+                  />
+                  <span className="font-medium text-slate-800 dark:text-slate-200">Allow editing after submit</span>
+                </label>
+                <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-[13px]">
+                  <input
+                    type="checkbox"
+                    checked={meta.closeAfterDeadline}
+                    onChange={(e) => onChange({ closeAfterDeadline: e.target.checked })}
+                    className="rounded text-[#337418]"
+                  />
+                  <span className="font-medium text-slate-800 dark:text-slate-200">Auto-close on registration deadline</span>
+                </label>
+                <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-[#2a2a2a] bg-slate-50/50 dark:bg-[#141414] cursor-pointer text-[13px]">
+                  <input
+                    type="checkbox"
+                    checked={meta.isRegistrationEnabled}
+                    onChange={(e) => onChange({ isRegistrationEnabled: e.target.checked })}
+                    className="rounded text-[#337418]"
+                  />
+                  <span className="font-medium text-slate-800 dark:text-slate-200">Registration active</span>
+                </label>
+              </div>
             </div>
           </div>
         )}
@@ -795,10 +848,10 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
-                  Target Audience
+                <h3 className="pgpa-h3 text-slate-900 dark:text-[#F8F8F8]">
+                  D. Target Audience
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
                   {selectedAudienceOption.title} ({recipientCount} Students)
                 </span>
               </div>
@@ -892,11 +945,11 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">
-                  Student In-App Notifications
+                <h3 className="pgpa-h3 text-slate-900 dark:text-[#F8F8F8]">
+                  F. Student Notifications
                 </h3>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                  className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
                     meta.notifyStudents
                       ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-[#5DD62C]"
                       : "bg-slate-100 text-slate-500 dark:bg-[#252525] dark:text-slate-400"
