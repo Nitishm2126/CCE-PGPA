@@ -910,6 +910,24 @@ class D1DAL:
             now,
             achievement_id,
         )
+        try:
+            from component_requests_dal import ComponentRequestsDAL
+        except ImportError:
+            try:
+                from src.component_requests_dal import ComponentRequestsDAL
+            except ImportError:
+                ComponentRequestsDAL = None
+        if ComponentRequestsDAL is not None:
+            try:
+                cr_dal = ComponentRequestsDAL(self.db)
+                await cr_dal.sync_submission_for_student(
+                    student_id=student_id,
+                    component_id=ach.get("component_id"),
+                    semester_id=ach.get("semester_id"),
+                    achievement_id=achievement_id,
+                )
+            except Exception as sync_err:
+                logger.debug("Submission request sync skipped/failed: %s", sync_err)
         return await self.get_achievement_detail(achievement_id)
 
     async def delete_achievement(self, achievement_id: str, student_id: str) -> bool:

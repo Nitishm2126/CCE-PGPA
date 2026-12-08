@@ -630,6 +630,21 @@ class Default(WorkerEntrypoint):
             if notif_res is not None:
                 return notif_res
 
+        if path.startswith("/api/v1/component-requests") or path.startswith("/api/v1/student/submission-requests"):
+            from component_requests_routes import handle_component_requests
+            req_res = await handle_component_requests(
+                request=request,
+                path=path,
+                method=method,
+                body=body,
+                query_params=query_params,
+                current_user=current_user,
+                raw_dal=dal,
+                env=self.env,
+            )
+            if req_res is not None:
+                return req_res
+
         if path == "/api/v1/auth/me" and method == "GET":
             if not current_user:
                 return error_response("Unauthorized", 401)
@@ -850,6 +865,20 @@ class Default(WorkerEntrypoint):
             if not current_user or current_user.get("role") != "student":
                 return error_response("Forbidden: Student access required", 403)
             try:
+                req_id = body.get("submission_request_id") or (
+                    (body.get("component_metadata") or {}).get("submission_request_id")
+                    if isinstance(body.get("component_metadata"), dict)
+                    else None
+                )
+                if req_id:
+                    from component_requests_dal import ComponentRequestsDAL
+                    cr_dal = ComponentRequestsDAL(self.env.DB)
+                    await cr_dal.validate_student_request_for_submission(
+                        str(req_id).strip(),
+                        current_user["id"],
+                        str(body.get("component_id") or ""),
+                        str(body.get("semester_id") or ""),
+                    )
                 ach = await dal.create_achievement(current_user["id"], body)
                 return json_response(ach, 201)
             except ValueError as ve:

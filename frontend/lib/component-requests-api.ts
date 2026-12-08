@@ -121,10 +121,16 @@ export const componentRequestsApi = {
     );
   },
 
-  deleteDraftRequest: async (id: string): Promise<{ action: string; message: string }> => {
-    return request<{ action: string; message: string }>(`/component-requests/${id}`, {
+  deleteRequest: async (
+    id: string
+  ): Promise<{ action: string; id?: string; message: string }> => {
+    return request<{ action: string; id?: string; message: string }>(`/component-requests/${id}`, {
       method: "DELETE",
     });
+  },
+
+  deleteDraftRequest: async (id: string): Promise<{ action: string; message: string }> => {
+    return componentRequestsApi.deleteRequest(id);
   },
 
   // Student Endpoints
