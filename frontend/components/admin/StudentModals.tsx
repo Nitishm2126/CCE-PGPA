@@ -1132,8 +1132,8 @@ export const DeleteStudentModal: React.FC<DeleteStudentModalProps> = ({
             />
             <div>
               <p className="font-bold text-slate-900 dark:text-white">1. Deactivate Account (Recommended)</p>
-              <p className="text-slate-500 text-[11px] mt-0.5 leading-relaxed">
-                Disables login in PostgreSQL and Firebase. All academic records, portfolio submissions, certificates, and review history are strictly preserved.
+              <p className="text-slate-500 text-xs mt-0.5 leading-relaxed">
+                Disables login while preserving all academic records, submissions, and history.
               </p>
             </div>
           </div>
@@ -1156,8 +1156,8 @@ export const DeleteStudentModal: React.FC<DeleteStudentModalProps> = ({
             />
             <div>
               <p className="font-bold text-slate-900 dark:text-white">2. Delete Login Access Only</p>
-              <p className="text-slate-500 text-[11px] mt-0.5 leading-relaxed">
-                Removes Firebase authentication account so student cannot log in. Student record in database remains for institutional historical preservation.
+              <p className="text-slate-500 text-xs mt-0.5 leading-relaxed">
+                Removes login access only. Academic records stay preserved in the database.
               </p>
             </div>
           </div>
@@ -1180,8 +1180,8 @@ export const DeleteStudentModal: React.FC<DeleteStudentModalProps> = ({
             />
             <div>
               <p className="font-bold text-rose-700 dark:text-rose-400">3. Permanently Delete Student & Data</p>
-              <p className="text-slate-500 text-[11px] mt-0.5 leading-relaxed">
-                Irreversible. Permanently purges student record, submissions, review history, and triggers Google Drive binary cleanup.
+              <p className="text-slate-500 text-xs mt-0.5 leading-relaxed">
+                Irreversible. Permanently deletes student records, submissions, and Drive files.
               </p>
             </div>
           </div>

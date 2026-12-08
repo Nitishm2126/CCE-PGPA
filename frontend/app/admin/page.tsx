@@ -1061,128 +1061,128 @@ export default function AdminDashboardPage() {
                   {/* Card 1: Total Students */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-blue-300 transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Total Students
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-[#337418]/30 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418]/60">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-[#337418]/30 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418]/60">
                         2025-2029 Cohort
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-2xl font-bold text-slate-900 dark:text-white">
                         {overviewData?.total_students || 61}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500">Enrolled Mentees</span>
+                      <span className="text-xs font-medium text-slate-500">Enrolled</span>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      Second-year Computer & Communication Engineering roster
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      CCE department student roster
                     </p>
                   </div>
 
                   {/* Card 2: Faculty Mentors */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-emerald-300 transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Faculty Mentors
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60">
-                        Department Faculty
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60">
+                        Faculty
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-2xl font-bold text-slate-900 dark:text-white">
                         {overviewData?.total_mentors || 3}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500">Active Mentors</span>
+                      <span className="text-xs font-medium text-slate-500">Active Mentors</span>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      {overviewData?.total_mentor_assignments || 50} students mapped to mentor review queues
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      {overviewData?.total_mentor_assignments || 50} students assigned to mentors
                     </p>
                   </div>
 
                   {/* Card 3: Department HODs */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-amber-300 transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Department HOD
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
-                        CCE Governance
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
+                        Governance
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-2xl font-bold text-slate-900 dark:text-white">
                         {overviewData?.total_hods || 1}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500">Head of Department</span>
+                      <span className="text-xs font-medium text-slate-500">Head of Department</span>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      Autonomous portfolio audit & department oversight authority
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      Department portfolio oversight
                     </p>
                   </div>
 
                   {/* Card 4: Active Accounts */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-sky-300 transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Active Accounts
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-900/60">
-                        Firebase Verified
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-900/60">
+                        Verified
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-2xl font-bold text-slate-900 dark:text-white">
                         {overviewData?.active_accounts || overviewData?.active_users || 66}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500">
+                      <span className="text-xs font-medium text-slate-500">
                         / {overviewData?.total_users || 66} Total
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      {overviewData?.firebase_linked_users || 0} accounts synchronized with Firebase Auth
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      {overviewData?.firebase_linked_users || 0} synced with Firebase
                     </p>
                   </div>
 
                   {/* Card 5: Pending Submissions */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-amber-300 transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Pending Submissions
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
-                        Audit Queue
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60">
+                        Queue
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+                      <span className="text-2xl font-bold text-amber-600 dark:text-amber-400">
                         {overviewData?.pending_submissions || 5}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500">Awaiting Inspection</span>
+                      <span className="text-xs font-medium text-slate-500">Awaiting Review</span>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      Student activity submissions awaiting mentor inspection
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      Submissions awaiting mentor review
                     </p>
                   </div>
 
                   {/* Card 6: Recorded PGPA Activities */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-indigo-300 transition">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Recorded Activities
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/60">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/60">
                         13 Components
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-2xl font-bold text-slate-900 dark:text-white">
                         {overviewData?.recorded_activities || 5}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500">Logged PGPA Events</span>
+                      <span className="text-xs font-medium text-slate-500">Logged Events</span>
                     </div>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      Skillrack, AMCAT, NPTEL, Certifications, Sports, SDGs
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      Across active PGPA components
                     </p>
                   </div>
                 </div>
@@ -1391,27 +1391,27 @@ export default function AdminDashboardPage() {
                       <span>Strict Role Governance</span>
                     </div>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                      FastAPI enforces four distinct server-side roles: Admin, HOD, Mentor, and Student. Client role tampering is completely prevented.
+                      Server-side role enforcement for Admin, HOD, Mentor, and Student portals.
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
                       <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span>Fernet Binary Encryption</span>
+                      <span>Encrypted Evidence Storage</span>
                     </div>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Google Drive OAuth tokens and certificates are encrypted at rest with Fernet. Direct Drive URLs are never exposed to the browser.
+                      Drive tokens and certificates are encrypted at rest; direct URLs stay hidden.
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
                       <Database className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                      <span>Cloudflare D1 Preservation</span>
+                      <span>Cloudflare D1 Integrity</span>
                     </div>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                      All student registration numbers, academic batches, and mentor allocations are preserved with strict relational foreign keys.
+                      Student records, batches, and mentor mappings preserved with relational integrity.
                     </p>
                   </div>
                 </div>
@@ -1960,15 +1960,15 @@ export default function AdminDashboardPage() {
                       Scope: drive.file
                     </span>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Restricted scope. The application can only access files and folders it creates, keeping all personal institutional Drive records isolated.
+                      Restricted to files created by this app, keeping personal Drive data isolated.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-1">
                     <span className="font-bold text-slate-800 dark:text-slate-200">
-                      Fernet Cipher Protection
+                      Encrypted OAuth Tokens
                     </span>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Google OAuth refresh tokens are symmetrically encrypted at rest with Fernet. Direct file tokens are never transmitted in URLs.
+                      Refresh tokens are encrypted at rest and never exposed in URLs.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-1">
@@ -1976,7 +1976,7 @@ export default function AdminDashboardPage() {
                       5 MiB Certificate Limit
                     </span>
                     <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Evidence upload rules enforce PDF and PNG/JPEG MIME verification, preventing arbitrary executable binaries from entering storage.
+                      Uploads validate PDF, PNG, and JPEG files up to 5 MiB.
                     </p>
                   </div>
                 </div>
@@ -1995,7 +1995,7 @@ export default function AdminDashboardPage() {
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Stable, dedicated cloud directory created under institutional parent folder for every student in the cohort.
+                        Dedicated Drive folder created per student under the department directory.
                       </p>
                     </div>
 

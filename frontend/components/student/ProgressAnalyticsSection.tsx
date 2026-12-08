@@ -49,11 +49,11 @@ export const ProgressAnalyticsSection: React.FC<ProgressAnalyticsSectionProps> =
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* Components Active */}
         <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xs transition-colors">
-          <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">
             Active Components
           </p>
           <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F5F5F5]">
+            <span className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F5F5F5]">
               {stats.activeCount}
             </span>
             <span className="text-xs text-slate-400 dark:text-[#A3A3A3] font-semibold">
@@ -73,11 +73,11 @@ export const ProgressAnalyticsSection: React.FC<ProgressAnalyticsSectionProps> =
 
         {/* Verified Submissions */}
         <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xs transition-colors">
-          <p className="text-xs font-semibold text-emerald-700 dark:text-[#5EEAD4] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-emerald-700 dark:text-[#5EEAD4]">
             Verified Submissions
           </p>
           <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F5F5F5]">
+            <span className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F5F5F5]">
               {stats.approved}
             </span>
             <span className="text-xs text-emerald-600 dark:text-[#5EEAD4] font-semibold">records</span>
@@ -89,11 +89,11 @@ export const ProgressAnalyticsSection: React.FC<ProgressAnalyticsSectionProps> =
 
         {/* Active Submissions */}
         <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xs transition-colors">
-          <p className="text-xs font-semibold text-blue-700 dark:text-[#93C5FD] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-blue-700 dark:text-[#93C5FD]">
             Active Submissions
           </p>
           <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F5F5F5]">
+            <span className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F5F5F5]">
               {stats.pending}
             </span>
             <span className="text-xs text-blue-600 dark:text-[#93C5FD] font-semibold">recorded</span>
@@ -105,11 +105,11 @@ export const ProgressAnalyticsSection: React.FC<ProgressAnalyticsSectionProps> =
 
         {/* Draft Records */}
         <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xs transition-colors">
-          <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-slate-500 dark:text-[#A3A3A3]">
             Draft Records
           </p>
           <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F5F5F5]">
+            <span className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F5F5F5]">
               {stats.draft}
             </span>
             <span className="text-xs text-slate-400 dark:text-[#A3A3A3] font-semibold">saved</span>
@@ -124,7 +124,7 @@ export const ProgressAnalyticsSection: React.FC<ProgressAnalyticsSectionProps> =
       <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#111111] p-5 sm:p-6 shadow-2xs transition-colors">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 dark:border-[#292929] gap-3">
           <div>
-            <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5]">
+            <h3 className="pgpa-h2 text-slate-900 dark:text-[#F5F5F5]">
               PGPA Category Audit Matrix
             </h3>
             <p className="text-xs text-slate-500 dark:text-[#A3A3A3] font-medium mt-1">

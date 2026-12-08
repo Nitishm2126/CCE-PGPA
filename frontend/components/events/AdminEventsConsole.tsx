@@ -245,15 +245,15 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
         <div>
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-[#5DD62C]" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-              CCE Events &amp; Forms Console
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F5F5F5]">
+              CCE Events &amp; Forms
             </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 uppercase border border-purple-200 dark:border-purple-800/50">
+            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-purple-800/50">
               CCE Forms
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-            Design events, configure multi-section dynamic forms, conditional logic, notifications, and inspect submissions in CCE Forms.
+          <p className="pgpa-helper text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+            Create event forms, manage responses, and notify students.
           </p>
         </div>
 
@@ -691,18 +691,17 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
               </div>
 
               {(deletingEvent.total_submissions || 0) > 0 ? (
-                <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-900 dark:text-amber-200 space-y-1.5">
-                  <p className="font-bold">Safe Soft-Delete / Archive Protection</p>
+                <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+                  <p className="font-semibold">Archive Event</p>
                   <p className="leading-relaxed">
-                    This event has <span className="font-bold">{deletingEvent.total_submissions}</span> student submission(s). To preserve student responses and Google Drive evidence, confirming will{" "}
-                    <span className="font-semibold">archive</span> the event and remove it from active student portals without destroying historical data.
+                    This event has <span className="font-bold">{deletingEvent.total_submissions}</span> submission(s). Confirming archives the event while preserving responses and evidence.
                   </p>
                 </div>
               ) : (
-                <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-900 dark:text-rose-200 space-y-1.5">
-                  <p className="font-bold">This action cannot be reversed.</p>
+                <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-900 dark:text-rose-200 space-y-1">
+                  <p className="font-semibold">Permanent Deletion</p>
                   <p className="leading-relaxed">
-                    This event has 0 student registrations. Confirming will permanently delete the event, its form builder configuration, and any linked student notification.
+                    This event has 0 submissions. Confirming permanently deletes the event and form.
                   </p>
                 </div>
               )}

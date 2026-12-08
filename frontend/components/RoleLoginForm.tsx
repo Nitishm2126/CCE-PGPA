@@ -259,8 +259,8 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
         <div className="w-full rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-7 shadow-xs">
           {/* Card Header with Proper Hierarchy */}
           <div className="pb-4 mb-5 border-b border-slate-100 dark:border-[#292929]">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#E69528] dark:text-[#5DD62C]">
-              CCE-PGPA Management System
+            <p className="text-xs font-medium text-[#E69528] dark:text-[#5DD62C]">
+              CCE-PGPA Portal
             </p>
             <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8] mt-1">
               {currentConfig.portalTitle}
@@ -309,8 +309,8 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                 }}
                 placeholder={
                   role === "student"
-                    ? "Enter your SEC ID or college email"
-                    : "Enter your college email"
+                    ? "Register number or college email"
+                    : "College email address"
                 }
                 disabled={isSubmitting}
                 className={`block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
@@ -342,7 +342,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your account password"
+                  placeholder="Password"
                   disabled={isSubmitting}
                   className={`block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 pr-11 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
                 />

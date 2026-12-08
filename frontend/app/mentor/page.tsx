@@ -1037,7 +1037,7 @@ export default function MentorDashboardPage() {
                 </div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5]">No assigned mentees found</h3>
                 <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-sm mx-auto">
-                  You currently have no students assigned to your cohort. If you have been newly designated as a faculty mentor, please verify your mentee allocation with the Head of Department or System Administrator.
+                  No mentees are assigned to your cohort. Contact the HOD or Administrator if needed.
                 </p>
               </div>
             ) : (
@@ -1618,9 +1618,9 @@ export default function MentorDashboardPage() {
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                             </svg>
                             <div className="text-xs">
-                              <p className="font-bold text-amber-900 dark:text-[#FFD84D]">Revert Verification / Return to Pending</p>
-                              <p className="text-[11px] text-amber-800 dark:text-[#A3A3A3] mt-0.5">
-                                If this submission was approved or rejected by mistake, you can revert it back to Pending. This will recalculate the student's verified PGPA score and restore the submission to the pending review queue.
+                              <p className="font-semibold text-amber-900 dark:text-[#FFD84D]">Revert to Pending</p>
+                              <p className="text-xs text-amber-800 dark:text-[#A3A3A3] mt-0.5">
+                                Returns this submission to pending review and recalculates the student&apos;s PGPA score.
                               </p>
                             </div>
                           </div>

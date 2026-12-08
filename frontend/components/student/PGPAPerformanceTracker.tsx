@@ -411,12 +411,12 @@ export const PGPAPerformanceTracker: React.FC<PGPAPerformanceTrackerProps> = ({
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">
-              PGPA Performance &amp; Milestone Tracker
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F5F5F5]">
+              PGPA Milestone Tracker
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3]">
-            Real-time trajectory of your verified PGPA achievements, official grades, and points growth
+          <p className="pgpa-helper text-slate-500 dark:text-[#A3A3A3]">
+            Verified achievements, grades, and points trend
           </p>
         </div>
 
@@ -444,7 +444,7 @@ export const PGPAPerformanceTracker: React.FC<PGPAPerformanceTrackerProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-800 dark:text-[#F5F5F5] uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-800 dark:text-[#F5F5F5]">
                   Cumulative Verified Points
                 </span>
                 <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300">
@@ -456,8 +456,8 @@ export const PGPAPerformanceTracker: React.FC<PGPAPerformanceTrackerProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] mt-0.5">
-                Sum of raw verified points approved by torch bearer mentors
+              <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+                Mentor-approved points
               </p>
             </div>
 

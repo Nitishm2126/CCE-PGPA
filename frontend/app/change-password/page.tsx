@@ -187,22 +187,22 @@ export default function ChangePasswordPage() {
                 <span className="h-6 w-6 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">
                   !
                 </span>
-                <h3 className="font-bold text-sm text-amber-950 dark:text-amber-100">
-                  Mandatory First-Time Password Change Required
+                <h3 className="font-semibold text-sm text-amber-950 dark:text-amber-100">
+                  Password Update Required
                 </h3>
               </div>
               <p className="leading-relaxed text-amber-800 dark:text-amber-300">
-                Your account was provisioned with a temporary initial password. In compliance with cybersecurity guidelines, you must set a new confidential password before entering the {roleConfig.portalName}.
+                Your account uses a temporary password. Set a new password before entering the {roleConfig.portalName}.
               </p>
             </div>
           ) : (
             <div className="pb-4 border-b border-slate-100 dark:border-slate-800 mb-6 flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Change Account Password
+                <h3 className="pgpa-h2 text-slate-900 dark:text-white">
+                  Change Password
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Update your credentials for secure access to CCE-PGPA
+                  Update your CCE-PGPA account password
                 </p>
               </div>
               <RoleBadge role={user.role} size="sm" />

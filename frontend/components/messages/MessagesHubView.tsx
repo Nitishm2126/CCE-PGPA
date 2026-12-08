@@ -100,16 +100,16 @@ export const MessagesHubView: React.FC<MessagesHubViewProps> = ({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
               </svg>
             </span>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">
-              Institutional Messages, Remarks &amp; Feedback
+            <h2 className="pgpa-h2 text-slate-900 dark:text-[#F5F5F5]">
+              Messages &amp; Remarks
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-1">
+          <p className="pgpa-helper text-slate-500 dark:text-[#A3A3A3] mt-1 max-w-xl">
             {portalRole === "student"
-              ? "Official remarks, congratulations, and action items from your Faculty Mentors and Head of Department."
+              ? "Remarks and action items from faculty mentors and HOD."
               : portalRole === "mentor"
-              ? "Communication history with your assigned mentees. Send congratulations, remarks, and action requirements."
-              : "Department-wide academic communication oversight and supervisory notifications."}
+              ? "Message history and feedback for assigned mentees."
+              : "Department-wide academic remarks and notifications."}
           </p>
         </div>
 

@@ -314,16 +314,14 @@ export const HODPGPAGradesTab: React.FC<HODPGPAGradesTabProps> = ({
       {/* Header and Summary */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-600 animate-pulse" />
-            CCE Five-Component PGPA Matrix
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-1.5">
+            PGPA Matrix
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Department PGPA Performance & Grades
+          <h2 className="pgpa-h2 text-slate-900 dark:text-white">
+            Department PGPA Grades
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-            Live evaluation matrix across Clubs & Cells, NPTEL, Online Certifications, Internship, and Sports & Games.
-            Click any student row or the Inspect button to view component breakdowns and activity submissions.
+          <p className="pgpa-helper text-slate-500 dark:text-slate-400 mt-1 max-w-xl">
+            Component evaluation matrix across all students. Select a row to inspect breakdowns.
           </p>
         </div>
 

@@ -220,7 +220,7 @@ export const ActivityInspectionModal: React.FC<ActivityInspectionModalProps> = (
                 )}
                 {renderStatusBadge(achievement.status)}
               </div>
-              <h2 id="modal-headline" className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F5F5F5] break-words">
+              <h2 id="modal-headline" className="pgpa-h2 text-slate-900 dark:text-[#F5F5F5] break-words">
                 {achievement.title}
               </h2>
             </div>

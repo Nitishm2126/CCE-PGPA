@@ -236,7 +236,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
                 </h3>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                Choose the default semester preselected for student achievement submissions. Any of the 8 academic semesters can be configured as default.
+                Select the default semester prefilled on student submission forms.
               </p>
             </div>
 

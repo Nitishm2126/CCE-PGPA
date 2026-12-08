@@ -209,8 +209,8 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({
                     Multi-Tab
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                  Multi-tab workbook: General student summary with individual active component columns, plus detailed worksheets for active components.
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                  Summary sheet and per-component tabs.
                 </p>
               </div>
             </div>
@@ -236,8 +236,8 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({
                     Official
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                  Landscape layout with institutional header, summary metrics, semester matrix, and page counts.
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                  Landscape report with summary and matrix.
                 </p>
               </div>
             </div>

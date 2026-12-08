@@ -349,7 +349,7 @@ export const BulkProvisioningModal: React.FC<BulkProvisioningModalProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 p-3 text-center">
                   <span className="text-[10px] uppercase font-bold text-slate-500">Total Users</span>
-                  <p className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">
+                  <p className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
                     {previewData.total_users}
                   </p>
                   <span className="text-[10px] text-slate-400">
@@ -359,7 +359,7 @@ export const BulkProvisioningModal: React.FC<BulkProvisioningModalProps> = ({
 
                 <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/30 p-3 text-center">
                   <span className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-400">Need Creation</span>
-                  <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-0.5">
+                  <p className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-0.5">
                     {previewData.needs_creation_count}
                   </p>
                   <span className="text-[10px] text-amber-600/80">Missing from Firebase</span>
@@ -367,7 +367,7 @@ export const BulkProvisioningModal: React.FC<BulkProvisioningModalProps> = ({
 
                 <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-3 text-center">
                   <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">Already Linked</span>
-                  <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
+                  <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
                     {previewData.already_linked_count}
                   </p>
                   <span className="text-[10px] text-emerald-600/80">Active credentials</span>
@@ -375,7 +375,7 @@ export const BulkProvisioningModal: React.FC<BulkProvisioningModalProps> = ({
 
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 p-3 text-center">
                   <span className="text-[10px] uppercase font-bold text-slate-500">Unlinked in FB</span>
-                  <p className="text-2xl font-black text-blue-600 dark:text-blue-400 mt-0.5">
+                  <p className="text-xl font-bold text-blue-600 dark:text-blue-400 mt-0.5">
                     {previewData.exists_unlinked_count}
                   </p>
                   <span className="text-[10px] text-slate-400">Will link UID</span>
@@ -385,7 +385,7 @@ export const BulkProvisioningModal: React.FC<BulkProvisioningModalProps> = ({
                   <span className={`text-[10px] uppercase font-bold ${previewData.conflicts_count > 0 ? "text-rose-700 dark:text-rose-400" : "text-slate-500"}`}>
                     Conflicts
                   </span>
-                  <p className={`text-2xl font-black mt-0.5 ${previewData.conflicts_count > 0 ? "text-rose-600" : "text-slate-900 dark:text-white"}`}>
+                  <p className={`text-xl font-bold mt-0.5 ${previewData.conflicts_count > 0 ? "text-rose-600" : "text-slate-900 dark:text-white"}`}>
                     {previewData.conflicts_count}
                   </p>
                   <span className="text-[10px] text-slate-400">

@@ -307,12 +307,12 @@ export const HODExcelImportConsole: React.FC<HODExcelImportConsoleProps> = ({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </span>
-              <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                HOD Component Excel Import & Department Grading
+              <h1 className="pgpa-h2 text-slate-900 dark:text-white">
+                Component Excel Import &amp; Grading
               </h1>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Generate pre-filled student templates, upload batch spreadsheets, review row validations, and trigger automated PGPA calculation.
+            <p className="pgpa-helper text-slate-500 dark:text-slate-400">
+              Download templates, upload batch sheets, and run PGPA calculations.
             </p>
           </div>
 

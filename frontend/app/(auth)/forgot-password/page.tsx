@@ -129,16 +129,15 @@ export default function ForgotPasswordPage() {
                   </svg>
                   <p className="font-semibold text-sm">Setup Link Dispatched</p>
                 </div>
-                <p className="text-emerald-800 dark:text-emerald-300 leading-relaxed text-[11px]">
-                  If an account exists matching that identifier, a secure password setup and reset link has been dispatched directly to the registered college email inbox.
+                <p className="text-emerald-800 dark:text-emerald-300 leading-relaxed text-xs">
+                  If an account matches this email, a reset link has been sent to your inbox.
                 </p>
-                <div className="mt-2 rounded-lg bg-emerald-100/60 dark:bg-emerald-900/40 p-2.5 text-[11px] text-emerald-900 dark:text-emerald-200">
-                  <p className="font-medium">Next Steps:</p>
+                <div className="mt-2 rounded-lg bg-emerald-100/60 dark:bg-emerald-900/40 p-2.5 text-xs text-emerald-900 dark:text-emerald-200">
+                  <p className="font-medium">Next Steps</p>
                   <ol className="list-decimal pl-4 mt-1 space-y-1">
-                    <li>Open your official College Google Workspace inbox.</li>
-                    <li>Look for an email from <strong>CCE-PGPA</strong> with the subject <em>&ldquo;Reset your password&rdquo;</em>.</li>
-                    <li>Click the link in the email to set your new password.</li>
-                    <li>Return to the portal and log in with your new password.</li>
+                    <li>Open your College Workspace inbox.</li>
+                    <li>Find the email from <strong>CCE-PGPA</strong> (&ldquo;Reset your password&rdquo;).</li>
+                    <li>Follow the link to set your new password, then sign in.</li>
                   </ol>
                 </div>
               </div>
@@ -177,7 +176,7 @@ export default function ForgotPasswordPage() {
               )}
 
               <div className="rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50/70 dark:bg-[#202020] p-3 text-xs text-slate-600 dark:text-[#B0B0B0] leading-relaxed">
-                Enter your official college email (<code className="font-mono text-slate-800 dark:text-[#F8F8F8]">@sairamtap.edu.in</code> or <code className="font-mono text-slate-800 dark:text-[#F8F8F8]">@sairam.edu.in</code>) to receive a setup or reset link.
+                Enter your college email (<code className="font-mono text-slate-800 dark:text-[#F8F8F8]">@sairamtap.edu.in</code> or <code className="font-mono text-slate-800 dark:text-[#F8F8F8]">@sairam.edu.in</code>).
               </div>
 
               <div>

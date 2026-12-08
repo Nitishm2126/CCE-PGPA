@@ -135,7 +135,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
                   </span>
                 </div>
                 <div>
-                  <span className="text-4xl font-bold tracking-tight text-white">
+                  <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                     {pgpa !== null ? pgpa.toFixed(2) : "—"}
                   </span>
                   <span className="text-xs text-slate-300 font-medium ml-1.5">/ 10.0</span>
@@ -160,7 +160,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
                   </span>
                 </div>
                 <div className="mt-2">
-                  <span className="text-3xl font-bold text-slate-900 dark:text-[#F8F8F8]">
+                  <span className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8]">
                     {a1.toFixed(2)}
                   </span>
                   <span className="text-xs text-slate-400 font-medium ml-1">/ 10.0</span>
@@ -183,7 +183,7 @@ export const StudentPGPASummaryCard: React.FC<StudentPGPASummaryCardProps> = ({
                   </span>
                 </div>
                 <div className="mt-2">
-                  <span className="text-3xl font-bold text-emerald-900 dark:text-[#F8F8F8]">
+                  <span className="text-2xl font-bold text-emerald-900 dark:text-[#F8F8F8]">
                     {gpa !== null ? gpa.toFixed(2) : "—"}
                   </span>
                   <span className="text-xs text-slate-400 font-medium ml-1">/ 10.0</span>
