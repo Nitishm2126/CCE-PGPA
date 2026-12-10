@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
@@ -24,20 +25,40 @@ import {
   DriveFolderProvisionResponse,
   DriveFolderAuditItem,
 } from "@/types/auth";
-import {
-  UserManagementConsole,
-  ActiveTab as UserManagementTab,
-} from "@/components/admin/UserManagementConsole";
-import { ReassignStudentsModal } from "@/components/admin/MentorModals";
-import { SemesterManagementConsole } from "@/components/admin/SemesterManagementConsole";
-import { ComponentManagementConsole } from "@/components/admin/ComponentManagementConsole";
-import { PGPAComponentPointsConfig } from "@/components/shared/PGPAComponentPointsConfig";
+import { ActiveTab as UserManagementTab } from "@/components/admin/UserManagementConsole";
 import { AppleLoadingScreen } from "@/components/shared/AppleLoadingScreen";
 import { AdminBottomNav } from "@/components/admin/AdminBottomNav";
 import { useBodyLock } from "@/lib/use-body-lock";
 import { formatSemester } from "@/lib/format-semester";
-import { AdminEventsConsole } from "@/components/events/AdminEventsConsole";
-import { ComponentRequestsConsole } from "@/components/component-requests/ComponentRequestsConsole";
+
+const UserManagementConsole = dynamic(
+  () => import("@/components/admin/UserManagementConsole").then((m) => m.UserManagementConsole),
+  { ssr: false }
+);
+const ReassignStudentsModal = dynamic(
+  () => import("@/components/admin/MentorModals").then((m) => m.ReassignStudentsModal),
+  { ssr: false }
+);
+const SemesterManagementConsole = dynamic(
+  () => import("@/components/admin/SemesterManagementConsole").then((m) => m.SemesterManagementConsole),
+  { ssr: false }
+);
+const ComponentManagementConsole = dynamic(
+  () => import("@/components/admin/ComponentManagementConsole").then((m) => m.ComponentManagementConsole),
+  { ssr: false }
+);
+const PGPAComponentPointsConfig = dynamic(
+  () => import("@/components/shared/PGPAComponentPointsConfig").then((m) => m.PGPAComponentPointsConfig),
+  { ssr: false }
+);
+const AdminEventsConsole = dynamic(
+  () => import("@/components/events/AdminEventsConsole").then((m) => m.AdminEventsConsole),
+  { ssr: false }
+);
+const ComponentRequestsConsole = dynamic(
+  () => import("@/components/component-requests/ComponentRequestsConsole").then((m) => m.ComponentRequestsConsole),
+  { ssr: false }
+);
 import {
   Calendar,
   CalendarPlus,

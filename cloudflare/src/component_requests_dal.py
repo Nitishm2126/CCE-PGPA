@@ -403,39 +403,52 @@ class ComponentRequestsDAL:
     async def _reconcile_submitted_recipients(self, request_id: str, component_id: str, semester_id: str) -> None:
         """
         Ensures any student who submitted a qualifying achievement for (component_id, semester_id)
-        is reflected accurately in component_submission_request_recipients without disturbing grades.
+        is reflected accurately in component_submission_request_recipients in a single set-based UPDATE.
         """
-        rows = await self.query(
-            """SELECT csrr.id as recipient_row_id, csrr.student_id, a.id as ach_id, a.submitted_at, a.created_at
-               FROM component_submission_request_recipients csrr
-               JOIN achievements a ON a.student_id = csrr.student_id
-               WHERE csrr.request_id = ?
-                 AND csrr.status = 'pending'
-                 AND a.component_id = ?
-                 AND a.semester_id = ?
-                 AND a.status IN ('pending', 'under_review', 'approved')
-               GROUP BY csrr.id""",
+        now = _utc_now_iso()
+        await self.execute(
+            """UPDATE component_submission_request_recipients
+               SET status = 'submitted',
+                   submitted_at = COALESCE(
+                       submitted_at,
+                       (SELECT COALESCE(MAX(a.submitted_at), MAX(a.created_at), ?)
+                        FROM achievements a
+                        WHERE a.student_id = component_submission_request_recipients.student_id
+                          AND a.component_id = ?
+                          AND a.semester_id = ?
+                          AND a.status IN ('pending', 'under_review', 'approved'))
+                   ),
+                   achievement_id = COALESCE(
+                       achievement_id,
+                       (SELECT a.id
+                        FROM achievements a
+                        WHERE a.student_id = component_submission_request_recipients.student_id
+                          AND a.component_id = ?
+                          AND a.semester_id = ?
+                          AND a.status IN ('pending', 'under_review', 'approved')
+                        ORDER BY a.created_at DESC
+                        LIMIT 1)
+                   ),
+                   updated_at = ?
+               WHERE request_id = ?
+                 AND status = 'pending'
+                 AND EXISTS (
+                     SELECT 1 FROM achievements a
+                     WHERE a.student_id = component_submission_request_recipients.student_id
+                       AND a.component_id = ?
+                       AND a.semester_id = ?
+                       AND a.status IN ('pending', 'under_review', 'approved')
+                 )""",
+            now,
+            component_id,
+            semester_id,
+            component_id,
+            semester_id,
+            now,
             request_id,
             component_id,
             semester_id,
         )
-        if not rows:
-            return
-        now = _utc_now_iso()
-        for row in rows:
-            sub_at = row.get("submitted_at") or row.get("created_at") or now
-            await self.execute(
-                """UPDATE component_submission_request_recipients
-                   SET status = 'submitted',
-                       submitted_at = COALESCE(submitted_at, ?),
-                       achievement_id = COALESCE(achievement_id, ?),
-                       updated_at = ?
-                   WHERE id = ?""",
-                sub_at,
-                row["ach_id"],
-                now,
-                row["recipient_row_id"],
-            )
 
     def _enrich_request_row(self, row: Dict[str, Any]) -> Dict[str, Any]:
         expired = is_deadline_passed(row.get("deadline"))
@@ -728,15 +741,18 @@ class ComponentRequestsDAL:
             clean_id,
         )
 
-        # 2. Remove associated campaign notifications and their student recipient rows
-        for nid in sorted(notif_ids):
+        # 2. Remove associated campaign notifications and their student recipient rows in batch
+        sorted_nids = sorted(notif_ids)
+        for i in range(0, len(sorted_nids), 80):
+            chunk = sorted_nids[i : i + 80]
+            placeholders = ",".join(["?"] * len(chunk))
             await self.execute(
-                "DELETE FROM notification_recipients WHERE notification_id = ?",
-                nid,
+                f"DELETE FROM notification_recipients WHERE notification_id IN ({placeholders})",
+                *chunk,
             )
             await self.execute(
-                "DELETE FROM notifications WHERE id = ?",
-                nid,
+                f"DELETE FROM notifications WHERE id IN ({placeholders})",
+                *chunk,
             )
 
         # 3. Remove the submission request record itself

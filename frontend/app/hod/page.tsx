@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo, useCallback } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
@@ -10,16 +11,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { api, getStoredToken } from "@/lib/api-client";
 import { HODStudentItem, DepartmentOverviewResponse } from "@/types/auth";
 import { AchievementResponse, PGPAComponentResponse, SemesterResponse } from "@/types/achievement";
-import { MessageDrawerModal } from "@/components/messages/MessageDrawerModal";
-import { MessagesHubView } from "@/components/messages/MessagesHubView";
-import { HODExcelImportConsole } from "@/components/hod/HODExcelImportConsole";
-import { HODPGPAGradesTab } from "@/components/hod/HODPGPAGradesTab";
-import { ExportDataModal } from "@/components/export/ExportDataModal";
-import { SettingsModal } from "@/components/shared/SettingsModal";
-import { PGPAComponentPointsConfig } from "@/components/shared/PGPAComponentPointsConfig";
 import { AppleLoadingScreen } from "@/components/shared/AppleLoadingScreen";
 import { HODBottomNav } from "@/components/hod/HODBottomNav";
-import { HODMobileActionsDrawer } from "@/components/hod/HODMobileActionsDrawer";
 import { formatSemester } from "@/lib/format-semester";
 import {
   HEADER_ICON_BTN_CLASS,
@@ -27,11 +20,56 @@ import {
   PortalHeader,
 } from "@/components/shared/PortalHeader";
 import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
-import { ActivityInspectionModal } from "@/components/shared/ActivityInspectionModal";
-import { ManualPointsModal } from "@/components/mentor/ManualPointsModal";
-import { AdminEventsConsole } from "@/components/events/AdminEventsConsole";
-import { ComponentRequestsConsole } from "@/components/component-requests/ComponentRequestsConsole";
 import { Send } from "lucide-react";
+
+const MessageDrawerModal = dynamic(
+  () => import("@/components/messages/MessageDrawerModal").then((m) => m.MessageDrawerModal),
+  { ssr: false }
+);
+const MessagesHubView = dynamic(
+  () => import("@/components/messages/MessagesHubView").then((m) => m.MessagesHubView),
+  { ssr: false }
+);
+const HODExcelImportConsole = dynamic(
+  () => import("@/components/hod/HODExcelImportConsole").then((m) => m.HODExcelImportConsole),
+  { ssr: false }
+);
+const HODPGPAGradesTab = dynamic(
+  () => import("@/components/hod/HODPGPAGradesTab").then((m) => m.HODPGPAGradesTab),
+  { ssr: false }
+);
+const ExportDataModal = dynamic(
+  () => import("@/components/export/ExportDataModal").then((m) => m.ExportDataModal),
+  { ssr: false }
+);
+const SettingsModal = dynamic(
+  () => import("@/components/shared/SettingsModal").then((m) => m.SettingsModal),
+  { ssr: false }
+);
+const PGPAComponentPointsConfig = dynamic(
+  () => import("@/components/shared/PGPAComponentPointsConfig").then((m) => m.PGPAComponentPointsConfig),
+  { ssr: false }
+);
+const HODMobileActionsDrawer = dynamic(
+  () => import("@/components/hod/HODMobileActionsDrawer").then((m) => m.HODMobileActionsDrawer),
+  { ssr: false }
+);
+const ActivityInspectionModal = dynamic(
+  () => import("@/components/shared/ActivityInspectionModal").then((m) => m.ActivityInspectionModal),
+  { ssr: false }
+);
+const ManualPointsModal = dynamic(
+  () => import("@/components/mentor/ManualPointsModal").then((m) => m.ManualPointsModal),
+  { ssr: false }
+);
+const AdminEventsConsole = dynamic(
+  () => import("@/components/events/AdminEventsConsole").then((m) => m.AdminEventsConsole),
+  { ssr: false }
+);
+const ComponentRequestsConsole = dynamic(
+  () => import("@/components/component-requests/ComponentRequestsConsole").then((m) => m.ComponentRequestsConsole),
+  { ssr: false }
+);
 
 
 export default function HODDashboardPage() {

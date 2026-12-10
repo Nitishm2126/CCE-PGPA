@@ -3,6 +3,7 @@ import logging
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
+from cache_utils import worker_cache
 from grading_engine import (
     GRADE_POINTS_MAP,
     calculate_component_grade,
@@ -218,6 +219,10 @@ class D1DAL:
     # Semesters & Components Catalogue
     # ==========================================
     async def get_semesters(self, enabled_only: bool = False) -> List[Dict[str, Any]]:
+        cache_key = f"semesters:{enabled_only}"
+        cached = worker_cache.get(cache_key)
+        if cached is not None:
+            return cached
         if enabled_only:
             rows = await self.query(
                 "SELECT id, semester_number, display_name, is_enabled, is_default FROM semesters WHERE is_enabled = 1 ORDER BY semester_number ASC"
@@ -229,9 +234,14 @@ class D1DAL:
         for r in rows:
             r["is_enabled"] = bool(r.get("is_enabled", 1))
             r["is_default"] = bool(r.get("is_default", 0))
+        worker_cache.set(cache_key, rows, ttl_seconds=120.0)
         return rows
 
     async def get_default_semester(self) -> Optional[Dict[str, Any]]:
+        cache_key = "semesters:default"
+        cached = worker_cache.get(cache_key)
+        if cached is not None:
+            return cached
         row = await self.first(
             "SELECT id, semester_number, display_name, is_enabled, is_default FROM semesters WHERE is_default = 1 LIMIT 1"
         )
@@ -246,11 +256,16 @@ class D1DAL:
         if row:
             row["is_enabled"] = bool(row.get("is_enabled", 1))
             row["is_default"] = bool(row.get("is_default", 0))
+            worker_cache.set(cache_key, row, ttl_seconds=120.0)
         return row
 
     async def get_components(self, semester_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        cache_key = f"components:{semester_id or 'all'}"
+        cached = worker_cache.get(cache_key)
+        if cached is not None:
+            return cached
         if semester_id:
-            return await self.query(
+            rows = await self.query(
                 """SELECT c.id, c.name, c.slug, c.description, c.semester_label, c.academic_period,
                           c.display_order, c.is_active, c.is_visible, c.credit_value, c.submission_mode,
                           c.grading_strategy, c.requires_verification, c.pdf_requirement, c.allow_other_evidence_types,
@@ -261,17 +276,24 @@ class D1DAL:
                    ORDER BY c.display_order ASC""",
                 semester_id,
             )
-        return await self.query(
-            """SELECT id, name, slug, description, semester_label, academic_period,
-                      display_order, is_active, is_visible, credit_value, submission_mode,
-                      grading_strategy, requires_verification, pdf_requirement, allow_other_evidence_types
-               FROM pgpa_components
-               WHERE is_active = 1 AND is_visible = 1 AND slug != 'skillrack'
-               ORDER BY display_order ASC"""
-        )
+        else:
+            rows = await self.query(
+                """SELECT id, name, slug, description, semester_label, academic_period,
+                          display_order, is_active, is_visible, credit_value, submission_mode,
+                          grading_strategy, requires_verification, pdf_requirement, allow_other_evidence_types
+                   FROM pgpa_components
+                   WHERE is_active = 1 AND is_visible = 1 AND slug != 'skillrack'
+                   ORDER BY display_order ASC"""
+            )
+        worker_cache.set(cache_key, rows, ttl_seconds=120.0)
+        return rows
 
     async def get_all_components_admin(self) -> List[Dict[str, Any]]:
-        return await self.query(
+        cache_key = "components:admin"
+        cached = worker_cache.get(cache_key)
+        if cached is not None:
+            return cached
+        rows = await self.query(
             """SELECT id, name, slug, description, semester_label, academic_period,
                       display_order, is_active, is_visible, credit_value, submission_mode,
                       grading_strategy, requires_verification, pdf_requirement, allow_other_evidence_types,
@@ -279,6 +301,8 @@ class D1DAL:
                FROM pgpa_components
                ORDER BY display_order ASC"""
         )
+        worker_cache.set(cache_key, rows, ttl_seconds=120.0)
+        return rows
 
     async def get_component_by_id(self, component_id: str) -> Optional[Dict[str, Any]]:
         return await self.first(
@@ -344,6 +368,7 @@ class D1DAL:
             is_visible, pdf_req, allow_other_evidence_types,
             rule_version, component_id,
         )
+        worker_cache.invalidate_prefix("components:")
         return await self.get_component_by_id(component_id)
 
     async def update_component_visibility(self, component_id: str, is_visible: bool) -> Dict[str, Any]:
@@ -356,6 +381,7 @@ class D1DAL:
             "UPDATE pgpa_components SET is_visible = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
             vis_val, component_id
         )
+        worker_cache.invalidate_prefix("components:")
         status_str = "visible to Students, Mentors, and HOD" if is_visible else "hidden from active student submissions and queues"
         return {
             "id": comp["id"],
@@ -427,6 +453,7 @@ class D1DAL:
                     "UPDATE component_semester_configs SET is_enabled = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
                     en_val, cfg_id
                 )
+        worker_cache.invalidate_prefix("components:")
 
         return {
             "id": cfg_id,
@@ -446,6 +473,8 @@ class D1DAL:
         val = 1 if is_enabled else 0
         # Default Semester and Open/Closed status are separate settings. Do not automatically change default when toggling status.
         await self.execute("UPDATE semesters SET is_enabled = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", val, semester_id)
+        worker_cache.invalidate_prefix("semesters:")
+        worker_cache.invalidate_prefix("components:")
 
         updated = await self.first("SELECT id, semester_number, display_name, is_enabled, is_default FROM semesters WHERE id = ?", semester_id)
         if updated:
@@ -463,6 +492,8 @@ class D1DAL:
         await self.execute("UPDATE semesters SET is_default = 0, updated_at = CURRENT_TIMESTAMP")
         # Set selected semester as default
         await self.execute("UPDATE semesters SET is_default = 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?", semester_id)
+        worker_cache.invalidate_prefix("semesters:")
+        worker_cache.invalidate_prefix("components:")
 
         return {
             "success": True,
@@ -928,6 +959,7 @@ class D1DAL:
                 )
             except Exception as sync_err:
                 logger.debug("Submission request sync skipped/failed: %s", sync_err)
+        worker_cache.invalidate_prefix("overview:")
         return await self.get_achievement_detail(achievement_id)
 
     async def delete_achievement(self, achievement_id: str, student_id: str) -> bool:
@@ -938,6 +970,7 @@ class D1DAL:
             raise ValueError(f"Cannot delete achievement with status '{ach['status']}'")
 
         await self.execute("DELETE FROM achievements WHERE id = ? AND student_id = ?", achievement_id, student_id)
+        worker_cache.invalidate_prefix("overview:")
         return True
 
     # ==========================================
@@ -1208,24 +1241,35 @@ class D1DAL:
             if ach.get("student_id") and ach.get("component_id") and ach.get("semester_id"):
                 await self.recalculate_student_component_result(ach["student_id"], ach["component_id"], ach["semester_id"])
 
+        worker_cache.invalidate_prefix("overview:")
         return await self.get_achievement_detail(achievement_id)
 
     # ==========================================
     # HOD & Admin Operations
     # ==========================================
     async def get_department_overview(self) -> Dict[str, Any]:
-        total_students = (await self.first("SELECT count(*) as cnt FROM student_profiles"))["cnt"]
-        total_submissions = (await self.first("SELECT count(*) as cnt FROM achievements WHERE status != 'draft'"))["cnt"]
-        pending = (await self.first("SELECT count(*) as cnt FROM achievements WHERE status = 'pending'"))["cnt"]
-        approved = (await self.first("SELECT count(*) as cnt FROM achievements WHERE status = 'approved'"))["cnt"]
-        rejected = (await self.first("SELECT count(*) as cnt FROM achievements WHERE status = 'rejected'"))["cnt"]
-        return {
-            "total_students": total_students,
-            "total_submissions": total_submissions,
-            "pending_reviews": pending,
-            "approved_submissions": approved,
-            "rejected_submissions": rejected,
+        cached = worker_cache.get("overview:hod")
+        if cached is not None:
+            return cached
+        row = await self.first(
+            """SELECT
+                 (SELECT count(*) FROM student_profiles) as total_students,
+                 SUM(CASE WHEN status != 'draft' THEN 1 ELSE 0 END) as total_submissions,
+                 SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_reviews,
+                 SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) as approved_submissions,
+                 SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) as rejected_submissions
+               FROM achievements"""
+        )
+        row = row or {}
+        result = {
+            "total_students": int(row.get("total_students") or 0),
+            "total_submissions": int(row.get("total_submissions") or 0),
+            "pending_reviews": int(row.get("pending_reviews") or 0),
+            "approved_submissions": int(row.get("approved_submissions") or 0),
+            "rejected_submissions": int(row.get("rejected_submissions") or 0),
         }
+        worker_cache.set("overview:hod", result, ttl_seconds=30.0)
+        return result
 
     async def get_department_submissions(
         self,
@@ -1400,19 +1444,32 @@ class D1DAL:
         )
 
     async def reassign_students(self, mentor_id: str, student_ids: List[str], assigned_by: str) -> int:
-        count = 0
-        for sid in student_ids:
-            assign_id = str(uuid.uuid4())
-            await self.execute("UPDATE mentor_assignments SET is_active = 0 WHERE student_id = ?", sid)
+        unique_ids = [sid for sid in dict.fromkeys(student_ids) if sid]
+        if not unique_ids:
+            return 0
+
+        # Batch deactivate existing assignments (chunked to stay within D1 parameter limits)
+        for i in range(0, len(unique_ids), 80):
+            chunk = unique_ids[i : i + 80]
+            placeholders = ",".join(["?"] * len(chunk))
             await self.execute(
-                "INSERT INTO mentor_assignments (id, mentor_id, student_id, assigned_by, is_active) VALUES (?, ?, ?, ?, 1)",
-                assign_id,
-                mentor_id,
-                sid,
-                assigned_by,
+                f"UPDATE mentor_assignments SET is_active = 0 WHERE student_id IN ({placeholders})",
+                *chunk,
             )
-            count += 1
-        return count
+
+        # Batch insert new assignments (20 rows * 4 params = 80 params per statement)
+        for i in range(0, len(unique_ids), 20):
+            chunk = unique_ids[i : i + 20]
+            values_sql = ",".join(["(?, ?, ?, ?, 1)"] * len(chunk))
+            params: List[Any] = []
+            for sid in chunk:
+                params.extend([str(uuid.uuid4()), mentor_id, sid, assigned_by])
+            await self.execute(
+                f"INSERT INTO mentor_assignments (id, mentor_id, student_id, assigned_by, is_active) VALUES {values_sql}",
+                *params,
+            )
+        worker_cache.invalidate_prefix("overview:")
+        return len(unique_ids)
 
     # ==========================================
     # File References in D1 (Google Drive storage)

@@ -455,6 +455,8 @@ export const ActivityInspectionModal: React.FC<ActivityInspectionModalProps> = (
                                 <img
                                   src={fileUrl}
                                   alt={file.original_filename}
+                                  loading="lazy"
+                                  decoding="async"
                                   className="max-h-96 rounded-lg object-contain shadow-xs"
                                 />
                               </div>

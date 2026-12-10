@@ -995,9 +995,10 @@ class EventsDAL:
 
         # Event has 0 registrations/submissions: perform clean permanent deletion without leaving orphans
         try:
-            notifs = await self.query("SELECT id FROM notifications WHERE event_id = ?", event_id)
-            for n in notifs:
-                await self.execute("DELETE FROM notification_recipients WHERE notification_id = ?", n["id"])
+            await self.execute(
+                "DELETE FROM notification_recipients WHERE notification_id IN (SELECT id FROM notifications WHERE event_id = ?)",
+                event_id,
+            )
             await self.execute("DELETE FROM notifications WHERE event_id = ?", event_id)
         except Exception as n_err:
             logger.warning("Cleanup of event notifications during deletion failed: %s", n_err)
@@ -1007,9 +1008,10 @@ class EventsDAL:
         except Exception:
             pass
 
-        versions = await self.query("SELECT id FROM event_form_versions WHERE event_id = ?", event_id)
-        for v in versions:
-            await self.execute("DELETE FROM event_form_fields WHERE form_version_id = ?", v["id"])
+        await self.execute(
+            "DELETE FROM event_form_fields WHERE form_version_id IN (SELECT id FROM event_form_versions WHERE event_id = ?)",
+            event_id,
+        )
         await self.execute("DELETE FROM event_form_versions WHERE event_id = ?", event_id)
         await self.execute("DELETE FROM event_audiences WHERE event_id = ?", event_id)
         await self.execute("DELETE FROM events WHERE id = ?", event_id)

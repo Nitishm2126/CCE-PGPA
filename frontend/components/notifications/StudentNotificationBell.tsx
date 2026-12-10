@@ -126,62 +126,76 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
 
   const handleMarkAsRead = async (notif: StudentNotificationItem) => {
     if (notif.is_read) return;
+    const prevNotifications = notifications;
+    const prevUnread = unreadCount;
+    const now = new Date().toISOString();
+    const nextNotifications = prevNotifications.map((n) =>
+      n.id === notif.id ? { ...n, is_read: true, read_at: now } : n
+    );
+    setNotifications(nextNotifications);
+    setUnreadCount(computeCombinedUnread(nextNotifications, submissionRequests));
     try {
       await notificationsApi.markAsRead(notif.id);
-      setNotifications((prev) => {
-        const next = prev.map((n) =>
-          n.id === notif.id ? { ...n, is_read: true, read_at: new Date().toISOString() } : n
-        );
-        setUnreadCount(computeCombinedUnread(next, submissionRequests));
-        return next;
-      });
     } catch (e) {
+      setNotifications(prevNotifications);
+      setUnreadCount(prevUnread);
       console.warn("Failed to mark notification as read", e);
     }
   };
 
   const handleMarkRequestRead = async (req: StudentSubmissionRequestItem) => {
     if (req.is_read) return;
+    const prevRequests = submissionRequests;
+    const prevUnread = unreadCount;
+    const now = new Date().toISOString();
+    const nextRequests = prevRequests.map((r) =>
+      r.id === req.id ? { ...r, is_read: true, read_at: now } : r
+    );
+    setSubmissionRequests(nextRequests);
+    setUnreadCount(computeCombinedUnread(notifications, nextRequests));
     try {
       await componentRequestsApi.markRequestRead(req.id);
-      setSubmissionRequests((prev) => {
-        const next = prev.map((r) =>
-          r.id === req.id ? { ...r, is_read: true, read_at: new Date().toISOString() } : r
-        );
-        setUnreadCount(computeCombinedUnread(notifications, next));
-        return next;
-      });
     } catch (e) {
+      setSubmissionRequests(prevRequests);
+      setUnreadCount(prevUnread);
       console.warn("Failed to mark request notification as read", e);
     }
   };
 
   const handleMarkAllAsRead = async () => {
+    const prevNotifications = notifications;
+    const prevRequests = submissionRequests;
+    const prevUnread = unreadCount;
+    const unreadReqs = prevRequests.filter((r) => !r.is_read);
+    const now = new Date().toISOString();
+    setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true, read_at: now })));
+    setSubmissionRequests((prev) => prev.map((r) => ({ ...r, is_read: true, read_at: now })));
+    setUnreadCount(0);
     try {
       await notificationsApi.markAllAsRead();
-      const unreadReqs = submissionRequests.filter((r) => !r.is_read);
       if (unreadReqs.length > 0) {
         await Promise.allSettled(unreadReqs.map((r) => componentRequestsApi.markRequestRead(r.id)));
       }
-      const now = new Date().toISOString();
-      setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true, read_at: now })));
-      setSubmissionRequests((prev) => prev.map((r) => ({ ...r, is_read: true, read_at: now })));
-      setUnreadCount(0);
     } catch (e) {
+      setNotifications(prevNotifications);
+      setSubmissionRequests(prevRequests);
+      setUnreadCount(prevUnread);
       console.warn("Failed to mark all as read", e);
     }
   };
 
   const handleDismiss = async (notif: StudentNotificationItem, e: React.MouseEvent) => {
     e.stopPropagation();
+    const prevNotifications = notifications;
+    const prevUnread = unreadCount;
+    const nextNotifications = prevNotifications.filter((n) => n.id !== notif.id);
+    setNotifications(nextNotifications);
+    setUnreadCount(computeCombinedUnread(nextNotifications, submissionRequests));
     try {
       await notificationsApi.dismissNotification(notif.id);
-      setNotifications((prev) => {
-        const next = prev.filter((n) => n.id !== notif.id);
-        setUnreadCount(computeCombinedUnread(next, submissionRequests));
-        return next;
-      });
     } catch (err) {
+      setNotifications(prevNotifications);
+      setUnreadCount(prevUnread);
       console.warn("Failed to dismiss notification", err);
     }
   };

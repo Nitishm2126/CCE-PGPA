@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback, useMemo } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api-client";
@@ -16,25 +17,63 @@ import { StudentHeader } from "@/components/student/StudentHeader";
 import { StudentDrawer } from "@/components/student/StudentDrawer";
 import { RecentActivitySection } from "@/components/student/RecentActivitySection";
 import { PGPAComponentsSection } from "@/components/student/PGPAComponentsSection";
-import { ProgressAnalyticsSection } from "@/components/student/ProgressAnalyticsSection";
-import { StudentProfileSection } from "@/components/student/StudentProfileSection";
-import { SubmitAchievementModal, SubmitAchievementFormContent } from "@/components/student/SubmitAchievementModal";
-import { EditAchievementModal } from "@/components/student/EditAchievementModal";
-import { DeleteAchievementModal } from "@/components/student/DeleteAchievementModal";
 import { StudentDesktopNav, StudentBottomNav } from "@/components/student/BottomNavigation";
-import { MessageDrawerModal } from "@/components/messages/MessageDrawerModal";
-import { MessagesHubView } from "@/components/messages/MessagesHubView";
 import { DesignationBadge } from "@/components/DesignationBadge";
-import { PGPAPerformanceTracker } from "@/components/student/PGPAPerformanceTracker";
 import { ManualPointsSection } from "@/components/student/ManualPointsSection";
 import { AppleLoadingScreen } from "@/components/shared/AppleLoadingScreen";
 import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
-import { SettingsModal } from "@/components/shared/SettingsModal";
-import { StudentEventsSection } from "@/components/events/StudentEventsSection";
-import { StudentNotificationPopup } from "@/components/notifications/StudentNotificationPopup";
 import { StudentRequestAlertPanel } from "@/components/component-requests/StudentRequestAlertPanel";
 import { componentRequestsApi } from "@/lib/component-requests-api";
 import { StudentSubmissionRequestItem } from "@/types/component-requests";
+
+const ProgressAnalyticsSection = dynamic(
+  () => import("@/components/student/ProgressAnalyticsSection").then((m) => m.ProgressAnalyticsSection),
+  { ssr: false }
+);
+const StudentProfileSection = dynamic(
+  () => import("@/components/student/StudentProfileSection").then((m) => m.StudentProfileSection),
+  { ssr: false }
+);
+const SubmitAchievementModal = dynamic(
+  () => import("@/components/student/SubmitAchievementModal").then((m) => m.SubmitAchievementModal),
+  { ssr: false }
+);
+const SubmitAchievementFormContent = dynamic(
+  () => import("@/components/student/SubmitAchievementModal").then((m) => m.SubmitAchievementFormContent),
+  { ssr: false }
+);
+const EditAchievementModal = dynamic(
+  () => import("@/components/student/EditAchievementModal").then((m) => m.EditAchievementModal),
+  { ssr: false }
+);
+const DeleteAchievementModal = dynamic(
+  () => import("@/components/student/DeleteAchievementModal").then((m) => m.DeleteAchievementModal),
+  { ssr: false }
+);
+const MessageDrawerModal = dynamic(
+  () => import("@/components/messages/MessageDrawerModal").then((m) => m.MessageDrawerModal),
+  { ssr: false }
+);
+const MessagesHubView = dynamic(
+  () => import("@/components/messages/MessagesHubView").then((m) => m.MessagesHubView),
+  { ssr: false }
+);
+const PGPAPerformanceTracker = dynamic(
+  () => import("@/components/student/PGPAPerformanceTracker").then((m) => m.PGPAPerformanceTracker),
+  { ssr: false }
+);
+const SettingsModal = dynamic(
+  () => import("@/components/shared/SettingsModal").then((m) => m.SettingsModal),
+  { ssr: false }
+);
+const StudentEventsSection = dynamic(
+  () => import("@/components/events/StudentEventsSection").then((m) => m.StudentEventsSection),
+  { ssr: false }
+);
+const StudentNotificationPopup = dynamic(
+  () => import("@/components/notifications/StudentNotificationPopup").then((m) => m.StudentNotificationPopup),
+  { ssr: false }
+);
 
 export default function StudentDashboardPage() {
   const router = useRouter();
@@ -468,16 +507,20 @@ export default function StudentDashboardPage() {
   };
 
   const handleMarkSubmissionRequestRead = async (requestId: string) => {
+    const target = submissionRequests.find((r) => r.id === requestId);
+    if (target?.is_read) return;
+    const prevRequests = submissionRequests;
+    const now = new Date().toISOString();
+    setSubmissionRequests((prev) =>
+      prev.map((r) =>
+        r.id === requestId ? { ...r, is_read: true, read_at: now } : r
+      )
+    );
     try {
       await componentRequestsApi.markRequestRead(requestId);
-      setSubmissionRequests((prev) =>
-        prev.map((r) =>
-          r.id === requestId ? { ...r, is_read: true, read_at: new Date().toISOString() } : r
-        )
-      );
       setNotifRefreshKey((k) => k + 1);
     } catch {
-      // ignore
+      setSubmissionRequests(prevRequests);
     }
   };
 

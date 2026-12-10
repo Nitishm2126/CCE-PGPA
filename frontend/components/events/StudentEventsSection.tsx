@@ -360,6 +360,8 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                     <img
                       src={bannerSrc}
                       alt={evt.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />

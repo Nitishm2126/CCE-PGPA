@@ -308,21 +308,23 @@ class NotificationsDAL:
         else:
             eligible_user_ids = [s["user_id"] for s in all_students]
 
-        # Bulk insert recipients
-        for uid in set(eligible_user_ids):
-            rec_id = str(uuid.uuid4())
+        # Bulk insert recipients in chunks (20 rows * 4 params = 80 params per statement)
+        unique_uids = list(dict.fromkeys(eligible_user_ids))
+        for i in range(0, len(unique_uids), 20):
+            chunk = unique_uids[i : i + 20]
+            values_sql = ",".join(["(?, ?, ?, 0, 0, ?)"] * len(chunk))
+            params: List[Any] = []
+            for uid in chunk:
+                params.extend([str(uuid.uuid4()), notification_id, uid, now])
             try:
                 await self.execute(
-                    """INSERT OR IGNORE INTO notification_recipients (
+                    f"""INSERT OR IGNORE INTO notification_recipients (
                         id, notification_id, student_id, is_read, is_dismissed, created_at
-                    ) VALUES (?, ?, ?, 0, 0, ?)""",
-                    rec_id,
-                    notification_id,
-                    uid,
-                    now,
+                    ) VALUES {values_sql}""",
+                    *params,
                 )
             except Exception as e:
-                logger.debug("Recipient insert exception: %s", e)
+                logger.debug("Recipient batch insert exception: %s", e)
 
     async def update_notification(self, notification_id: str, data: Dict[str, Any], user_id: str) -> Dict[str, Any]:
         existing = await self.get_notification(notification_id)

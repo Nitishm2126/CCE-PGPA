@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo, useCallback } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
@@ -10,14 +11,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { api, getStoredToken } from "@/lib/api-client";
 import { MentorStudentItem } from "@/types/auth";
 import { AchievementResponse, PGPAComponentResponse, SemesterResponse } from "@/types/achievement";
-import { MessageDrawerModal } from "@/components/messages/MessageDrawerModal";
-import { MessagesHubView } from "@/components/messages/MessagesHubView";
-import { ExportDataModal } from "@/components/export/ExportDataModal";
-import { SettingsModal } from "@/components/shared/SettingsModal";
 import { AppleLoadingScreen } from "@/components/shared/AppleLoadingScreen";
 import { MentorBottomNav } from "@/components/mentor/MentorBottomNav";
-import { MentorMobileActionsDrawer } from "@/components/mentor/MentorMobileActionsDrawer";
-import { ManualPointsModal } from "@/components/mentor/ManualPointsModal";
 import {
   HEADER_ICON_BTN_CLASS,
   HEADER_ICON_SVG_CLASS,
@@ -25,6 +20,31 @@ import {
 } from "@/components/shared/PortalHeader";
 import { FineWorksFooter } from "@/components/shared/FineWorksFooter";
 import { formatSemester } from "@/lib/format-semester";
+
+const MessageDrawerModal = dynamic(
+  () => import("@/components/messages/MessageDrawerModal").then((m) => m.MessageDrawerModal),
+  { ssr: false }
+);
+const MessagesHubView = dynamic(
+  () => import("@/components/messages/MessagesHubView").then((m) => m.MessagesHubView),
+  { ssr: false }
+);
+const ExportDataModal = dynamic(
+  () => import("@/components/export/ExportDataModal").then((m) => m.ExportDataModal),
+  { ssr: false }
+);
+const SettingsModal = dynamic(
+  () => import("@/components/shared/SettingsModal").then((m) => m.SettingsModal),
+  { ssr: false }
+);
+const MentorMobileActionsDrawer = dynamic(
+  () => import("@/components/mentor/MentorMobileActionsDrawer").then((m) => m.MentorMobileActionsDrawer),
+  { ssr: false }
+);
+const ManualPointsModal = dynamic(
+  () => import("@/components/mentor/ManualPointsModal").then((m) => m.ManualPointsModal),
+  { ssr: false }
+);
 
 
 export default function MentorDashboardPage() {

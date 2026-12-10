@@ -12,6 +12,7 @@ import email.policy
 from typing import Any, Dict, List, Optional, Tuple
 from workers import Response, WorkerEntrypoint
 
+from cache_utils import worker_cache
 from dal import D1DAL
 from report_generator import generate_excel_report, generate_pdf_report
 from drive import (
@@ -843,16 +844,16 @@ class Default(WorkerEntrypoint):
 
         if (path in ("/api/v1/students/semesters", "/api/v1/semesters") or path == "/api/v1/students/semesters") and method == "GET":
             sems = await dal.get_semesters(enabled_only=False)
-            return json_response(sems)
+            return json_response(sems, extra_headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=120"})
 
         if path == "/api/v1/semesters/default" and method == "GET":
             def_sem = await dal.get_default_semester()
-            return json_response(def_sem or {})
+            return json_response(def_sem or {}, extra_headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=120"})
 
         if (path == "/api/v1/students/components" or path == "/api/v1/components") and method == "GET":
             sem_id = query_params.get("semester_id", [None])[0]
             comps = await dal.get_components(semester_id=sem_id)
-            return json_response(comps)
+            return json_response(comps, extra_headers={"Cache-Control": "public, max-age=60, stale-while-revalidate=120"})
 
         if path == "/api/v1/students/me/achievements" and method == "GET":
             if not current_user or current_user.get("role") != "student":
@@ -2210,19 +2211,28 @@ class Default(WorkerEntrypoint):
         if path == "/api/v1/admin/overview" and method == "GET":
             if not current_user or current_user.get("role") != "admin":
                 return error_response("Forbidden: Admin privileges required", 403)
-            u_count = (await dal.first("SELECT count(*) as cnt FROM users"))["cnt"]
-            s_count = (await dal.first("SELECT count(*) as cnt FROM student_profiles"))["cnt"]
-            m_count = (await dal.first("SELECT count(*) as cnt FROM mentor_profiles"))["cnt"]
-            c_count = (await dal.first("SELECT count(*) as cnt FROM pgpa_components"))["cnt"]
-            sub_count = (await dal.first("SELECT count(*) as cnt FROM achievements WHERE status != 'draft'"))["cnt"]
-            return json_response({
-                "total_users": u_count,
-                "total_students": s_count,
-                "total_mentors": m_count,
-                "total_components": c_count,
-                "total_submissions": sub_count,
+            cached_admin = worker_cache.get("overview:admin")
+            if cached_admin is not None:
+                return json_response(cached_admin, extra_headers={"Cache-Control": "private, no-store"})
+            row = await dal.first(
+                """SELECT
+                     (SELECT count(*) FROM users) as total_users,
+                     (SELECT count(*) FROM student_profiles) as total_students,
+                     (SELECT count(*) FROM mentor_profiles) as total_mentors,
+                     (SELECT count(*) FROM pgpa_components) as total_components,
+                     (SELECT count(*) FROM achievements WHERE status != 'draft') as total_submissions"""
+            )
+            row = row or {}
+            payload = {
+                "total_users": int(row.get("total_users") or 0),
+                "total_students": int(row.get("total_students") or 0),
+                "total_mentors": int(row.get("total_mentors") or 0),
+                "total_components": int(row.get("total_components") or 0),
+                "total_submissions": int(row.get("total_submissions") or 0),
                 "storage_provider": "google_drive",
-            })
+            }
+            worker_cache.set("overview:admin", payload, ttl_seconds=30.0)
+            return json_response(payload, extra_headers={"Cache-Control": "private, no-store"})
 
         if path == "/api/v1/admin/students" and method == "GET":
             if not current_user or current_user.get("role") != "admin":
