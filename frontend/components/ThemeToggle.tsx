@@ -19,12 +19,9 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
   const btnSize =
     size === "sm"
-      ? "h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 min-[400px]:h-9 min-[400px]:w-9 text-xs"
-      : "h-9 w-9 sm:h-9 sm:w-9 text-sm";
-  const iconSize =
-    size === "sm"
-      ? "h-3.5 w-3.5 min-[360px]:h-4 min-[360px]:w-4"
-      : "h-4.5 w-4.5";
+      ? "h-8 w-8 min-[400px]:h-9 min-[400px]:w-9 text-xs"
+      : "h-9 w-9 text-sm";
+  const iconSize = size === "sm" ? "h-4 w-4" : "h-4.5 w-4.5";
 
   return (
     <button
@@ -32,20 +29,15 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border transition-all duration-150 cursor-pointer ${
-        isDark
-          ? "border-[#2e2e2e] bg-[#202020] text-[#5DD62C] hover:bg-[#282828] hover:text-[#5DD62C] shadow-2xs"
-          : "border-[#FFB347]/50 bg-[#FFB347]/15 text-[#1E2A33] hover:bg-[#FFB347]/25 hover:text-[#1E2A33] shadow-2xs"
-      } ${btnSize} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${btnSize} ${className}`}
     >
       {isDark ? (
-        /* Sun Icon for switching to light mode */
         <svg
           className={iconSize}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          strokeWidth={2}
+          strokeWidth={1.8}
         >
           <path
             strokeLinecap="round"
@@ -54,13 +46,12 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           />
         </svg>
       ) : (
-        /* Moon Icon for switching to dark mode */
         <svg
           className={iconSize}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          strokeWidth={2}
+          strokeWidth={1.8}
         >
           <path
             strokeLinecap="round"
@@ -70,7 +61,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         </svg>
       )}
       {showLabel && (
-        <span className="text-xs font-semibold pr-1">
+        <span className="text-xs font-medium pr-1">
           {isDark ? "Light" : "Dark"}
         </span>
       )}

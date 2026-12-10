@@ -112,44 +112,26 @@ export default function VerifyEmailPage() {
     return (
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
-          <p className="text-sm text-slate-500">Checking Firebase authentication state...</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-accent border-t-transparent" />
+          <p className="text-sm text-text-secondary">Checking authentication state...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-lg space-y-6">
-        {/* Header */}
-        <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25">
-            <svg
-              className="h-8 w-8"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              />
-            </svg>
-          </div>
-          <h1 className="mt-4 pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
-            Email Verification
-          </h1>
-          <p className="mt-1.5 pgpa-label text-slate-500 dark:text-[#A3A3A3]">
-            CCE-PGPA &bull; Account Verification Status
-          </p>
-        </div>
-
+    <div className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 bg-surface-elevated">
+      <div className="w-full max-w-lg space-y-5">
         {/* Card Container */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs dark:border-[#2e2e2e] dark:bg-[#181818] space-y-5">
+        <div className="rounded-lg border border-border-subtle bg-surface p-5 sm:p-7 space-y-5">
+          <div className="pb-4 border-b border-border-subtle">
+            <h1 className="pgpa-h1 text-text-primary">
+              Email Verification
+            </h1>
+            <p className="mt-1 pgpa-label text-text-secondary">
+              CCE-PGPA &bull; Account Verification Status
+            </p>
+          </div>
           {/* Case 1: Firebase user is currently signed in */}
           {firebaseUser ? (
             <div className="space-y-6">

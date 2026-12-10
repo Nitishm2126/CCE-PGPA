@@ -289,9 +289,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onClose();
                 onOpenPointsConfig?.();
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-[#337418] dark:hover:bg-[#337418]/80 dark:text-white font-semibold text-xs px-4 py-2.5 transition shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-accent dark:hover:bg-accent/80 dark:text-white font-semibold text-xs px-4 py-2.5 transition shadow-2xs cursor-pointer"
             >
-              <svg className="w-4 h-4 text-emerald-400 dark:text-[#5DD62C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4 text-emerald-400 dark:text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
               </svg>
               <span>Manage PGPA Component Points</span>

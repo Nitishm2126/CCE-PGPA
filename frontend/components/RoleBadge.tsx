@@ -18,8 +18,8 @@ export const RoleBadge: React.FC<RoleBadgeProps> = ({ role, size = "md" }) => {
     },
     mentor: {
       label: "Faculty Mentor",
-      classes: "bg-[#FFB347]/15 text-[#1E2A33] dark:bg-[#337418]/30 dark:text-[#5DD62C] dark:border-[#5DD62C]/40 border-[#FFB347]/40",
-      dot: "bg-[#FFB347] dark:bg-[#5DD62C]",
+      classes: "bg-accent/15 text-[#1E2A33] dark:bg-accent/30 dark:text-accent dark:border-accent/40 border-accent/40",
+      dot: "bg-accent dark:bg-accent",
     },
     hod: {
       label: "Head of Department",

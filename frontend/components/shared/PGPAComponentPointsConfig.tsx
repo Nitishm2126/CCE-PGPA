@@ -199,7 +199,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#2e2e2e]">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 dark:bg-[#337418]/30 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-[#337418]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 dark:bg-accent/30 text-emerald-700 dark:text-accent border border-emerald-200 dark:border-accent">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
               </svg>
@@ -230,7 +230,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
 
       {/* Messages */}
       {successMsg && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-[#337418]/25 border border-emerald-200 dark:border-[#337418] text-emerald-800 dark:text-[#5DD62C] text-xs font-semibold flex items-center justify-between">
+        <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-accent/25 border border-emerald-200 dark:border-accent text-emerald-800 dark:text-accent text-xs font-semibold flex items-center justify-between">
           <div className="flex items-center gap-2">
             <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -240,7 +240,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
           <button
             type="button"
             onClick={() => setSuccessMsg(null)}
-            className="text-emerald-700 dark:text-[#5DD62C] hover:text-emerald-900 font-bold ml-2 cursor-pointer"
+            className="text-emerald-700 dark:text-accent hover:text-emerald-900 font-bold ml-2 cursor-pointer"
           >
             &times;
           </button>
@@ -277,7 +277,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
               placeholder="Search component..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              className="w-full text-xs rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8] px-2.5 py-1.5 focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-[#5DD62C]"
+              className="w-full text-xs rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8] px-2.5 py-1.5 focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-accent"
             />
           </div>
         </div>
@@ -298,7 +298,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                 }}
                 className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 shrink-0 border ${
                   isSelected
-                    ? "bg-emerald-600 dark:bg-[#337418] text-white border-emerald-600 dark:border-[#5DD62C] shadow-xs"
+                    ? "bg-emerald-600 dark:bg-accent text-white border-emerald-600 dark:border-accent shadow-xs"
                     : "bg-white dark:bg-[#202020] text-slate-700 dark:text-[#B0B0B0] border-slate-200 dark:border-[#2e2e2e] hover:bg-slate-50 dark:hover:bg-[#282828]"
                 }`}
               >
@@ -306,7 +306,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-md ${
                     isSelected
-                      ? "bg-emerald-700 dark:bg-[#5DD62C] text-white dark:text-black font-bold"
+                      ? "bg-emerald-700 dark:bg-accent text-white dark:text-white font-bold"
                       : "bg-slate-100 dark:bg-[#161616] text-slate-600 dark:text-[#808080]"
                   }`}
                 >
@@ -333,7 +333,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                   <h3 className="text-base font-bold text-slate-900 dark:text-[#F8F8F8]">
                     {activeComponent.component_name}
                   </h3>
-                  <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#161616] font-mono text-slate-600 dark:text-[#5DD62C] border border-slate-200 dark:border-[#2e2e2e]">
+                  <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#161616] font-mono text-slate-600 dark:text-accent border border-slate-200 dark:border-[#2e2e2e]">
                     {activeComponent.component_slug}
                   </span>
                 </div>
@@ -349,7 +349,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                     type="button"
                     onClick={handleStartEdit}
                     id="btn-edit-component-points"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-[#337418] dark:hover:bg-[#275913] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-accent dark:hover:bg-[#275913] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -371,7 +371,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                       onClick={handleRequestSave}
                       disabled={isSaving}
                       id="btn-save-component-points"
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-[#337418] dark:hover:bg-[#275913] text-white text-xs font-bold shadow-2xs transition cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-accent dark:hover:bg-[#275913] text-white text-xs font-bold shadow-2xs transition cursor-pointer disabled:opacity-50"
                     >
                       {isSaving ? (
                         <span className="h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -454,7 +454,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                 Semester Scoring Matrix (Semesters 1 — 8)
               </h4>
               {isEditing && (
-                <span className="text-[11px] text-emerald-600 dark:text-[#5DD62C] font-semibold animate-pulse">
+                <span className="text-[11px] text-emerald-600 dark:text-accent font-semibold animate-pulse">
                   Editing Mode Active — Review values before saving
                 </span>
               )}
@@ -475,7 +475,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                     {/* Semester Card Top Row */}
                     <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-[#202020]">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 dark:bg-[#337418]/40 text-emerald-800 dark:text-[#5DD62C] font-bold text-xs">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 dark:bg-accent/40 text-emerald-800 dark:text-accent font-bold text-xs">
                           {sNum}
                         </span>
                         <span className="font-bold text-sm text-slate-900 dark:text-[#F8F8F8]">
@@ -497,7 +497,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                             <span>Applicable</span>
                           </label>
                         ) : sem.is_enabled ? (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-[#337418]/30 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-[#337418]">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-accent/30 text-emerald-700 dark:text-accent border border-emerald-200 dark:border-accent">
                             Active
                           </span>
                         ) : (
@@ -527,10 +527,10 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                                 parseFloat(e.target.value) || 0
                               )
                             }
-                            className="w-full text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#5DD62C] focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
+                            className="w-full text-xs font-mono font-bold px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-accent focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
                           />
                         ) : (
-                          <span className="font-mono font-bold text-sm text-emerald-700 dark:text-[#5DD62C]">
+                          <span className="font-mono font-bold text-sm text-emerald-700 dark:text-accent">
                             {sem.max_points} {activeComponent.unit}
                           </span>
                         )}
@@ -577,7 +577,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                                 key={gKey}
                                 className="p-1 rounded bg-slate-50 dark:bg-[#202020] text-center border border-slate-100 dark:border-[#2e2e2e]"
                               >
-                                <span className="font-bold text-[10px] block text-emerald-700 dark:text-[#5DD62C]">
+                                <span className="font-bold text-[10px] block text-emerald-700 dark:text-accent">
                                   {gKey}
                                 </span>
                                 {isEditing ? (
@@ -592,7 +592,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                                         parseFloat(e.target.value) || 0
                                       )
                                     }
-                                    className="w-full text-[10px] font-mono text-center p-0.5 rounded border border-slate-200 dark:border-[#337418] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8]"
+                                    className="w-full text-[10px] font-mono text-center p-0.5 rounded border border-slate-200 dark:border-accent bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8]"
                                   />
                                 ) : (
                                   <span className="font-mono text-[10px] text-slate-700 dark:text-[#B0B0B0]">
@@ -654,7 +654,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-[#202020] border border-amber-200/80 dark:border-[#337418]/60 text-xs text-amber-900 dark:text-[#F8F8F8] space-y-2">
+            <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-[#202020] border border-amber-200/80 dark:border-accent/60 text-xs text-amber-900 dark:text-[#F8F8F8] space-y-2">
               <p className="font-semibold">
                 Are you sure you want to update the official scoring rules across Semesters 1 to 8?
               </p>
@@ -675,7 +675,7 @@ export const PGPAComponentPointsConfig: React.FC<PGPAComponentPointsConfigProps>
                 type="button"
                 onClick={handleConfirmSave}
                 disabled={isSaving}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-[#337418] dark:hover:bg-[#275913] text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-accent dark:hover:bg-[#275913] text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : "Yes, Update Scoring Rules"}
               </button>

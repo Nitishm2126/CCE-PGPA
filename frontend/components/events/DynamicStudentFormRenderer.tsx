@@ -836,7 +836,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
   if (submittedData) {
     return (
       <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-6 sm:p-8 text-center space-y-4 shadow-sm animate-in fade-in zoom-in-95 duration-200">
-        <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-[#5DD62C] flex items-center justify-center text-3xl mx-auto shadow-inner">
+        <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-accent flex items-center justify-center text-3xl mx-auto shadow-inner">
           ✓
         </div>
         <div>
@@ -899,7 +899,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                             <span className="font-mono font-semibold">{pct}% ({cnt})</span>
                           </div>
                           <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#2f2f2f] overflow-hidden">
-                            <div className="h-full bg-blue-600 dark:bg-[#5DD62C] rounded-full" style={{ width: `${pct}%` }} />
+                            <div className="h-full bg-blue-600 dark:bg-accent rounded-full" style={{ width: `${pct}%` }} />
                           </div>
                         </div>
                       );
@@ -925,7 +925,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
             <button
               type="button"
               onClick={onCancel}
-              className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-accent hover:bg-blue-700 dark:hover:bg-accent-hover text-white dark:text-white cursor-pointer"
             >
               Back to Events
             </button>
@@ -1056,7 +1056,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                       href={event.online_meeting_url || event.meeting_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline break-all"
+                      className="font-semibold text-blue-600 dark:text-accent hover:underline break-all"
                     >
                       Join Online Session ↗
                     </a>
@@ -1090,7 +1090,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                     href={resolveEventAssetUrl(att.url, authToken, true)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-[11px] font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#333] bg-slate-50 dark:bg-[#222] text-[11px] font-semibold text-blue-600 dark:text-accent hover:underline"
                   >
                     <span>📎</span>
                     <span>{att.name}</span>
@@ -1115,7 +1115,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
               </div>
               <div className="w-full bg-slate-100 dark:bg-[#252525] h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-blue-600 dark:bg-[#5DD62C] h-full transition-all duration-300"
+                  className="bg-blue-600 dark:bg-accent h-full transition-all duration-300"
                   style={{ width: `${nextBranchTarget === "__submit__" ? 100 : ((activeStepIndex + 1) / sections.length) * 100}%` }}
                 />
               </div>
@@ -1139,7 +1139,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                       isCurrent
-                        ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black"
+                        ? "bg-blue-600 dark:bg-accent text-white dark:text-white"
                         : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100"
                     }`}
                   >
@@ -1359,7 +1359,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                           href={resolveEventAssetUrl(f.default_value || f.placeholder, authToken, true)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-[#2d2d2d] text-xs font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline"
+                          className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-[#2d2d2d] text-xs font-semibold text-blue-600 dark:text-accent hover:underline"
                         >
                           <span>📄 {f.label}</span>
                           <span>Download PDF ↗</span>
@@ -1488,7 +1488,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                 key={opt.value}
                                 className={`block p-2 rounded-xl border transition-all cursor-pointer ${
                                   isSelected
-                                    ? "border-blue-500 dark:border-[#5DD62C] bg-blue-50/50 dark:bg-[#5DD62C]/10"
+                                    ? "border-blue-500 dark:border-accent bg-blue-50/50 dark:bg-accent/10"
                                     : "border-slate-200 dark:border-[#2a2a2a] bg-white dark:bg-[#141414] hover:border-slate-300"
                                 }`}
                               >
@@ -1516,7 +1516,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                 </div>
                                 {agg && hasVoted && (
                                   <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#2a2a2a] overflow-hidden mt-1.5">
-                                    <div className="h-full bg-blue-600 dark:bg-[#5DD62C] rounded-full transition-all" style={{ width: `${pct}%` }} />
+                                    <div className="h-full bg-blue-600 dark:bg-accent rounded-full transition-all" style={{ width: `${pct}%` }} />
                                   </div>
                                 )}
                               </label>
@@ -1638,7 +1638,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                               type="checkbox"
                               checked={val === true}
                               onChange={(e) => handleFieldChange(f.field_key, e.target.checked)}
-                              className="mt-0.5 rounded text-blue-600 dark:text-[#5DD62C] focus:ring-blue-500 cursor-pointer"
+                              className="mt-0.5 rounded text-blue-600 dark:text-accent focus:ring-blue-500 cursor-pointer"
                             />
                             <span className="leading-relaxed">I confirm and agree to this requirement</span>
                           </label>
@@ -1657,7 +1657,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                 onClick={() => handleCheckboxToggle(f.field_key, opt.value)}
                                 className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                                   selected
-                                    ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/15 text-blue-700 dark:text-[#5DD62C]"
+                                    ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/15 text-blue-700 dark:text-accent"
                                     : "border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#141414] text-slate-700 dark:text-slate-300"
                                 }`}
                               >
@@ -1678,7 +1678,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                               onClick={() => handleFieldChange(f.field_key, choice)}
                               className={`flex-1 py-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
                                 val === choice
-                                  ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 text-blue-600 dark:text-[#5DD62C]"
+                                  ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/10 text-blue-600 dark:text-accent"
                                   : "border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#141414] text-slate-700 dark:text-slate-300"
                               }`}
                             >
@@ -1723,7 +1723,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                               onClick={() => handleFieldChange(f.field_key, opt)}
                               className={`px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
                                 val === opt
-                                  ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 text-blue-600 dark:text-[#5DD62C]"
+                                  ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/10 text-blue-600 dark:text-accent"
                                   : "border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#141414] text-slate-700 dark:text-slate-300"
                               }`}
                             >
@@ -1745,7 +1745,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                   onClick={() => handleFieldChange(f.field_key, opt)}
                                   className={`px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
                                     val === opt
-                                      ? "border-blue-600 dark:border-[#5DD62C] bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black"
+                                      ? "border-blue-600 dark:border-accent bg-blue-600 dark:bg-accent text-white dark:text-white"
                                       : "border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#141414] text-slate-700 dark:text-slate-300"
                                   }`}
                                 >
@@ -1765,7 +1765,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                     onClick={() => handleFieldChange(f.field_key, num)}
                                     className={`w-8 h-8 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                                       val === num
-                                        ? "border-blue-600 dark:border-[#5DD62C] bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black shadow-xs"
+                                        ? "border-blue-600 dark:border-accent bg-blue-600 dark:bg-accent text-white dark:text-white shadow-xs"
                                         : "border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#141414] text-slate-700 dark:text-slate-300"
                                     }`}
                                   >
@@ -1796,7 +1796,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                               if (file) handleCaptureGeoPhoto(f, file);
                             }}
                             disabled={capturingGeoKey === f.field_key}
-                            className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-[#5DD62C] cursor-pointer"
+                            className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-accent cursor-pointer"
                           />
                           {capturingGeoKey === f.field_key && (
                             <p className="text-[11px] text-blue-500 animate-pulse">
@@ -1806,7 +1806,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                           {val && typeof val === "object" && (
                             <div className="p-2.5 rounded-lg bg-white dark:bg-[#1d1d1d] border border-slate-200 dark:border-[#2d2d2d] text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
                               {val.has_geo ? (
-                                <p className="text-emerald-600 dark:text-[#5DD62C] font-semibold flex items-center gap-1">
+                                <p className="text-emerald-600 dark:text-accent font-semibold flex items-center gap-1">
                                   <span>✓ Verified Location:</span> {val.latitude}°, {val.longitude}° (±{val.accuracy}m)
                                 </p>
                               ) : (
@@ -1823,7 +1823,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                     href={resolveEventAssetUrl(val.file_url || val.storage_reference, authToken, false)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-blue-600 dark:text-[#5DD62C] underline font-semibold"
+                                    className="text-blue-600 dark:text-accent underline font-semibold"
                                   >
                                     View Photo ↗
                                   </a>
@@ -1918,7 +1918,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                     onClick={() => {
                                       handleFieldChange(f.field_key, [...entries, {}]);
                                     }}
-                                    className="w-full py-2 text-xs font-semibold rounded-xl border border-dashed border-slate-300 dark:border-[#333] text-blue-600 dark:text-[#5DD62C] hover:bg-slate-50 dark:hover:bg-[#202020] transition-all cursor-pointer"
+                                    className="w-full py-2 text-xs font-semibold rounded-xl border border-dashed border-slate-300 dark:border-[#333] text-blue-600 dark:text-accent hover:bg-slate-50 dark:hover:bg-[#202020] transition-all cursor-pointer"
                                   >
                                     {repCfg.add_button_text || `+ Add ${repCfg.entity_name || "Entry"}`}
                                   </button>
@@ -1952,7 +1952,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                               }
                             }}
                             disabled={uploadingFieldKey === f.field_key}
-                            className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-[#5DD62C] cursor-pointer"
+                            className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-accent cursor-pointer"
                           />
                           {uploadingFieldKey === f.field_key && (
                             <p className="text-[11px] text-blue-500 animate-pulse">
@@ -1963,7 +1963,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                             <div className="space-y-1.5">
                               {val.map((item: any, idx: number) => (
                                 <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-[#2d2d2d] text-[11px]">
-                                  <span className="truncate font-semibold text-emerald-600 dark:text-[#5DD62C]">
+                                  <span className="truncate font-semibold text-emerald-600 dark:text-accent">
                                     ✓ {item.original_filename || `File #${idx + 1}`}
                                   </span>
                                   <div className="flex items-center gap-2 shrink-0">
@@ -1972,7 +1972,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                         href={resolveEventAssetUrl(item.file_url || item.storage_reference, authToken, false)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-600 dark:text-[#5DD62C] underline font-semibold"
+                                        className="text-blue-600 dark:text-accent underline font-semibold"
                                       >
                                         View
                                       </a>
@@ -2014,7 +2014,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                               if (file) handleFileUpload(f, file);
                             }}
                             disabled={uploadingFieldKey === f.field_key}
-                            className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-[#5DD62C] cursor-pointer"
+                            className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-accent cursor-pointer"
                           />
                           {uploadingFieldKey === f.field_key && (
                             <p className="text-[11px] text-blue-500 animate-pulse">
@@ -2022,7 +2022,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                             </p>
                           )}
                           {val && !Array.isArray(val) && (
-                            <div className="flex items-center justify-between text-[11px] text-emerald-600 dark:text-[#5DD62C] font-semibold">
+                            <div className="flex items-center justify-between text-[11px] text-emerald-600 dark:text-accent font-semibold">
                               <span>
                                 ✓ {isPreviewMode ? "Preview attached" : "Uploaded"}: {typeof val === "object" ? val.original_filename : String(val)}
                               </span>
@@ -2031,7 +2031,7 @@ export const DynamicStudentFormRenderer: React.FC<DynamicStudentFormRendererProp
                                   href={resolveEventAssetUrl(typeof val === "object" ? (val.file_url || val.storage_reference) : val, authToken, true)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-blue-600 dark:text-[#5DD62C] underline"
+                                  className="text-blue-600 dark:text-accent underline"
                                 >
                                   View / Download ↗
                                 </a>

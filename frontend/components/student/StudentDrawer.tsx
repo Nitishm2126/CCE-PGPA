@@ -168,7 +168,7 @@ export const StudentDrawer: React.FC<StudentDrawerProps> = ({
           {/* Header - Fixed at top */}
           <div className="p-4 border-b border-slate-200 dark:border-[#292929] flex items-center justify-between bg-slate-50 dark:bg-[#111111] shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFB347]/20 dark:bg-[#181818] text-[#1E2A33] dark:text-[#FFD84D] border border-[#FFB347]/40 dark:border-[#292929] font-bold text-xs shadow-2xs">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20 dark:bg-[#181818] text-[#1E2A33] dark:text-[#FFD84D] border border-accent/40 dark:border-[#292929] font-bold text-xs shadow-2xs">
                 CCE
               </div>
               <div>
@@ -252,7 +252,7 @@ export const StudentDrawer: React.FC<StudentDrawerProps> = ({
                   onClose();
                   onSubmitClick();
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#337418] dark:hover:bg-[#275913] dark:text-[#F8F8F8] dark:border-[#337418] px-4 py-2.5 text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px]"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent-hover active:bg-accent-active text-[#1E2A33] border border-accent dark:bg-accent dark:hover:bg-[#275913] dark:text-[#F8F8F8] dark:border-accent px-4 py-2.5 text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px]"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -275,7 +275,7 @@ export const StudentDrawer: React.FC<StudentDrawerProps> = ({
                     }}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer min-h-[44px] ${
                       isActive
-                        ? "bg-[#FFB347]/20 dark:bg-blue-950/60 text-[#1E2A33] dark:text-blue-300 border border-[#FFB347] dark:border-blue-900/60 shadow-2xs font-bold"
+                        ? "bg-accent/20 dark:bg-blue-950/60 text-[#1E2A33] dark:text-blue-300 border border-accent dark:border-blue-900/60 shadow-2xs font-bold"
                         : "text-slate-700 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F5F5F5] hover:bg-slate-100 dark:hover:bg-[#181818]"
                     }`}
                   >
@@ -301,7 +301,7 @@ export const StudentDrawer: React.FC<StudentDrawerProps> = ({
             <Link
               href="/change-password"
               onClick={onClose}
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] hover:bg-[#FFB347]/15 dark:hover:bg-[#181818] hover:text-[#1E2A33] dark:hover:text-blue-300 transition-colors min-h-[44px]"
+              className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-[#A3A3A3] hover:bg-accent/15 dark:hover:bg-[#181818] hover:text-[#1E2A33] dark:hover:text-blue-300 transition-colors min-h-[44px]"
             >
               <span>🔑</span>
               <span>Change Account Password</span>

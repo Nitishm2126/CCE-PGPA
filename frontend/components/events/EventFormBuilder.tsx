@@ -1417,7 +1417,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               >
                 {currentEvent ? eventStatus : "Draft"}
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50/70 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200/70 dark:border-[#5DD62C]/30">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50/70 dark:bg-accent/15 text-[#2a6113] dark:text-accent border border-emerald-200/70 dark:border-accent/30">
                 {editorStage === "form" ? "Stage 1: Form Editor" : "Stage 2: Event Settings"}
               </span>
             </div>
@@ -1429,19 +1429,19 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               <span
                 className={`inline-flex items-center gap-1 ${
                   isSaving || isPublishing
-                    ? "text-[#337418] dark:text-[#5DD62C] font-medium"
+                    ? "text-accent dark:text-accent font-medium"
                     : isDirty
                       ? "text-amber-600 dark:text-amber-400 font-medium"
-                      : "text-emerald-600 dark:text-[#5DD62C] font-medium"
+                      : "text-emerald-600 dark:text-accent font-medium"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
                     isSaving || isPublishing
-                      ? "bg-[#337418] dark:bg-[#5DD62C] animate-pulse"
+                      ? "bg-accent dark:bg-accent animate-pulse"
                       : isDirty
                       ? "bg-amber-500"
-                      : "bg-emerald-500 dark:bg-[#5DD62C]"
+                      : "bg-emerald-500 dark:bg-accent"
                   }`}
                 />
                 {isSaving
@@ -1477,7 +1477,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                 onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
                 className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === "preview"
-                    ? "border-[#337418] dark:border-[#5DD62C] bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C]"
+                    ? "border-accent dark:border-accent bg-emerald-50 dark:bg-accent/15 text-[#2a6113] dark:text-accent"
                     : "border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-700 dark:text-slate-200"
                 }`}
                 title={viewMode === "preview" ? "Return to Editor Canvas" : "Preview Form (Desktop & Mobile)"}
@@ -1552,7 +1552,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   setViewMode("editor");
                   setEditorStage("settings");
                 }}
-                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-xs font-semibold shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-xs font-semibold shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
               >
                 <span>Continue to Event Settings</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1577,7 +1577,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                 onClick={() => setViewMode(viewMode === "editor" ? "preview" : "editor")}
                 className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === "preview"
-                    ? "border-[#337418] dark:border-[#5DD62C] bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C]"
+                    ? "border-accent dark:border-accent bg-emerald-50 dark:bg-accent/15 text-[#2a6113] dark:text-accent"
                     : "border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#222222] hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-700 dark:text-slate-200"
                 }`}
               >
@@ -1599,7 +1599,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                 type="button"
                 onClick={handlePublishForm}
                 disabled={isSaving || isPublishing}
-                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-xs font-semibold shadow-2xs active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-xs font-semibold shadow-2xs active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
               >
                 {eventStatus === "published" && currentEvent ? (
                   <Check className="w-3.5 h-3.5" />
@@ -1621,7 +1621,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
 
       {/* Unsaved Local Draft Restore Banner */}
       {pendingLocalDraft && (
-        <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-[#5DD62C]/10 border border-emerald-200 dark:border-[#5DD62C]/30 text-xs sm:text-[13px] text-slate-800 dark:text-[#E5E5E5] flex flex-wrap items-center justify-between gap-2">
+        <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-accent/10 border border-emerald-200 dark:border-accent/30 text-xs sm:text-[13px] text-slate-800 dark:text-[#E5E5E5] flex flex-wrap items-center justify-between gap-2">
           <span>
             Unsaved CCE Forms draft found from <strong>{pendingLocalDraft.savedAt}</strong>. Restore your previous work?
           </span>
@@ -1636,7 +1636,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             <button
               type="button"
               onClick={handleRestoreLocalDraft}
-              className="px-3 h-8 rounded-lg bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] text-xs font-semibold cursor-pointer"
+              className="px-3 h-8 rounded-lg bg-accent dark:bg-accent text-white dark:text-white text-xs font-semibold cursor-pointer"
             >
               Restore Draft
             </button>
@@ -1816,7 +1816,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               <button
                 type="submit"
                 disabled={savingTemplate}
-                className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white cursor-pointer disabled:opacity-50"
               >
                 {savingTemplate ? "Saving..." : "Save Template"}
               </button>
@@ -1831,14 +1831,14 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
       {viewMode === "preview" ? (
         <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-blue-600 dark:text-[#5DD62C]">
+            <span className="text-xs font-semibold text-blue-600 dark:text-accent">
               CCE Forms Preview — Event info, poster, conditional branching, content blocks &amp; theme active
             </span>
             <div className="inline-flex rounded-lg bg-slate-100 dark:bg-[#202020] p-1 border border-slate-200 dark:border-[#2d2d2d]">
               <button
                 type="button"
                 onClick={() => setPreviewDevice("desktop")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded cursor-pointer transition-colors ${previewDevice === "desktop" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded cursor-pointer transition-colors ${previewDevice === "desktop" ? "bg-blue-600 dark:bg-accent text-white dark:text-white" : "text-slate-600 dark:text-[#A3A3A3]"
                   }`}
               >
                 <Monitor className="w-3.5 h-3.5" />
@@ -1847,7 +1847,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewDevice("mobile")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded cursor-pointer transition-colors ${previewDevice === "mobile" ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black" : "text-slate-600 dark:text-[#A3A3A3]"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded cursor-pointer transition-colors ${previewDevice === "mobile" ? "bg-blue-600 dark:bg-accent text-white dark:text-white" : "text-slate-600 dark:text-[#A3A3A3]"
                   }`}
               >
                 <Smartphone className="w-3.5 h-3.5" />
@@ -1889,7 +1889,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
             <div className="rounded-2xl border border-slate-200 dark:border-[#2d2d2d] bg-white dark:bg-[#181818] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-[#337418] dark:text-[#5DD62C] shrink-0" />
+                  <SlidersHorizontal className="w-4 h-4 text-accent dark:text-accent shrink-0" />
                   <h3 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8] truncate">
                     Final Event Configuration
                   </h3>
@@ -1982,7 +1982,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   type="button"
                   onClick={handlePublishForm}
                   disabled={isSaving || isPublishing}
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-sm font-semibold shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-sm font-semibold shadow-2xs transition-all cursor-pointer disabled:opacity-50"
                 >
                   {eventStatus === "published" && currentEvent ? (
                     <Check className="w-4 h-4" />
@@ -2062,7 +2062,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                       updateMeta({ title: val });
                       setFormSettings((s) => ({ ...s, form_title: val }));
                     }}
-                    className={`w-full font-bold text-slate-900 dark:text-[#F8F8F8] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-hidden pb-1.5 ${theme.content_alignment === "center" ? "text-center" : ""
+                    className={`w-full font-bold text-slate-900 dark:text-[#F8F8F8] bg-transparent border-b border-slate-200/70 dark:border-[#2a2a2a] hover:border-slate-300 focus:border-accent dark:focus:border-accent focus:outline-hidden pb-1.5 ${theme.content_alignment === "center" ? "text-center" : ""
                       } ${theme.heading_font_size === "xl"
                         ? "text-2xl sm:text-3xl"
                         : theme.heading_font_size === "sm"
@@ -2077,7 +2077,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                     value={meta.subtitle}
                     placeholder="Optional form subtitle..."
                     onChange={(e) => updateMeta({ subtitle: e.target.value })}
-                    className={`w-full text-sm font-medium text-[#337418] dark:text-[#5DD62C] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-hidden pb-0.5 ${theme.content_alignment === "center" ? "text-center" : ""
+                    className={`w-full text-sm font-medium text-accent dark:text-accent bg-transparent border-b border-transparent hover:border-slate-200 focus:border-accent dark:focus:border-accent focus:outline-hidden pb-0.5 ${theme.content_alignment === "center" ? "text-center" : ""
                       }`}
                   />
                 </div>
@@ -2088,7 +2088,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   placeholder="Form description shown to students at the top of the form..."
                   onChange={(e) => updateMeta({ shortDescription: e.target.value })}
                   maxLength={220}
-                  className={`w-full text-sm text-slate-600 dark:text-[#A3A3A3] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-hidden resize-none ${theme.content_alignment === "center" ? "text-center" : ""
+                  className={`w-full text-sm text-slate-600 dark:text-[#A3A3A3] bg-transparent border-b border-transparent hover:border-slate-200 focus:border-accent dark:focus:border-accent focus:outline-hidden resize-none ${theme.content_alignment === "center" ? "text-center" : ""
                     }`}
                 />
               </div>
@@ -2154,7 +2154,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                           <button
                             type="button"
                             onClick={() => handleDuplicateSection(sec.id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-[#5DD62C] hover:bg-slate-100 dark:hover:bg-[#252525] cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-accent hover:bg-slate-100 dark:hover:bg-[#252525] cursor-pointer"
                             title="Duplicate Section"
                             aria-label="Duplicate Section"
                           >
@@ -2424,7 +2424,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                     <button
                       type="button"
                       onClick={() => setEditorStage("settings")}
-                      className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-sm font-semibold shadow-2xs transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-sm font-semibold shadow-2xs transition-all cursor-pointer"
                     >
                       <span>Continue to Event Settings</span>
                       <ArrowRight className="w-4 h-4" />
@@ -2443,7 +2443,7 @@ export const EventFormBuilder: React.FC<EventFormBuilderProps> = ({
                   onClick={tool.action}
                   title={tool.label}
                   aria-label={tool.label}
-                  className="group/tb relative w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-[#262626] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-[#5DD62C] transition-colors cursor-pointer"
+                  className="group/tb relative w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-[#262626] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-accent transition-colors cursor-pointer"
                 >
                   {tool.icon}
                   <span className="pointer-events-none opacity-0 group-hover/tb:opacity-100 transition-opacity absolute right-11 whitespace-nowrap px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-[#2a2a2a] border border-slate-700/50 text-white text-[11px] font-semibold shadow-lg">

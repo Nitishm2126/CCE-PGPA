@@ -94,7 +94,7 @@ export const MentorBottomNav: React.FC<MentorBottomNavProps> = ({
               <div
                 className={`flex h-5 w-5 items-center justify-center transition-colors relative ${
                   isActive
-                    ? "text-[#337418] dark:text-[#5DD62C]"
+                    ? "text-accent dark:text-accent"
                     : "text-slate-400 hover:text-slate-600 dark:text-[#808080] dark:hover:text-[#D8D8D8]"
                 }`}
               >
@@ -111,7 +111,7 @@ export const MentorBottomNav: React.FC<MentorBottomNavProps> = ({
                 <span
                   className={`text-[11px] leading-none tracking-tight truncate max-w-full text-center ${
                     isActive
-                      ? "font-bold text-[#337418] dark:text-[#5DD62C]"
+                      ? "font-bold text-accent dark:text-accent"
                       : "font-medium text-slate-500 dark:text-[#A3A3A3]"
                   }`}
                 >
@@ -122,7 +122,7 @@ export const MentorBottomNav: React.FC<MentorBottomNavProps> = ({
               {/* Active Indicator Dot */}
               <div className="h-1 flex items-center justify-center mt-0.5">
                 {isActive ? (
-                  <span className="h-1 w-4 rounded-full bg-[#337418] dark:bg-[#5DD62C] animate-apple-fade" />
+                  <span className="h-1 w-4 rounded-full bg-accent dark:bg-accent animate-apple-fade" />
                 ) : (
                   <span className="h-1 w-1" />
                 )}

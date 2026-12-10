@@ -137,7 +137,7 @@ export const RecentActivitySection: React.FC<RecentActivitySectionProps> = ({
               value={selectedSemester}
               onChange={(e) => setSelectedSemester(e.target.value)}
               aria-label="Filter activities by semester"
-              className="h-10 text-xs sm:text-[13px] px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] outline-hidden focus:ring-2 focus:ring-[#FFB347] dark:focus:ring-[#5DD62C] font-medium flex-1 sm:flex-initial"
+              className="h-10 text-xs sm:text-[13px] px-3 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] outline-hidden focus:ring-2 focus:ring-accent dark:focus:ring-accent font-medium flex-1 sm:flex-initial"
             >
               <option value="all">All Semesters</option>
               <option value="1">Semester 1</option>

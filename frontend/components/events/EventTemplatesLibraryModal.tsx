@@ -83,7 +83,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 dark:border-[#262626] flex items-center justify-between">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-accent shrink-0 mt-0.5">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
@@ -120,7 +120,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1 rounded-xl text-xs font-semibold capitalize cursor-pointer transition-all ${
                   selectedCategory === cat
-                    ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black shadow-2xs"
+                    ? "bg-blue-600 dark:bg-accent text-white dark:text-white shadow-2xs"
                     : "bg-white dark:bg-[#262626] text-slate-600 dark:text-slate-300 hover:text-slate-900"
                 }`}
               >
@@ -169,7 +169,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                 return (
                   <div
                     key={tpl.id}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#202020] hover:border-blue-400 dark:hover:border-[#5DD62C] transition-all flex flex-col justify-between shadow-2xs space-y-3"
+                    className="p-5 rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#202020] hover:border-blue-400 dark:hover:border-accent transition-all flex flex-col justify-between shadow-2xs space-y-3"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
@@ -262,7 +262,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                           onSelectTemplate(tpl);
                           onClose();
                         }}
-                        className="px-4 py-1.5 rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black text-xs font-semibold cursor-pointer shadow-2xs active:scale-95 transition-all"
+                        className="px-4 py-1.5 rounded-xl bg-blue-600 dark:bg-accent hover:bg-blue-700 dark:hover:bg-accent-hover text-white dark:text-white text-xs font-semibold cursor-pointer shadow-2xs active:scale-95 transition-all"
                       >
                         Use Template →
                       </button>
@@ -281,7 +281,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
           <div className="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl border border-slate-200 dark:border-[#333] bg-white dark:bg-[#181818] shadow-2xl overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-accent">
                   Template Blueprint Preview
                 </span>
                 <h3 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
@@ -316,7 +316,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                       className="p-3 rounded-xl border border-slate-200 dark:border-[#282828] bg-white dark:bg-[#1f1f1f] space-y-1"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="h-5 w-5 rounded-full bg-blue-100 dark:bg-[#5DD62C]/20 text-blue-700 dark:text-[#5DD62C] font-mono text-[10px] font-bold flex items-center justify-center">
+                        <span className="h-5 w-5 rounded-full bg-blue-100 dark:bg-accent/20 text-blue-700 dark:text-accent font-mono text-[10px] font-bold flex items-center justify-center">
                           {idx + 1}
                         </span>
                         <h4 className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5]">
@@ -344,7 +344,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                       key={f.field_key}
                       className="p-2.5 rounded-xl border border-slate-100 dark:border-[#262626] bg-slate-50/50 dark:bg-[#202020]/60 space-y-0.5"
                     >
-                      <span className="text-[10px] font-mono text-blue-600 dark:text-[#5DD62C] uppercase font-bold">
+                      <span className="text-[10px] font-mono text-blue-600 dark:text-accent uppercase font-bold">
                         {f.field_type} {f.required && "• Required"}
                       </span>
                       <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
@@ -373,7 +373,7 @@ export const EventTemplatesLibraryModal: React.FC<EventTemplatesLibraryModalProp
                   onSelectTemplate(t);
                   onClose();
                 }}
-                className="px-5 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black cursor-pointer shadow-2xs"
+                className="px-5 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white cursor-pointer shadow-2xs"
               >
                 Apply this Template →
               </button>

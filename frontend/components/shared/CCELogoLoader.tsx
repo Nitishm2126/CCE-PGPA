@@ -26,10 +26,10 @@ export const CCELogoLoader: React.FC<CCELogoLoaderProps> = ({
           {/* Circular Logo Presentation - Strictly NO white square/card */}
           <div className="relative flex items-center justify-center h-24 w-24 sm:h-28 sm:w-28">
             {/* Ambient Amber Glow */}
-            <div className="absolute inset-1 rounded-full bg-[#FFB347]/15 dark:bg-[#FFB347]/10 blur-xl pointer-events-none" />
+            <div className="absolute inset-1 rounded-full bg-accent/15 dark:bg-accent/10 blur-xl pointer-events-none" />
 
             {/* Smooth Subtle Circular Ring */}
-            <div className="absolute inset-0 rounded-full border-2 border-[#FFB347]/20 border-t-[#FFB347] animate-spin [animation-duration:2.5s] motion-reduce:animate-none pointer-events-none" />
+            <div className="absolute inset-0 rounded-full border-2 border-accent/20 border-t-accent animate-spin [animation-duration:2.5s] motion-reduce:animate-none pointer-events-none" />
 
             {/* Original Clean Logo */}
             <div className="relative flex items-center justify-center h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-transparent overflow-hidden">
@@ -43,11 +43,11 @@ export const CCELogoLoader: React.FC<CCELogoLoaderProps> = ({
 
           {/* Animated Equalizer Bars directly BELOW the logo */}
           <div className="flex items-end justify-center gap-1.5 h-6 mt-4 mb-3 select-none" aria-label="Loading animation" role="presentation">
-            <span className="w-1.5 h-6 rounded-full bg-[#FFB347] shadow-[0_0_8px_rgba(255,179,71,0.4)] animate-equalizer-1" />
-            <span className="w-1.5 h-6 rounded-full bg-[#FFB347] shadow-[0_0_8px_rgba(255,179,71,0.4)] animate-equalizer-2" />
-            <span className="w-1.5 h-6 rounded-full bg-[#FFB347] shadow-[0_0_8px_rgba(255,179,71,0.4)] animate-equalizer-3" />
-            <span className="w-1.5 h-6 rounded-full bg-[#FFB347] shadow-[0_0_8px_rgba(255,179,71,0.4)] animate-equalizer-4" />
-            <span className="w-1.5 h-6 rounded-full bg-[#FFB347] shadow-[0_0_8px_rgba(255,179,71,0.4)] animate-equalizer-5" />
+            <span className="w-1.5 h-6 rounded-full bg-accent animate-equalizer-1" />
+            <span className="w-1.5 h-6 rounded-full bg-accent animate-equalizer-2" />
+            <span className="w-1.5 h-6 rounded-full bg-accent animate-equalizer-3" />
+            <span className="w-1.5 h-6 rounded-full bg-accent animate-equalizer-4" />
+            <span className="w-1.5 h-6 rounded-full bg-accent animate-equalizer-5" />
           </div>
 
           {/* Institutional Label */}
@@ -60,7 +60,7 @@ export const CCELogoLoader: React.FC<CCELogoLoaderProps> = ({
                 {submessage}
               </p>
             )}
-            <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#FFB347]">
+            <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-accent">
               <span>Department of Computer and Communication Engineering</span>
             </div>
           </div>
@@ -89,8 +89,8 @@ export const CCELogoLoader: React.FC<CCELogoLoaderProps> = ({
       aria-live="polite"
     >
       <div className={`relative flex items-center justify-center rounded-full ${dimensionMap[size]}`}>
-        {/* Subtle Rotating Amber Ring */}
-        <div className="absolute inset-0 rounded-full border border-[#FFB347]/25 border-t-[#FFB347] animate-spin [animation-duration:2.5s] motion-reduce:animate-none pointer-events-none" />
+        {/* Subtle Rotating Ring */}
+        <div className="absolute inset-0 rounded-full border border-accent/25 border-t-accent animate-spin [animation-duration:2.5s] motion-reduce:animate-none pointer-events-none" />
 
         {/* Official Website Logo */}
         <img
@@ -102,11 +102,11 @@ export const CCELogoLoader: React.FC<CCELogoLoaderProps> = ({
 
       {/* Inline Equalizer Bars directly below logo */}
       <div className="flex items-end justify-center gap-1 h-4 mt-2.5 mb-1.5 select-none" aria-hidden="true">
-        <span className="w-1 h-4 rounded-full bg-[#FFB347] animate-equalizer-1" />
-        <span className="w-1 h-4 rounded-full bg-[#FFB347] animate-equalizer-2" />
-        <span className="w-1 h-4 rounded-full bg-[#FFB347] animate-equalizer-3" />
-        <span className="w-1 h-4 rounded-full bg-[#FFB347] animate-equalizer-4" />
-        <span className="w-1 h-4 rounded-full bg-[#FFB347] animate-equalizer-5" />
+        <span className="w-1 h-4 rounded-full bg-accent animate-equalizer-1" />
+        <span className="w-1 h-4 rounded-full bg-accent animate-equalizer-2" />
+        <span className="w-1 h-4 rounded-full bg-accent animate-equalizer-3" />
+        <span className="w-1 h-4 rounded-full bg-accent animate-equalizer-4" />
+        <span className="w-1 h-4 rounded-full bg-accent animate-equalizer-5" />
       </div>
 
       {message && (

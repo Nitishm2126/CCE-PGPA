@@ -410,7 +410,7 @@ export default function MentorDashboardPage() {
               aria-label="Refresh submissions"
             >
               <svg
-                className={`${HEADER_ICON_SVG_CLASS} ${isLoadingData ? "animate-spin text-[#FFB347] dark:text-[#5DD62C]" : ""}`}
+                className={`${HEADER_ICON_SVG_CLASS} ${isLoadingData ? "animate-spin text-accent dark:text-accent" : ""}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -438,7 +438,7 @@ export default function MentorDashboardPage() {
             <button
               type="button"
               onClick={() => setIsMobileActionsOpen(true)}
-              className={`${HEADER_ICON_BTN_CLASS} rounded-full font-bold text-[11px] min-[375px]:text-xs text-slate-700 dark:text-[#5DD62C]`}
+              className={`${HEADER_ICON_BTN_CLASS} rounded-full font-bold text-[11px] min-[375px]:text-xs text-slate-700 dark:text-accent`}
               aria-label="Open mentor menu"
               title="Open menu & actions"
             >
@@ -476,9 +476,9 @@ export default function MentorDashboardPage() {
                 setIsManualPointsModalOpen(true);
               }}
               id="btn-mentor-manual-points"
-              className="rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-700 dark:text-[#5DD62C] hover:bg-slate-50 dark:hover:bg-[#282828] px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
+              className="rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-700 dark:text-accent hover:bg-slate-50 dark:hover:bg-[#282828] px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
             >
-              <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
               <span>Manual Points</span>
@@ -490,7 +490,7 @@ export default function MentorDashboardPage() {
                 setIsExportModalOpen(true);
               }}
               id="btn-mentor-export-data"
-              className="rounded-lg bg-[#337418] hover:bg-[#2a6113] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
+              className="rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -531,8 +531,8 @@ export default function MentorDashboardPage() {
         <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-[#5DD62C]/15 px-3 py-0.5 text-xs font-medium text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200/70 dark:border-[#5DD62C]/30 mb-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#337418] dark:bg-[#5DD62C]" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-accent/15 px-3 py-0.5 text-xs font-medium text-[#2a6113] dark:text-accent border border-emerald-200/70 dark:border-accent/30 mb-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent dark:bg-accent" />
                 {user?.role === "hod" ? `HOD Mentee View • ${students.length} Mentees` : "Faculty Mentor"}
               </div>
               <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8] truncate">
@@ -568,7 +568,7 @@ export default function MentorDashboardPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3.5 text-center sm:min-w-[125px]">
-                <p className="text-xs font-medium text-[#337418] dark:text-[#5DD62C]">
+                <p className="text-xs font-medium text-accent dark:text-accent">
                   Submissions
                 </p>
                 <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">
@@ -586,7 +586,7 @@ export default function MentorDashboardPage() {
               onClick={() => setActiveTab("submissions")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F]"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -597,7 +597,7 @@ export default function MentorDashboardPage() {
               onClick={() => setActiveTab("roster")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "roster"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F]"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -608,7 +608,7 @@ export default function MentorDashboardPage() {
               onClick={() => setActiveTab("messages")}
               className={`shrink-0 relative rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "messages"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F]"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -650,7 +650,7 @@ export default function MentorDashboardPage() {
                   placeholder="Search student, reg no, or activity..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] px-3.5 pl-9 text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:bg-white dark:focus:bg-[#202020] focus:border-[#FFB347] dark:focus:border-[#5DD62C]"
+                  className="w-full h-10 rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] px-3.5 pl-9 text-sm sm:text-xs text-slate-900 dark:text-[#F8F8F8] placeholder:text-slate-400 dark:placeholder-[#808080] focus:bg-white dark:focus:bg-[#202020] focus:border-accent dark:focus:border-accent"
                 />
                 <svg
                   className="absolute left-3 top-3 h-4 w-4 text-slate-400 dark:text-[#808080]"
@@ -754,7 +754,7 @@ export default function MentorDashboardPage() {
                             <p className="font-semibold text-slate-900 dark:text-[#F8F8F8] text-sm leading-snug truncate">
                               {sub.student_name || "Assigned Student"}
                             </p>
-                            <p className="font-mono text-xs font-medium text-[#337418] dark:text-[#5DD62C] mt-0.5">
+                            <p className="font-mono text-xs font-medium text-accent dark:text-accent mt-0.5">
                               {sub.student_register_number || "—"}
                             </p>
                           </div>
@@ -799,7 +799,7 @@ export default function MentorDashboardPage() {
                                 type="button"
                                 onClick={() => handleViewEvidence(sub.files[0].id)}
                                 disabled={isOpeningFile === sub.files[0].id}
-                                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-emerald-200 dark:border-[#337418] bg-emerald-50/70 dark:bg-[#337418]/20 text-xs font-medium text-[#2a6113] dark:text-[#5DD62C] active:scale-95 transition-all cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-emerald-200 dark:border-accent bg-emerald-50/70 dark:bg-accent/20 text-xs font-medium text-[#2a6113] dark:text-accent active:scale-95 transition-all cursor-pointer"
                               >
                                 {isOpeningFile === sub.files[0].id ? (
                                   <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -826,7 +826,7 @@ export default function MentorDashboardPage() {
                               }}
                               className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-xs font-medium text-slate-700 dark:text-[#E5E5E5] active:scale-95 transition-all cursor-pointer"
                             >
-                              <svg className="h-3.5 w-3.5 text-[#337418] dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                              <svg className="h-3.5 w-3.5 text-accent dark:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.974-.974 5.96 5.96 0 01.996-3.036A7.48 7.48 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                               </svg>
                               <span>Remarks</span>
@@ -841,7 +841,7 @@ export default function MentorDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenSubmission(sub)}
-                            className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] font-semibold text-xs active:scale-95 transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground font-semibold text-xs active:scale-95 transition-all cursor-pointer shadow-2xs"
                           >
                             <span>{((sub.status as string) === "approved" || (sub.status as string) === "verified") ? "Inspect" : "Verify"}</span>
                             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -882,7 +882,7 @@ export default function MentorDashboardPage() {
                         >
                           {/* Student Details */}
                           <td className="py-3 px-4">
-                            <p className="font-bold text-slate-900 dark:text-[#F5F5F5] group-hover:text-blue-600 dark:group-hover:text-[#5DD62C] transition-colors">
+                            <p className="font-bold text-slate-900 dark:text-[#F5F5F5] group-hover:text-blue-600 dark:group-hover:text-accent transition-colors">
                               {sub.student_name || "Assigned Student"}
                             </p>
                             <p className="font-mono text-[11px] text-slate-500 dark:text-[#A3A3A3]">
@@ -936,7 +936,7 @@ export default function MentorDashboardPage() {
                                 type="button"
                                 onClick={() => handleViewEvidence(sub.files[0].id)}
                                 disabled={isOpeningFile === sub.files[0].id}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 dark:border-[#337418] bg-blue-50/70 dark:bg-[#337418]/25 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:text-[#5DD62C] hover:bg-blue-100 dark:hover:bg-[#337418]/40 transition-colors cursor-pointer disabled:opacity-50"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 dark:border-accent bg-blue-50/70 dark:bg-accent/25 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:text-accent hover:bg-blue-100 dark:hover:bg-accent/40 transition-colors cursor-pointer disabled:opacity-50"
                               >
                                 {isOpeningFile === sub.files[0].id ? (
                                   <span className="h-3 w-3 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
@@ -966,10 +966,10 @@ export default function MentorDashboardPage() {
                                 });
                                 setIsMessageDrawerOpen(true);
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-blue-600 dark:hover:text-[#5DD62C] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-[#F5F5F5] hover:bg-slate-50 dark:hover:bg-[#222222] hover:text-blue-600 dark:hover:text-accent transition-colors cursor-pointer"
                               title="Send remarks, congratulations, or view message history"
                             >
-                              <svg className="h-3.5 w-3.5 text-blue-600 dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                              <svg className="h-3.5 w-3.5 text-blue-600 dark:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.974-.974 5.96 5.96 0 01.996-3.036A7.48 7.48 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                               </svg>
                               <span>Remarks</span>
@@ -1017,7 +1017,7 @@ export default function MentorDashboardPage() {
                   Authoritative student assignments in Cloudflare D1 for CCE II Year Section A
                 </p>
               </div>
-              <span className="rounded-full bg-blue-50 dark:bg-[#337418]/25 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418]">
+              <span className="rounded-full bg-blue-50 dark:bg-accent/25 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-accent border border-blue-200 dark:border-accent">
                 Department Isolated: CCE
               </span>
             </div>
@@ -1064,7 +1064,7 @@ export default function MentorDashboardPage() {
                             <p className="font-bold text-slate-900 dark:text-[#F5F5F5] text-sm leading-snug truncate">
                               {st.full_name}
                             </p>
-                            <p className="font-mono text-xs font-semibold text-amber-600 dark:text-[#FFB347] mt-0.5">
+                            <p className="font-mono text-xs font-semibold text-amber-600 dark:text-accent mt-0.5">
                               {st.register_number || "—"}
                             </p>
                           </div>
@@ -1104,7 +1104,7 @@ export default function MentorDashboardPage() {
                         {/* Total Points & Overall Grade Bar */}
                         <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60 dark:border-[#292929]">
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-[#FFB347] border border-amber-200/60 dark:border-amber-900/60">
+                            <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-accent border border-amber-200/60 dark:border-amber-900/60">
                               {(st as any).total_points ?? 0} pts
                             </span>
                             <span className="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#202020] px-2 py-0.5 text-xs font-bold text-slate-800 dark:text-[#F5F5F5]">
@@ -1118,7 +1118,7 @@ export default function MentorDashboardPage() {
                                 setManualPointsStudent(st);
                                 setIsManualPointsModalOpen(true);
                               }}
-                              className="p-1.5 rounded-lg border border-slate-200 dark:border-[#292929] text-amber-600 dark:text-[#FFB347] hover:bg-slate-50 dark:hover:bg-[#222222] transition-colors"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-[#292929] text-amber-600 dark:text-accent hover:bg-slate-50 dark:hover:bg-[#222222] transition-colors"
                               title="Award manual points"
                             >
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -1131,7 +1131,7 @@ export default function MentorDashboardPage() {
                                 setSelectedMenteeId(st.student_id);
                                 setActiveTab("submissions");
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-[#FFB347] hover:bg-[#FFA21A] text-slate-950 font-bold text-xs transition-colors"
+                              className="px-2.5 py-1 rounded-lg bg-accent hover:bg-accent-hover text-slate-950 font-bold text-xs transition-colors"
                             >
                               Inspect &rarr;
                             </button>
@@ -1178,7 +1178,7 @@ export default function MentorDashboardPage() {
                             <td className="py-3 px-3 font-mono text-slate-400">{idx + 1}</td>
                             <td className="py-3 px-3">
                               <p className="font-bold text-slate-900 dark:text-[#F5F5F5] leading-snug">{st.full_name}</p>
-                              <p className="font-mono text-[11px] font-semibold text-amber-600 dark:text-[#FFB347]">
+                              <p className="font-mono text-[11px] font-semibold text-amber-600 dark:text-accent">
                                 {st.register_number || "—"} &bull; Sec {st.section || "A"}
                               </p>
                               <p className="text-[10px] text-slate-400 truncate max-w-[160px]">{st.email}</p>
@@ -1189,7 +1189,7 @@ export default function MentorDashboardPage() {
                             <td className="py-3 px-3 font-semibold text-slate-700 dark:text-[#E0E0E0]">{courses}</td>
                             <td className="py-3 px-3 font-semibold text-slate-700 dark:text-[#E0E0E0]">{extra}</td>
                             <td className="py-3 px-3 text-center">
-                              <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-[#FFB347] border border-amber-200/60 dark:border-amber-900/60">
+                              <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-accent border border-amber-200/60 dark:border-amber-900/60">
                                 {(st as any).total_points ?? 0} pts
                               </span>
                             </td>
@@ -1206,7 +1206,7 @@ export default function MentorDashboardPage() {
                                     setManualPointsStudent(st);
                                     setIsManualPointsModalOpen(true);
                                   }}
-                                  className="rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-2 py-1 text-[11px] font-semibold text-amber-600 dark:text-[#FFB347] hover:bg-slate-50 dark:hover:bg-[#222222] transition-colors cursor-pointer"
+                                  className="rounded-lg border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] px-2 py-1 text-[11px] font-semibold text-amber-600 dark:text-accent hover:bg-slate-50 dark:hover:bg-[#222222] transition-colors cursor-pointer"
                                   title="Award manual points"
                                 >
                                   Points
@@ -1228,7 +1228,7 @@ export default function MentorDashboardPage() {
                                     setSelectedMenteeId(st.student_id);
                                     setActiveTab("submissions");
                                   }}
-                                  className="rounded-lg bg-[#FFB347] hover:bg-[#FFA21A] px-2.5 py-1 text-[11px] font-bold text-slate-950 transition-colors cursor-pointer"
+                                  className="rounded-lg bg-accent hover:bg-accent-hover px-2.5 py-1 text-[11px] font-bold text-slate-950 transition-colors cursor-pointer"
                                   title={`Inspect submissions for ${st.full_name} (${displayCount} total)`}
                                 >
                                   Inspect ({displayCount})
@@ -1272,7 +1272,7 @@ export default function MentorDashboardPage() {
               <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-[#292929]">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="rounded-md bg-blue-50 dark:bg-[#337418]/25 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418]">
+                    <span className="rounded-md bg-blue-50 dark:bg-accent/25 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:text-accent border border-blue-200 dark:border-accent">
                       {selectedSubmission.component_name || "PGPA Component"}
                     </span>
                     {(selectedSubmission.semester || selectedSubmission.semester_id || selectedSubmission.semester_name) && (
@@ -1311,7 +1311,7 @@ export default function MentorDashboardPage() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-xs font-semibold text-blue-700 dark:text-[#5DD62C]">
+                    <p className="font-mono text-xs font-semibold text-blue-700 dark:text-accent">
                       {selectedSubmission.student_register_number || "—"}
                     </p>
                     <p className="text-[11px] text-slate-400 dark:text-[#A3A3A3]">Department of CCE</p>
@@ -1447,7 +1447,7 @@ export default function MentorDashboardPage() {
                     <p className="font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A3A3A3] text-[11px] mb-1">
                       Student Remarks
                     </p>
-                    <div className="rounded-xl border border-blue-200/80 dark:border-[#337418]/60 p-3 bg-blue-50/40 dark:bg-[#337418]/20 text-slate-800 dark:text-[#F5F5F5] leading-relaxed font-medium text-xs">
+                    <div className="rounded-xl border border-blue-200/80 dark:border-accent/60 p-3 bg-blue-50/40 dark:bg-accent/20 text-slate-800 dark:text-[#F5F5F5] leading-relaxed font-medium text-xs">
                       {selectedSubmission.remarks}
                     </div>
                   </div>
@@ -1478,7 +1478,7 @@ export default function MentorDashboardPage() {
                           className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xs"
                         >
                           <div className="flex items-center gap-2.5 truncate">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-[#337418]/25 text-blue-600 dark:text-[#5DD62C] shrink-0">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-accent/25 text-blue-600 dark:text-accent shrink-0">
                               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                               </svg>
@@ -1553,7 +1553,7 @@ export default function MentorDashboardPage() {
                           onChange={(e) => setReviewRemarks(e.target.value)}
                           placeholder="e.g., Verified against official certificate or portal record."
                           disabled={isSubmittingReview}
-                          className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#111111] p-2.5 text-xs text-slate-900 dark:text-[#F5F5F5] placeholder-slate-400 dark:placeholder-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-[#FFB347]"
+                          className="w-full rounded-xl border border-slate-300 dark:border-[#292929] bg-white dark:bg-[#111111] p-2.5 text-xs text-slate-900 dark:text-[#F5F5F5] placeholder-slate-400 dark:placeholder-[#A3A3A3] focus:outline-none focus:ring-2 focus:ring-accent"
                         />
                       </div>
 

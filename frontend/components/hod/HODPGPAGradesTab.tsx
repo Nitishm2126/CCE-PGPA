@@ -807,7 +807,7 @@ export const HODPGPAGradesTab: React.FC<HODPGPAGradesTabProps> = ({
                             });
                             setIsManualPointsModalOpen(true);
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] font-semibold text-xs shadow-2xs transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground font-semibold text-xs shadow-2xs transition-colors cursor-pointer"
                         >
                           <span>+ Manage Manual Points</span>
                         </button>

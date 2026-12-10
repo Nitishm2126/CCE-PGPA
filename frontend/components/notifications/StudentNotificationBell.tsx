@@ -291,7 +291,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                 <button
                   type="button"
                   onClick={handleMarkAllAsRead}
-                  className="text-xs font-medium text-[#337418] dark:text-[#5DD62C] hover:underline cursor-pointer"
+                  className="text-xs font-medium text-accent dark:text-accent hover:underline cursor-pointer"
                 >
                   Mark all read
                 </button>
@@ -313,7 +313,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
               type="button"
               onClick={() => setFilter("all")}
               className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${filter === "all"
-                ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-semibold"
+                ? "bg-accent text-white dark:bg-accent dark:text-white font-semibold"
                 : "text-slate-600 dark:text-[#A3A3A3] hover:bg-slate-100 dark:hover:bg-[#242424]"
                 }`}
             >
@@ -323,7 +323,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
               type="button"
               onClick={() => setFilter("unread")}
               className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${filter === "unread"
-                ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-semibold"
+                ? "bg-accent text-white dark:bg-accent dark:text-white font-semibold"
                 : "text-slate-600 dark:text-[#A3A3A3] hover:bg-slate-100 dark:hover:bg-[#242424]"
                 }`}
             >
@@ -362,12 +362,12 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                       key={`req_${req.id}`}
                       onClick={() => handleMarkRequestRead(req)}
                       className={`p-4 space-y-2 transition-colors cursor-pointer ${isUnreadPending
-                        ? "bg-emerald-50/40 dark:bg-[#5DD62C]/5"
+                        ? "bg-emerald-50/40 dark:bg-accent/5"
                         : "hover:bg-slate-50 dark:hover:bg-[#202020]/40"
                         }`}
                     >
                       <div className="flex items-start gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#337418] dark:text-[#5DD62C] flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-accent/15 text-accent dark:text-accent flex items-center justify-center shrink-0 mt-0.5">
                           <ComponentIcon slug={req.component_slug} className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1 space-y-1.5">
@@ -376,7 +376,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                               {req.component_name}
                             </span>
                             {isSubmitted ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#5DD62C]">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-accent">
                                 <CheckCircle2 className="w-3 h-3" />
                                 Submitted
                               </span>
@@ -388,7 +388,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                             ) : (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
                                 {isUnreadPending && (
-                                  <span className="h-1.5 w-1.5 rounded-full bg-[#337418] dark:bg-[#5DD62C]" />
+                                  <span className="h-1.5 w-1.5 rounded-full bg-accent dark:bg-accent" />
                                 )}
                                 Pending
                               </span>
@@ -435,7 +435,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
 
                           <div className="pt-1 flex justify-end">
                             {isSubmitted ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-[#5DD62C] text-xs font-medium">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-accent text-xs font-medium">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 Submitted
                               </span>
@@ -445,7 +445,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                                 disabled={!req.can_submit}
                                 onClick={(e) => handleSubmitRequestNow(req, e)}
                                 className={`inline-flex items-center gap-1.5 px-3 h-8 rounded-lg text-xs font-semibold transition-colors ${req.can_submit
-                                  ? "bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] cursor-pointer"
+                                  ? "bg-accent hover:bg-accent-hover text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white cursor-pointer"
                                   : "bg-slate-200 dark:bg-[#262626] text-slate-500 dark:text-slate-400 cursor-not-allowed opacity-70"
                                   }`}
                               >
@@ -491,7 +491,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                             {notif.category?.replace("_", " ")}
                           </span>
                           {!notif.is_read && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#337418] dark:bg-[#5DD62C]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-accent dark:bg-accent" />
                           )}
                         </div>
 
@@ -552,7 +552,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                               e.stopPropagation();
                               setExpandedId(isExpanded ? null : notif.id);
                             }}
-                            className="text-[#337418] dark:text-[#5DD62C] font-medium hover:underline cursor-pointer"
+                            className="text-accent dark:text-accent font-medium hover:underline cursor-pointer"
                           >
                             {isExpanded ? "Show less" : "Read details"}
                           </button>
@@ -582,7 +582,7 @@ export const StudentNotificationBell: React.FC<StudentNotificationBellProps> = (
                             <button
                               type="button"
                               onClick={(e) => handleCtaClick(notif, e)}
-                              className="px-3 h-8 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] font-semibold text-xs shadow-2xs cursor-pointer"
+                              className="px-3 h-8 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground font-semibold text-xs shadow-2xs cursor-pointer"
                             >
                               {notif.cta_label}
                             </button>

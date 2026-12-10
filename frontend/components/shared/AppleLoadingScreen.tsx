@@ -79,10 +79,10 @@ export const AppleLoadingScreen: React.FC<AppleLoadingScreenProps> = ({
           {/* Circular Logo Presentation - Strictly NO white square/card */}
           <div className="relative flex items-center justify-center h-24 w-24 sm:h-28 sm:w-28">
             {/* Ambient subtle amber glow */}
-            <div className="absolute inset-1 rounded-full bg-[#FFB347]/15 dark:bg-[#FFB347]/10 blur-md pointer-events-none" />
+            <div className="absolute inset-1 rounded-full bg-accent/15 dark:bg-accent/10 blur-md pointer-events-none" />
 
             {/* Smooth subtle rotating circular ring */}
-            <div className="absolute inset-0 rounded-full border-2 border-[#FFB347]/20 border-t-[#FFB347] animate-spin [animation-duration:2.5s] motion-reduce:animate-none pointer-events-none" />
+            <div className="absolute inset-0 rounded-full border-2 border-accent/20 border-t-accent animate-spin [animation-duration:2.5s] motion-reduce:animate-none pointer-events-none" />
 
             {/* Original Logo inside clean circular presentation */}
             <div className="relative flex items-center justify-center h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-transparent overflow-hidden">
@@ -96,9 +96,9 @@ export const AppleLoadingScreen: React.FC<AppleLoadingScreenProps> = ({
 
           {/* Sequential Three-Dot Pulse Animation directly BELOW the logo */}
           <div className="flex items-center justify-center gap-2 h-6 mt-4 mb-3 select-none" aria-label="Loading animation" role="presentation">
-            <span className="w-2 h-2 rounded-full bg-[#FFB347] shadow-[0_0_6px_rgba(255,179,71,0.35)] animate-loading-dot-1" />
-            <span className="w-2 h-2 rounded-full bg-[#FFB347] shadow-[0_0_6px_rgba(255,179,71,0.35)] animate-loading-dot-2" />
-            <span className="w-2 h-2 rounded-full bg-[#FFB347] shadow-[0_0_6px_rgba(255,179,71,0.35)] animate-loading-dot-3" />
+            <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_6px_rgba(255,179,71,0.35)] animate-loading-dot-1" />
+            <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_6px_rgba(255,179,71,0.35)] animate-loading-dot-2" />
+            <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_6px_rgba(255,179,71,0.35)] animate-loading-dot-3" />
           </div>
         </div>
 

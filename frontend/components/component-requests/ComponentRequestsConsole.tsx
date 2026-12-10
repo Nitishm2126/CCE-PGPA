@@ -415,8 +415,8 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
     switch (status) {
       case "active":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-emerald-800/60">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-[#5DD62C]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-accent border border-emerald-200 dark:border-emerald-800/60">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-accent" />
             Active
           </span>
         );
@@ -460,7 +460,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
       <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="h-2 w-2 rounded-full bg-[#337418] dark:bg-[#5DD62C] shrink-0" />
+            <span className="h-2 w-2 rounded-full bg-accent dark:bg-accent shrink-0" />
             <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8]">
               Component Submission Requests
             </h2>
@@ -478,7 +478,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] font-semibold text-sm px-4 h-10 active:scale-[0.98] transition-all cursor-pointer shrink-0 w-full sm:w-auto"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent hover:bg-accent-hover text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white font-semibold text-sm px-4 h-10 active:scale-[0.98] transition-all cursor-pointer shrink-0 w-full sm:w-auto"
         >
           <Plus className="w-4 h-4 shrink-0" />
           <span>Create Submission Request</span>
@@ -503,7 +503,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
               onClick={() => setStatusFilter(tab.id)}
               className={`shrink-0 px-3.5 h-9 text-[13px] font-medium rounded-xl transition-colors cursor-pointer ${
                 statusFilter === tab.id
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-semibold shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white font-semibold shadow-2xs"
                   : "bg-slate-100 dark:bg-[#222222] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8]"
               }`}
             >
@@ -602,7 +602,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
       <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-10 text-center space-y-2">
-            <div className="h-7 w-7 rounded-full border-2 border-[#FFB347] dark:border-[#5DD62C] border-t-transparent animate-spin mx-auto" />
+            <div className="h-7 w-7 rounded-full border-2 border-accent dark:border-accent border-t-transparent animate-spin mx-auto" />
             <p className="text-xs text-slate-500 dark:text-[#A3A3A3]">
               Loading submission requests...
             </p>
@@ -633,7 +633,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFB347] text-[#1E2A33] dark:bg-[#5DD62C] dark:text-black font-bold text-xs px-4 py-2 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-accent text-[#1E2A33] dark:bg-accent dark:text-white font-bold text-xs px-4 py-2 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Submission Request</span>
@@ -675,7 +675,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-slate-200">
-                            <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-[#337418] dark:text-[#5DD62C] shrink-0">
+                            <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-accent dark:text-accent shrink-0">
                               <ComponentIcon slug={req.component_slug} className="w-3.5 h-3.5" />
                             </span>
                             <span>{req.component_name}</span>
@@ -696,7 +696,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                           ) : (
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                                <span className="text-[#337418] dark:text-[#5DD62C]">
+                                <span className="text-accent dark:text-accent">
                                   {req.submitted_count} / {req.total_recipients} Submitted
                                 </span>
                                 <span className="text-slate-500 dark:text-slate-400">
@@ -705,7 +705,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                               </div>
                               <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#292929] overflow-hidden">
                                 <div
-                                  className="h-full rounded-full bg-[#337418] dark:bg-[#5DD62C] transition-all"
+                                  className="h-full rounded-full bg-accent dark:bg-accent transition-all"
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>
@@ -741,7 +741,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                               <button
                                 type="button"
                                 onClick={() => setConfirmAction({ type: "publish", item: req })}
-                                className="px-2.5 h-8 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-xs font-semibold cursor-pointer transition-colors"
+                                className="px-2.5 h-8 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-xs font-semibold cursor-pointer transition-colors"
                               >
                                 Publish
                               </button>
@@ -802,7 +802,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                     {/* Priority Row 1: Component Icon, Title, Component & Semester, Status */}
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <span className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0 mt-0.5">
+                        <span className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-accent shrink-0 mt-0.5">
                           <ComponentIcon slug={req.component_slug} className="w-4 h-4" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -827,7 +827,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                         {req.status === "draft" ? (
                           <span className="text-slate-400 italic">Not published</span>
                         ) : (
-                          <span className="font-bold text-emerald-700 dark:text-[#5DD62C]">
+                          <span className="font-bold text-emerald-700 dark:text-accent">
                             {req.submitted_count}/{req.total_recipients} Submitted
                           </span>
                         )}
@@ -835,7 +835,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                       {req.status !== "draft" && (
                         <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-[#2d2d2d] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-emerald-500 dark:bg-[#5DD62C] transition-all"
+                            className="h-full rounded-full bg-emerald-500 dark:bg-accent transition-all"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -886,7 +886,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                           <button
                             type="button"
                             onClick={() => setConfirmAction({ type: "publish", item: req })}
-                            className="px-3 h-9 rounded-xl bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] text-[13px] font-semibold cursor-pointer"
+                            className="px-3 h-9 rounded-xl bg-accent dark:bg-accent text-white dark:text-white text-[13px] font-semibold cursor-pointer"
                           >
                             Publish
                           </button>
@@ -1066,7 +1066,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
               {/* Target Audience Banner */}
               <div className="p-3.5 rounded-xl border border-slate-200 dark:border-[#2d2d2d] bg-slate-50 dark:bg-[#141414] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#337418] dark:text-[#5DD62C] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-accent/15 text-accent dark:text-accent flex items-center justify-center shrink-0">
                     <Users className="w-4 h-4" />
                   </div>
                   <div>
@@ -1078,7 +1078,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                     </p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-[#222] border border-slate-200 dark:border-[#333] font-mono text-xs font-semibold text-slate-900 dark:text-[#5DD62C]">
+                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-[#222] border border-slate-200 dark:border-[#333] font-mono text-xs font-semibold text-slate-900 dark:text-accent">
                   {audienceSummary.recipient_count}
                 </span>
               </div>
@@ -1107,7 +1107,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                     type="button"
                     disabled={isSaving}
                     onClick={() => submitFormModal(true)}
-                    className="inline-flex items-center gap-1.5 px-4 h-9 rounded-xl bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-[13px] font-semibold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 h-9 rounded-xl bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-[13px] font-semibold cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{isSaving ? "Publishing..." : `Confirm & Notify ${audienceSummary.recipient_count} Students`}</span>
@@ -1139,7 +1139,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                     type="button"
                     disabled={isSaving}
                     onClick={() => submitFormModal(false)}
-                    className="px-5 h-10 rounded-xl bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] text-sm font-semibold cursor-pointer disabled:opacity-50"
+                    className="px-5 h-10 rounded-xl bg-accent hover:bg-accent-hover text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
                   >
                     {isSaving ? "Saving..." : "Save Changes"}
                   </button>
@@ -1152,7 +1152,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                         setShowPublishConfirm(true);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-5 h-10 rounded-xl bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] text-sm font-semibold shadow-2xs cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-5 h-10 rounded-xl bg-accent hover:bg-accent-hover text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white text-sm font-semibold shadow-2xs cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Publish &amp; Notify Students</span>
@@ -1230,9 +1230,9 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                 onClick={executeLifecycleConfirm}
                 className={`w-full sm:w-auto px-4 h-10 rounded-xl text-sm font-semibold cursor-pointer disabled:opacity-50 ${
                   confirmAction.type === "publish"
-                    ? "bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F]"
+                    ? "bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground"
                     : confirmAction.type === "archive"
-                    ? "bg-slate-800 hover:bg-slate-900 text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F]"
+                    ? "bg-slate-800 hover:bg-slate-900 text-white dark:bg-accent dark:text-white"
                     : "bg-rose-600 hover:bg-rose-700 text-white"
                 }`}
               >
@@ -1256,7 +1256,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
           aria-live="polite"
           className={`fixed bottom-20 md:bottom-6 right-4 z-[80] max-w-sm rounded-xl border px-4 py-3 shadow-xl flex items-center gap-2.5 text-sm font-medium transition-all ${
             toastNotification.type === "success"
-              ? "border-emerald-200 dark:border-[#337418] bg-white dark:bg-[#181818] text-emerald-800 dark:text-[#5DD62C]"
+              ? "border-emerald-200 dark:border-accent bg-white dark:bg-[#181818] text-emerald-800 dark:text-accent"
               : "border-rose-200 dark:border-rose-900 bg-white dark:bg-[#181818] text-rose-700 dark:text-rose-300"
           }`}
         >
@@ -1289,14 +1289,14 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
           >
             {loadingDetail || !detailRequest ? (
               <div className="p-12 text-center space-y-2">
-                <div className="h-7 w-7 rounded-full border-2 border-[#FFB347] dark:border-[#5DD62C] border-t-transparent animate-spin mx-auto" />
+                <div className="h-7 w-7 rounded-full border-2 border-accent dark:border-accent border-t-transparent animate-spin mx-auto" />
                 <p className="text-xs text-slate-500">Loading cohort progress...</p>
               </div>
             ) : (
               <>
                 <div className="px-5 py-4 border-b border-slate-100 dark:border-[#262626] flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-accent shrink-0">
                       <ComponentIcon slug={detailRequest.component_slug} className="w-4 h-4" />
                     </div>
                     <div>
@@ -1328,7 +1328,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                   <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-xs">
                     <div className="p-3 rounded-xl bg-white dark:bg-[#1e1e1e] border border-slate-200 dark:border-[#2a2a2a]">
                       <span className="text-xs text-slate-500 dark:text-[#A3A3A3] font-medium block">Submitted</span>
-                      <span className="text-base sm:text-lg font-semibold text-emerald-600 dark:text-[#5DD62C] mt-0.5 block">
+                      <span className="text-base sm:text-lg font-semibold text-emerald-600 dark:text-accent mt-0.5 block">
                         {detailRequest.submitted_count} / {detailRequest.total_recipients}
                       </span>
                     </div>
@@ -1357,7 +1357,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                         onClick={() => setDetailFilter(t)}
                         className={`px-3 h-8 rounded-lg text-xs font-medium capitalize cursor-pointer ${
                           detailFilter === t
-                            ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] font-semibold"
+                            ? "bg-accent text-white dark:bg-accent dark:text-white font-semibold"
                             : "bg-slate-100 dark:bg-[#222] text-slate-600 dark:text-slate-300"
                         }`}
                       >
@@ -1416,7 +1416,7 @@ export const ComponentRequestsConsole: React.FC<ComponentRequestsConsoleProps> =
                             </td>
                             <td className="py-2.5 text-right">
                               {rec.submission_status === "submitted" ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#5DD62C]">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-accent">
                                   <CheckCircle2 className="w-3 h-3" />
                                   Submitted
                                 </span>

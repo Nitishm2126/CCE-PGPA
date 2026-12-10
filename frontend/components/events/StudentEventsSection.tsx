@@ -201,7 +201,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
       <div className="rounded-2xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xs">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#337418] dark:bg-[#5DD62C] shrink-0" />
+            <span className="h-2 w-2 rounded-full bg-accent dark:bg-accent shrink-0" />
             <h2 className="pgpa-h2 text-slate-900 dark:text-[#F8F8F8] truncate">
               Events &amp; CCE Forms
             </h2>
@@ -261,7 +261,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
               className={`shrink-0 whitespace-nowrap px-3.5 h-8 text-xs font-semibold rounded-xl transition-all cursor-pointer ${activeTab === tab.id
-                ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                 : "bg-slate-50 dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8]"
                 }`}
             >
@@ -329,7 +329,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab("all")}
-                className="text-xs font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-blue-600 dark:text-accent hover:underline cursor-pointer"
               >
                 View All Events →
               </button>
@@ -374,7 +374,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                 <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-accent">
                         {evt.custom_category || evt.category}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -386,12 +386,12 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                     <div>
                       <h3
                         onClick={() => handleOpenEventDetails(evt)}
-                        className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] line-clamp-1 cursor-pointer hover:text-blue-600 dark:hover:text-[#5DD62C]"
+                        className="text-sm font-bold text-slate-900 dark:text-[#F5F5F5] line-clamp-1 cursor-pointer hover:text-blue-600 dark:hover:text-accent"
                       >
                         {evt.title}
                       </h3>
                       {evt.subtitle && (
-                        <p className="text-xs text-blue-600 dark:text-[#5DD62C] font-medium line-clamp-1">
+                        <p className="text-xs text-blue-600 dark:text-accent font-medium line-clamp-1">
                           {evt.subtitle}
                         </p>
                       )}
@@ -424,7 +424,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                             href={meetingLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 dark:text-[#5DD62C] hover:underline font-semibold"
+                            className="text-blue-600 dark:text-accent hover:underline font-semibold"
                           >
                             Join Link ↗
                           </a>
@@ -499,7 +499,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                             <button
                               type="button"
                               onClick={() => handleOpenRegistration(evt)}
-                              className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-[#5DD62C]/10 text-blue-600 dark:text-[#5DD62C] font-semibold text-xs cursor-pointer active:scale-95 transition-all"
+                              className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-accent/10 text-blue-600 dark:text-accent font-semibold text-xs cursor-pointer active:scale-95 transition-all"
                             >
                               Edit
                             </button>
@@ -518,7 +518,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => handleOpenRegistration(evt)}
-                          className="flex-1 rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black font-semibold text-xs py-2 shadow-2xs active:scale-95 transition-all cursor-pointer text-center"
+                          className="flex-1 rounded-xl bg-blue-600 dark:bg-accent hover:bg-blue-700 dark:hover:bg-accent-hover text-white dark:text-white font-semibold text-xs py-2 shadow-2xs active:scale-95 transition-all cursor-pointer text-center"
                         >
                           {evt.notification_cta_label || "Register / Fill Form"} →
                         </button>
@@ -552,7 +552,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
             <div className="px-5 py-4 border-b border-slate-100 dark:border-[#292929] flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-accent">
                     {viewingEventDetails.custom_category || viewingEventDetails.category}
                   </span>
                   <EventStatusBadge status={viewingEventDetails.effective_status || viewingEventDetails.status} size="sm" />
@@ -624,7 +624,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                       href={viewingEventDetails.online_meeting_url || viewingEventDetails.meeting_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline mt-0.5 inline-block break-all"
+                      className="font-semibold text-blue-600 dark:text-accent hover:underline mt-0.5 inline-block break-all"
                     >
                       Join Online Session ↗
                     </a>
@@ -684,7 +684,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                         href={resolveEventAssetUrl(att.url, authToken, true)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50 dark:bg-[#202020] hover:border-blue-500 font-semibold text-blue-600 dark:text-[#5DD62C]"
+                        className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-[#292929] bg-slate-50 dark:bg-[#202020] hover:border-blue-500 font-semibold text-blue-600 dark:text-accent"
                       >
                         <span>📎 {att.name}</span>
                         <span>Download ↗</span>
@@ -723,7 +723,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                     setViewingEventDetails(null);
                     handleOpenRegistration(target);
                   }}
-                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black cursor-pointer"
+                  className="px-5 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white cursor-pointer"
                 >
                   {viewingEventDetails.notification_cta_label || "Register / Fill Form"} →
                 </button>
@@ -740,7 +740,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
             {/* Modal Header */}
             <div className="px-5 py-4 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-accent">
                   CCE Forms • Event Registration
                 </span>
                 <h3 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
@@ -899,7 +899,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                                 key={idx}
                                 className="p-2 rounded-lg bg-slate-50 dark:bg-[#202020] text-xs space-y-1"
                               >
-                                <span className="text-[10px] font-bold text-blue-600 dark:text-[#5DD62C]">
+                                <span className="text-[10px] font-bold text-blue-600 dark:text-accent">
                                   #{idx + 1}
                                 </span>
                                 {Object.entries(item).map(([innerK, innerV]: [string, any]) => (
@@ -980,7 +980,7 @@ export const StudentEventsSection: React.FC<StudentEventsSectionProps> = ({
                                 href={previewUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-600 dark:text-[#5DD62C] font-semibold hover:underline"
+                                className="text-blue-600 dark:text-accent font-semibold hover:underline"
                               >
                                 View
                               </a>

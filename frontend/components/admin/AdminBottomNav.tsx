@@ -131,7 +131,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
               <div
                 className={`flex h-5 w-5 items-center justify-center transition-colors relative ${
                   isActive
-                    ? "text-[#337418] dark:text-[#5DD62C]"
+                    ? "text-accent dark:text-accent"
                     : "text-slate-400 hover:text-slate-600 dark:text-[#808080] dark:hover:text-[#D8D8D8]"
                 }`}
               >
@@ -143,7 +143,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
                 <span
                   className={`text-[11px] leading-none tracking-tight truncate max-w-full text-center ${
                     isActive
-                      ? "font-bold text-[#337418] dark:text-[#5DD62C]"
+                      ? "font-bold text-accent dark:text-accent"
                       : "font-medium text-slate-500 dark:text-[#A3A3A3]"
                   }`}
                 >
@@ -154,7 +154,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
               {/* Active Indicator Dot */}
               <div className="h-1 flex items-center justify-center mt-0.5">
                 {isActive ? (
-                  <span className="h-1 w-4 rounded-full bg-[#337418] dark:bg-[#5DD62C] animate-apple-fade" />
+                  <span className="h-1 w-4 rounded-full bg-accent dark:bg-accent animate-apple-fade" />
                 ) : (
                   <span className="h-1 w-1" />
                 )}
@@ -172,7 +172,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
         >
           <div
             className={`flex h-5 w-5 items-center justify-center transition-colors ${
-              isMenuSection ? "text-[#337418] dark:text-[#5DD62C]" : ""
+              isMenuSection ? "text-accent dark:text-accent" : ""
             }`}
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
@@ -183,7 +183,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
             <span
               className={`text-[11px] leading-none tracking-tight font-medium text-center ${
                 isMenuSection
-                  ? "font-bold text-[#337418] dark:text-[#5DD62C]"
+                  ? "font-bold text-accent dark:text-accent"
                   : "text-slate-500 dark:text-[#A3A3A3]"
               }`}
             >
@@ -192,7 +192,7 @@ export const AdminBottomNav: React.FC<AdminBottomNavProps> = ({
           </div>
           <div className="h-1 flex items-center justify-center mt-0.5">
             {isMenuSection ? (
-              <span className="h-1 w-4 rounded-full bg-[#337418] dark:bg-[#5DD62C] animate-apple-fade" />
+              <span className="h-1 w-4 rounded-full bg-accent dark:bg-accent animate-apple-fade" />
             ) : (
               <span className="h-1 w-1" />
             )}

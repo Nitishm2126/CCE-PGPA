@@ -154,7 +154,7 @@ export const StudentNotificationPopup: React.FC<StudentNotificationPopupProps> =
                 href={resolveEventAssetUrl(activePopup.attachment_url, getStoredToken(), true)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-blue-600 dark:text-[#5DD62C] font-semibold hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-blue-600 dark:text-accent font-semibold hover:underline"
               >
                 <span>📎</span> Download Official Attachment / Document
               </a>
@@ -175,7 +175,7 @@ export const StudentNotificationPopup: React.FC<StudentNotificationPopupProps> =
               <button
                 type="button"
                 onClick={handleCta}
-                className="px-5 py-2 rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
+                className="px-5 py-2 rounded-xl bg-blue-600 dark:bg-accent hover:bg-blue-700 dark:hover:bg-accent-hover text-white dark:text-white text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
               >
                 {activePopup.cta_label} →
               </button>

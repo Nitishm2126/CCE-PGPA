@@ -8,7 +8,7 @@ import { FineWorksBrand } from "@/components/shared/FineWorksBrand";
  * 320px, 360px, 375px, 390px, 414px, 430px and desktop viewports.
  */
 export const HEADER_ICON_BTN_CLASS =
-  "relative flex h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 min-[400px]:h-9 min-[400px]:w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-slate-50 dark:bg-[#202020] text-slate-700 dark:text-[#F8F8F8] hover:bg-slate-100 dark:hover:bg-[#282828] active:scale-95 transition-all cursor-pointer";
+  "relative flex h-8 w-8 min-[400px]:h-9 min-[400px]:w-9 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors cursor-pointer";
 
 export const HEADER_ICON_SVG_CLASS = "h-3.5 w-3.5 min-[360px]:h-4 min-[360px]:w-4 shrink-0";
 
@@ -38,7 +38,7 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({
   const hamburgerBreak = mobileBreakpoint === "lg" ? "lg:hidden" : "md:hidden";
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#141414]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-[#242424] transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-surface border-b border-border-subtle transition-colors">
       <div
         className={`mx-auto ${maxWidthClass} h-14 sm:h-16 px-2.5 min-[375px]:px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 min-[375px]:gap-2.5 sm:gap-4`}
       >

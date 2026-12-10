@@ -128,9 +128,9 @@ export default function ChangePasswordPage() {
   const roleConfig = ROLE_CONFIGS[user.role];
 
   return (
-    <div className="w-full min-h-screen flex flex-col bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] transition-colors">
+    <div className="w-full min-h-screen flex flex-col bg-surface-elevated text-text-primary transition-colors">
       {/* 1. FineWorks Header */}
-      <header className="w-full border-b border-slate-200/80 dark:border-[#242424] bg-white/90 dark:bg-[#141414]/90 backdrop-blur-md py-2.5 px-4 transition-colors sticky top-0 z-30">
+      <header className="w-full border-b border-border-subtle bg-surface py-2.5 px-4 transition-colors sticky top-0 z-30">
         <div className="mx-auto max-w-5xl min-h-11 flex items-center justify-between gap-3">
           <FineWorksBrand role={user.role} showDepartment size="md" />
           <div className="flex items-center gap-2 shrink-0">
@@ -141,12 +141,12 @@ export default function ChangePasswordPage() {
               id="change-password-header-signout"
               aria-label="Sign Out"
               title="Sign Out"
-              className="flex h-9 w-9 sm:h-9 sm:w-auto items-center justify-center sm:px-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 active:scale-95 transition-all cursor-pointer shrink-0"
+              className="flex h-9 w-9 sm:w-auto items-center justify-center sm:px-3 rounded-md border border-border bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors cursor-pointer shrink-0"
             >
-              <svg className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
               </svg>
-              <span className="hidden sm:inline ml-1.5 text-xs font-semibold">Sign Out</span>
+              <span className="hidden sm:inline ml-1.5 text-xs font-medium">Sign Out</span>
             </button>
           </div>
         </div>
@@ -155,11 +155,11 @@ export default function ChangePasswordPage() {
       {/* 2. Title Hierarchy */}
       <section className="text-center pt-7 pb-4 px-4">
         <div className="mx-auto max-w-xl space-y-1">
-          <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
+          <h1 className="pgpa-h1 text-text-primary">
             {isMandatoryChange ? "Mandatory Password Update" : "Change Password"}
           </h1>
-          <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3]">
-            Signed in as <strong className="font-semibold text-slate-800 dark:text-[#F8F8F8]">{user.full_name}</strong>
+          <p className="pgpa-label text-text-secondary">
+            Signed in as <strong className="font-semibold text-text-primary">{user.full_name}</strong>
           </p>
         </div>
       </section>
@@ -171,7 +171,7 @@ export default function ChangePasswordPage() {
           <div className="w-full flex items-center justify-between mb-3 text-xs sm:text-[13px]">
             <Link
               href={`/${user.role}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition py-1"
+              className="inline-flex items-center gap-1.5 font-medium text-text-secondary hover:text-accent transition-colors py-1"
             >
               <span>&larr;</span>
               <span>Back to {roleConfig.shortTitle} Dashboard</span>
@@ -179,7 +179,7 @@ export default function ChangePasswordPage() {
           </div>
         )}
 
-        <div className="w-full rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-7 shadow-xs animate-apple-slide-up transition-colors">
+        <div className="w-full rounded-lg border border-border-subtle bg-surface p-5 sm:p-7 transition-colors">
           {/* First Login Mandatory Banner */}
           {isMandatoryChange ? (
             <div className="mb-6 p-4 rounded-xl border border-amber-300 dark:border-amber-700/80 bg-amber-50/90 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 text-xs space-y-2">
@@ -263,7 +263,7 @@ export default function ChangePasswordPage() {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter current or temporary password"
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 pr-14 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-none focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C]"
+                  className="w-full min-h-[42px] rounded-md border border-border bg-surface px-3.5 pr-14 text-sm text-text-primary placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                 />
                 <button
                   type="button"
@@ -291,7 +291,7 @@ export default function ChangePasswordPage() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
                   required
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 pr-14 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-none focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C]"
+                  className="w-full min-h-[42px] rounded-md border border-border bg-surface px-3.5 pr-14 text-sm text-text-primary placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                 />
                 <button
                   type="button"
@@ -322,7 +322,7 @@ export default function ChangePasswordPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-type new password"
                   required
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 pr-14 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:border-[#337418] dark:focus:border-[#5DD62C] focus:outline-none focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C]"
+                  className="w-full min-h-[42px] rounded-md border border-border bg-surface px-3.5 pr-14 text-sm text-text-primary placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
                 />
                 <button
                   type="button"
@@ -340,7 +340,7 @@ export default function ChangePasswordPage() {
                 type="submit"
                 id="change-password-submit-btn"
                 disabled={isSubmitting || Boolean(successMessage)}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-sm font-semibold h-10 shadow-2xs transition disabled:opacity-50 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-sm font-medium min-h-[42px] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

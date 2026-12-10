@@ -588,7 +588,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     type="checkbox"
                     checked={!meta.allowMultipleResponses}
                     onChange={(e) => onChange({ allowMultipleResponses: !e.target.checked })}
-                    className="rounded text-[#337418]"
+                    className="rounded text-accent"
                   />
                   <span className="font-medium text-slate-800 dark:text-slate-200">Limit to 1 response per student</span>
                 </label>
@@ -597,7 +597,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     type="checkbox"
                     checked={meta.allowEditSubmission}
                     onChange={(e) => onChange({ allowEditSubmission: e.target.checked })}
-                    className="rounded text-[#337418]"
+                    className="rounded text-accent"
                   />
                   <span className="font-medium text-slate-800 dark:text-slate-200">Allow editing after submit</span>
                 </label>
@@ -606,7 +606,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     type="checkbox"
                     checked={meta.closeAfterDeadline}
                     onChange={(e) => onChange({ closeAfterDeadline: e.target.checked })}
-                    className="rounded text-[#337418]"
+                    className="rounded text-accent"
                   />
                   <span className="font-medium text-slate-800 dark:text-slate-200">Auto-close on registration deadline</span>
                 </label>
@@ -615,7 +615,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     type="checkbox"
                     checked={meta.isRegistrationEnabled}
                     onChange={(e) => onChange({ isRegistrationEnabled: e.target.checked })}
-                    className="rounded text-[#337418]"
+                    className="rounded text-accent"
                   />
                   <span className="font-medium text-slate-800 dark:text-slate-200">Registration active</span>
                 </label>
@@ -671,7 +671,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     accept="image/*"
                     onChange={handlePosterUpload}
                     disabled={uploadingPoster}
-                    className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-[#5DD62C] cursor-pointer"
+                    className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-accent cursor-pointer"
                   />
                   <input
                     type="url"
@@ -712,7 +712,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                 accept="image/*"
                 onChange={handleGalleryUpload}
                 disabled={uploadingPoster}
-                className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-[#5DD62C] cursor-pointer"
+                className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-accent cursor-pointer"
               />
               <div className="flex gap-2">
                 <input
@@ -730,7 +730,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                       setNewGalleryUrl("");
                     }
                   }}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white cursor-pointer"
                 >
                   + Add
                 </button>
@@ -802,7 +802,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                   accept=".pdf,.doc,.docx"
                   onChange={handleDocUpload}
                   disabled={uploadingDoc}
-                  className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-[#5DD62C] cursor-pointer"
+                  className="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 dark:file:bg-[#252525] dark:file:text-accent cursor-pointer"
                 />
                 {uploadingDoc && <span className="text-[11px] text-blue-500 mt-1 block">Uploading to Google Drive...</span>}
               </div>
@@ -869,7 +869,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
         {openPanels.audience && (
           <div className="px-5 pb-5 pt-3 border-t border-slate-100 dark:border-[#262626] space-y-3">
             {loadingAudience && (
-              <p className="text-[11px] font-semibold text-blue-600 dark:text-[#5DD62C] animate-pulse">
+              <p className="text-[11px] font-semibold text-blue-600 dark:text-accent animate-pulse">
                 Syncing live mentor mentee counts...
               </p>
             )}
@@ -881,7 +881,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     key={aud.id}
                     className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
                       isSelected
-                        ? "border-blue-500 dark:border-[#5DD62C] bg-blue-50/40 dark:bg-[#5DD62C]/10 ring-1 ring-blue-500/20"
+                        ? "border-blue-500 dark:border-accent bg-blue-50/40 dark:bg-accent/10 ring-1 ring-blue-500/20"
                         : "border-slate-200 dark:border-[#292929] bg-slate-50/40 dark:bg-[#141414] hover:border-slate-300"
                     }`}
                   >
@@ -902,7 +902,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-slate-900 dark:text-[#F5F5F5]">{aud.title}</p>
                         {aud.subtitle && (
-                          <p className="text-[11px] font-medium text-blue-600 dark:text-[#5DD62C] mt-0.5 truncate">
+                          <p className="text-[11px] font-medium text-blue-600 dark:text-accent mt-0.5 truncate">
                             {aud.subtitle}
                           </p>
                         )}
@@ -914,7 +914,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                     <span
                       className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         isSelected
-                          ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black"
+                          ? "bg-blue-600 dark:bg-accent text-white dark:text-white"
                           : "bg-slate-200/70 dark:bg-[#252525] text-slate-700 dark:text-slate-300"
                       }`}
                     >
@@ -951,7 +951,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
                     meta.notifyStudents
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-[#5DD62C]"
+                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-accent"
                       : "bg-slate-100 text-slate-500 dark:bg-[#252525] dark:text-slate-400"
                   }`}
                 >
@@ -978,7 +978,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                 }}
                 className="sr-only peer"
               />
-              <div className="w-10 h-5 bg-slate-200 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600 dark:peer-checked:bg-[#5DD62C]" />
+              <div className="w-10 h-5 bg-slate-200 rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600 dark:peer-checked:bg-accent" />
             </label>
             <button
               type="button"
@@ -1001,7 +1001,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                 <button
                   type="button"
                   onClick={() => onChange({ notifyStudents: true })}
-                  className="px-3 py-1.5 rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black font-semibold shrink-0 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white font-semibold shrink-0 cursor-pointer"
                 >
                   Enable Notifications
                 </button>
@@ -1051,7 +1051,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                           onClick={() => onChange({ notificationPriority: p })}
                           className={`py-2 px-2 rounded-xl border text-xs capitalize cursor-pointer ${
                             meta.notificationPriority === p
-                              ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 font-bold text-slate-900 dark:text-white"
+                              ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/10 font-bold text-slate-900 dark:text-white"
                               : "border-slate-200 dark:border-[#2d2d2d] text-slate-500"
                           }`}
                         >
@@ -1070,7 +1070,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                         onClick={() => onChange({ notificationDisplayMode: "bell_only" })}
                         className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs cursor-pointer transition-colors ${
                           meta.notificationDisplayMode === "bell_only"
-                            ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 font-bold text-slate-900 dark:text-white"
+                            ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/10 font-bold text-slate-900 dark:text-white"
                             : "border-slate-200 dark:border-[#2d2d2d] text-slate-500 dark:text-slate-400"
                         }`}
                       >
@@ -1082,7 +1082,7 @@ export const EventMetadataCanvasCards: React.FC<EventMetadataCanvasCardsProps> =
                         onClick={() => onChange({ notificationDisplayMode: "both" })}
                         className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs cursor-pointer transition-colors ${
                           meta.notificationDisplayMode === "both"
-                            ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 font-bold text-slate-900 dark:text-white"
+                            ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/10 font-bold text-slate-900 dark:text-white"
                             : "border-slate-200 dark:border-[#2d2d2d] text-slate-500 dark:text-slate-400"
                         }`}
                       >

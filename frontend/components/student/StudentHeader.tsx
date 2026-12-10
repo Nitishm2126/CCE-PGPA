@@ -68,7 +68,7 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
           className={HEADER_ICON_BTN_CLASS}
         >
           <svg
-            className={`${HEADER_ICON_SVG_CLASS} text-[#1E2A33] dark:text-[#5DD62C]`}
+            className={`${HEADER_ICON_SVG_CLASS} text-[#1E2A33] dark:text-accent`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -145,7 +145,7 @@ export const StudentHeader: React.FC<StudentHeaderProps> = ({
               type="button"
               id="student-header-submit-btn"
               onClick={onSubmitClick}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#337418] hover:bg-[#2a6113] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] text-xs font-semibold px-3.5 h-9 active:scale-95 transition-all cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-xs font-semibold px-3.5 h-9 active:scale-95 transition-all cursor-pointer shrink-0"
             >
               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />

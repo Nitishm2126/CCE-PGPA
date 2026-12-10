@@ -88,7 +88,7 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-[#5DD62C] shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#242424] flex items-center justify-center text-slate-700 dark:text-accent shrink-0">
               <FileDown className="w-4 h-4" />
             </div>
             <div>
@@ -126,7 +126,7 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
               }}
               className={`pb-2.5 px-3 text-xs font-semibold border-b-2 transition-all cursor-pointer ${
                 sourceTab === t.id
-                  ? "border-blue-600 dark:border-[#5DD62C] text-blue-600 dark:text-[#5DD62C]"
+                  ? "border-blue-600 dark:border-accent text-blue-600 dark:text-accent"
                   : "border-transparent text-slate-500"
               }`}
             >
@@ -190,7 +190,7 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
                         : sourceFields.map((f, idx) => f.id || `src_${idx}`)
                     )
                   }
-                  className="text-blue-600 dark:text-[#5DD62C] font-semibold cursor-pointer"
+                  className="text-blue-600 dark:text-accent font-semibold cursor-pointer"
                 >
                   {selectedFieldIds.length === sourceFields.length ? "Deselect All" : "Select All"}
                 </button>
@@ -205,7 +205,7 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
                       key={fid}
                       className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs cursor-pointer ${
                         checked
-                          ? "border-blue-500 dark:border-[#5DD62C] bg-blue-50/40 dark:bg-[#5DD62C]/10"
+                          ? "border-blue-500 dark:border-accent bg-blue-50/40 dark:bg-accent/10"
                           : "border-slate-200 dark:border-[#2d2d2d]"
                       }`}
                     >
@@ -255,7 +255,7 @@ export const FormImportQuestionsModal: React.FC<FormImportQuestionsModalProps> =
               onImport(picked);
               onClose();
             }}
-            className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black cursor-pointer disabled:opacity-40"
+            className="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white cursor-pointer disabled:opacity-40"
           >
             Import {selectedFieldIds.length > 0 ? `(${selectedFieldIds.length})` : ""} Selected
           </button>

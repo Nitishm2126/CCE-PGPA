@@ -90,7 +90,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
               <ArrowLeft className="w-4 h-4" />
             </button>
             <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-[#F5F5F5]">
-              Responses: <span className="text-blue-600 dark:text-[#5DD62C]">{event.title}</span>
+              Responses: <span className="text-blue-600 dark:text-accent">{event.title}</span>
             </h2>
           </div>
           <p className="text-xs text-slate-500 dark:text-[#A3A3A3] mt-0.5">
@@ -127,7 +127,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
               onClick={() => setActiveTab("submissions")}
               className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black shadow-2xs"
+                  ? "bg-blue-600 dark:bg-accent text-white dark:text-white shadow-2xs"
                   : "bg-slate-100 dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3]"
               }`}
             >
@@ -234,7 +234,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                         <button
                           type="button"
                           onClick={() => handleViewDetail(sub.id)}
-                          className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-[#5DD62C]/10 text-blue-600 dark:text-[#5DD62C] hover:bg-blue-100 font-semibold text-xs cursor-pointer active:scale-95 transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-accent/10 text-blue-600 dark:text-accent hover:bg-blue-100 font-semibold text-xs cursor-pointer active:scale-95 transition-all"
                         >
                           View Response
                         </button>
@@ -300,7 +300,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
             {/* Modal Header */}
             <div className="px-5 py-4 border-b border-slate-100 dark:border-[#292929] flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-accent">
                   Form Version {selectedSubmission.version_number} Snapshot
                 </span>
                 <h3 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">
@@ -378,7 +378,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                                         href={resolveEventAssetUrl(entry.file_url || entry.storage_reference, token, true)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-600 dark:text-[#5DD62C] underline font-semibold"
+                                        className="text-blue-600 dark:text-accent underline font-semibold"
                                       >
                                         Download
                                       </a>
@@ -410,7 +410,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                                 <span>{val.original_filename || val.storage_reference}</span>
                               </span>
                               {fileHref && (
-                                <a href={previewHref} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-[#5DD62C] underline font-semibold">
+                                <a href={previewHref} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-accent underline font-semibold">
                                   View / Download
                                 </a>
                               )}
@@ -477,7 +477,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                                 href={previewUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#333] hover:bg-white dark:hover:bg-[#181818] text-[11px] font-semibold text-blue-600 dark:text-[#5DD62C]"
+                                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#333] hover:bg-white dark:hover:bg-[#181818] text-[11px] font-semibold text-blue-600 dark:text-accent"
                               >
                                 View
                               </a>
@@ -487,7 +487,7 @@ export const EventResponsesManager: React.FC<EventResponsesManagerProps> = ({ ev
                                 href={downloadUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black text-[11px] font-semibold"
+                                className="px-2.5 py-1 rounded-lg bg-blue-600 dark:bg-accent text-white dark:text-white text-[11px] font-semibold"
                               >
                                 Download
                               </a>

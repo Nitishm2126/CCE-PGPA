@@ -11,7 +11,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
   setTheme: () => {},
 });
@@ -19,7 +19,7 @@ const ThemeContext = createContext<ThemeContextType>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -30,16 +30,16 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         setThemeState(stored);
         applyTheme(stored);
       } else {
-        // Default to dark
-        setThemeState("dark");
-        applyTheme("dark");
+        // Default to light
+        setThemeState("light");
+        applyTheme("light");
         try {
-          localStorage.setItem("cce_theme", "dark");
+          localStorage.setItem("cce_theme", "light");
         } catch {}
       }
     } catch {
-      setThemeState("dark");
-      applyTheme("dark");
+      setThemeState("light");
+      applyTheme("light");
     }
     setMounted(true);
   }, []);

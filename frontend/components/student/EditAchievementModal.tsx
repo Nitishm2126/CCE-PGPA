@@ -367,8 +367,8 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
           {/* Pending Submission Notice */}
           {isPending && (
-            <div className="rounded-xl bg-emerald-50/70 dark:bg-[#202020] border border-emerald-200 dark:border-[#337418]/70 p-3 text-xs text-emerald-900 dark:text-[#5DD62C] flex items-start gap-2">
-              <svg className="h-4 w-4 text-[#337418] dark:text-[#5DD62C] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <div className="rounded-xl bg-emerald-50/70 dark:bg-[#202020] border border-emerald-200 dark:border-accent/70 p-3 text-xs text-emerald-900 dark:text-accent flex items-start gap-2">
+              <svg className="h-4 w-4 text-accent dark:text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
               </svg>
               <p className="text-xs leading-relaxed">
@@ -390,13 +390,13 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
           {/* Component-Specific Form Content */}
           {isAcademics ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-emerald-200 dark:border-[#337418]/70 bg-emerald-50/50 dark:bg-[#337418]/20 p-3.5">
+              <div className="rounded-xl border border-emerald-200 dark:border-accent/70 bg-emerald-50/50 dark:bg-accent/20 p-3.5">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[13px] font-semibold text-emerald-950 dark:text-[#5DD62C]">
+                  <span className="text-[13px] font-semibold text-emerald-950 dark:text-accent">
                     Academics GPA
                   </span>
                   {calculatedGradePreview && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] font-semibold text-xs">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent dark:bg-accent text-white dark:text-white font-semibold text-xs">
                       Grade {calculatedGradePreview.grade} ({calculatedGradePreview.gp} GP)
                     </span>
                   )}
@@ -418,7 +418,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     value={gpa}
                     onChange={(e) => setGpa(e.target.value)}
                     placeholder="e.g. 8.75"
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   />
                 </div>
               </div>
@@ -426,16 +426,16 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
           ) : isClubsAndCells ? (
             <div className="space-y-4">
               {/* Clubs & Organizations Participation Header */}
-              <div className="rounded-xl border border-emerald-200 dark:border-[#337418]/70 bg-emerald-50/50 dark:bg-[#337418]/20 p-3.5 flex items-center justify-between gap-2">
+              <div className="rounded-xl border border-emerald-200 dark:border-accent/70 bg-emerald-50/50 dark:bg-accent/20 p-3.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-emerald-950 dark:text-[#5DD62C]">
+                  <p className="text-[13px] font-semibold text-emerald-950 dark:text-accent">
                     Clubs &amp; Cells Participation
                   </p>
                   <p className="text-xs text-emerald-800 dark:text-[#CFCFCF] truncate">
                     {roleCategory} {roleCategory === "Event Participation" || roleCategory === "Winner" ? `(${eventLevel})` : ""}
                   </p>
                 </div>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#337418] dark:bg-[#5DD62C] text-white dark:text-[#0F0F0F] font-semibold text-xs shrink-0">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent dark:bg-accent text-white dark:text-white font-semibold text-xs shrink-0">
                   {calculatedClubsPointsPreview} Pts
                 </span>
               </div>
@@ -450,7 +450,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   value={clubName}
                   onChange={(e) => setClubName(e.target.value)}
                   placeholder="e.g. Rotary Club, CSI, GDSC, Music Club or any external org"
-                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                 />
               </div>
 
@@ -462,7 +462,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 <select
                   value={roleCategory}
                   onChange={(e) => setRoleCategory(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                 >
                   <option value="Member">Club Member (100 Points)</option>
                   <option value="Event Participation">Event Participation (100 – 500 Points)</option>
@@ -482,7 +482,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   <select
                     value={eventLevel}
                     onChange={(e) => setEventLevel(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   >
                     <option value="Within College">Within College</option>
                     <option value="Within State (Other College)">Within State (Other College)</option>
@@ -504,7 +504,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     value={activityName}
                     onChange={(e) => setActivityName(e.target.value)}
                     placeholder="e.g. Annual Hackathon 2026"
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   />
                 </div>
                 <div>
@@ -515,16 +515,16 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   />
                 </div>
               </div>
             </div>
           ) : isOnlineCert ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-emerald-200 dark:border-[#337418]/70 bg-emerald-50/50 dark:bg-[#337418]/20 p-3.5 flex items-center justify-between gap-2">
+              <div className="rounded-xl border border-emerald-200 dark:border-accent/70 bg-emerald-50/50 dark:bg-accent/20 p-3.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-emerald-950 dark:text-[#5DD62C]">
+                  <p className="text-[13px] font-semibold text-emerald-950 dark:text-accent">
                     Online Certification
                   </p>
                   <p className="text-xs text-emerald-800 dark:text-[#CFCFCF] truncate">
@@ -532,7 +532,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   </p>
                 </div>
                 {achievement.outcome && (
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white/90 dark:bg-[#141414] text-emerald-800 dark:text-[#5DD62C] shrink-0">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white/90 dark:bg-[#141414] text-emerald-800 dark:text-accent shrink-0">
                     {achievement.outcome}
                   </span>
                 )}
@@ -548,7 +548,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   value={onlineCourse}
                   onChange={(e) => setOnlineCourse(e.target.value)}
                   placeholder="e.g. Python for Data Science and Machine Learning"
-                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                 />
               </div>
 
@@ -566,7 +566,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                         setOnlineCustomProvider("");
                       }
                     }}
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   >
                     <option value="IITB Spoken Tutorials">IITB Spoken Tutorials</option>
                     <option value="Coursera">Coursera</option>
@@ -585,7 +585,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   />
                 </div>
               </div>
@@ -602,7 +602,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     value={onlineCustomProvider}
                     onChange={(e) => setOnlineCustomProvider(e.target.value)}
                     placeholder="Enter the approved platform name"
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   />
                 </div>
               )}
@@ -617,7 +617,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] resize-none"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent resize-none"
                   placeholder="Provide context or key learning outcomes..."
                 />
               </div>
@@ -634,7 +634,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   placeholder="e.g. NPTEL Elite Gold Cloud Computing"
                 />
               </div>
@@ -648,7 +648,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   <select
                     value={activityType}
                     onChange={(e) => setActivityType(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   >
                     <option value="Certification" className="dark:bg-[#181818] dark:text-[#F5F5F5]">Online Certification</option>
                     <option value="Hackathon" className="dark:bg-[#181818] dark:text-[#F5F5F5]">Hackathon / Contest</option>
@@ -668,7 +668,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                    className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   />
                 </div>
               </div>
@@ -682,7 +682,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   type="text"
                   value={organizer}
                   onChange={(e) => setOrganizer(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   placeholder="e.g. NPTEL / IIT Madras, Coursera, LeetCode"
                 />
               </div>
@@ -696,7 +696,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   type="text"
                   value={outcome}
                   onChange={(e) => setOutcome(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] h-10"
+                  className="w-full px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent h-10"
                   placeholder="e.g. 92% (Top 1%), First Place, Grade A+"
                 />
               </div>
@@ -710,7 +710,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] resize-none"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent resize-none"
                   placeholder="Provide context or key learning outcomes..."
                 />
               </div>
@@ -726,7 +726,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
                   certificateStatus === "uploaded"
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-[#337418]/25 dark:text-[#5DD62C] dark:border-[#337418]"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-accent/25 dark:text-accent dark:border-accent"
                     : certificateStatus === "yet_to_receive"
                     ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
                     : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-[#202020] dark:text-slate-300 dark:border-[#2e2e2e]"
@@ -747,7 +747,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 onClick={() => setCertificateStatus("uploaded")}
                 className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   certificateStatus === "uploaded"
-                    ? "border-emerald-600 bg-emerald-50/60 dark:bg-[#337418]/20 dark:border-[#5DD62C] shadow-2xs ring-1 ring-emerald-500/35 dark:ring-[#5DD62C]/35"
+                    ? "border-emerald-600 bg-emerald-50/60 dark:bg-accent/20 dark:border-accent shadow-2xs ring-1 ring-emerald-500/35 dark:ring-accent/35"
                     : "border-slate-200 dark:border-[#292929] bg-white dark:bg-[#202020]"
                 }`}
               >
@@ -848,7 +848,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                       const f = e.target.files?.[0] || null;
                       setNewEvidenceFile(f);
                     }}
-                    className="w-full text-xs text-slate-500 dark:text-[#A3A3A3] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-slate-200 dark:file:border-[#2e2e2e] file:text-xs file:font-semibold file:bg-emerald-50 dark:file:bg-[#202020] file:text-[#2a6113] dark:file:text-[#5DD62C] hover:file:bg-emerald-100/70 dark:hover:file:bg-[#282828] cursor-pointer"
+                    className="w-full text-xs text-slate-500 dark:text-[#A3A3A3] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-slate-200 dark:file:border-[#2e2e2e] file:text-xs file:font-semibold file:bg-emerald-50 dark:file:bg-[#202020] file:text-[#2a6113] dark:file:text-accent hover:file:bg-emerald-100/70 dark:hover:file:bg-[#282828] cursor-pointer"
                   />
                   {newEvidenceFile && (
                     <p className="mt-1 text-[11px] text-emerald-600 dark:text-[#5EEAD4] font-medium">
@@ -889,7 +889,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Optional context about your activity..."
-              className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C] resize-none"
+              className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] text-slate-900 dark:text-[#F5F5F5] placeholder:text-slate-400 dark:placeholder:text-[#808080] focus:outline-none focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent resize-none"
             />
           </div>
 
@@ -909,7 +909,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
               className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 h-10 text-sm font-semibold rounded-xl shadow-2xs transition-colors ${
                 isApproved
                   ? "bg-slate-400 dark:bg-[#333333] text-white cursor-not-allowed opacity-60"
-                  : "bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] cursor-pointer disabled:opacity-50"
+                  : "bg-accent hover:bg-accent-hover text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white cursor-pointer disabled:opacity-50"
               }`}
             >
               {isSubmitting && (

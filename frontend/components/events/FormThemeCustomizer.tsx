@@ -94,7 +94,7 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
           onClick={() => setTab("theme")}
           className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             tab === "theme"
-              ? "bg-white dark:bg-[#222] text-blue-600 dark:text-[#5DD62C] shadow-2xs"
+              ? "bg-white dark:bg-[#222] text-blue-600 dark:text-accent shadow-2xs"
               : "text-slate-600 dark:text-slate-400"
           }`}
         >
@@ -106,7 +106,7 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
           onClick={() => setTab("settings")}
           className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             tab === "settings"
-              ? "bg-white dark:bg-[#222] text-blue-600 dark:text-[#5DD62C] shadow-2xs"
+              ? "bg-white dark:bg-[#222] text-blue-600 dark:text-accent shadow-2xs"
               : "text-slate-600 dark:text-slate-400"
           }`}
         >
@@ -344,7 +344,7 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
                       onClick={() => updateTheme({ content_alignment: al })}
                       className={`py-1.5 rounded-xl border text-xs font-semibold capitalize cursor-pointer ${
                         theme.content_alignment === al
-                          ? "border-blue-600 dark:border-[#5DD62C] bg-blue-50 dark:bg-[#5DD62C]/10 text-blue-700 dark:text-[#5DD62C]"
+                          ? "border-blue-600 dark:border-accent bg-blue-50 dark:bg-accent/10 text-blue-700 dark:text-accent"
                           : "border-slate-200 dark:border-[#2d2d2d]"
                       }`}
                     >
@@ -468,7 +468,7 @@ export const FormThemeCustomizer: React.FC<FormThemeCustomizerProps> = ({
                     type="checkbox"
                     checked={item.defaultTrue ? formSettings[item.key] !== false : Boolean(formSettings[item.key])}
                     onChange={(e) => onChangeSettings({ ...formSettings, [item.key]: e.target.checked })}
-                    className="w-4 h-4 rounded text-blue-600 dark:text-[#5DD62C] cursor-pointer"
+                    className="w-4 h-4 rounded text-blue-600 dark:text-accent cursor-pointer"
                   />
                 </label>
               ))}

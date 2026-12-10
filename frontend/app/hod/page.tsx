@@ -390,7 +390,7 @@ export default function HODDashboardPage() {
         );
       case "pending":
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-[#337418]/25 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:text-[#5DD62C] border border-blue-200 dark:border-[#337418]/60">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 dark:bg-accent/25 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:text-accent border border-blue-200 dark:border-accent/60">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
             Submitted
           </span>
@@ -453,7 +453,7 @@ export default function HODDashboardPage() {
               aria-label="Refresh submissions"
             >
               <svg
-                className={`${HEADER_ICON_SVG_CLASS} ${loadingSubmissions ? "animate-spin text-[#FFB347] dark:text-[#5DD62C]" : ""}`}
+                className={`${HEADER_ICON_SVG_CLASS} ${loadingSubmissions ? "animate-spin text-accent dark:text-accent" : ""}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -481,7 +481,7 @@ export default function HODDashboardPage() {
             <button
               type="button"
               onClick={() => setIsMobileMoreOpen(true)}
-              className={`${HEADER_ICON_BTN_CLASS} rounded-full font-bold text-[11px] min-[375px]:text-xs text-slate-700 dark:text-[#5DD62C]`}
+              className={`${HEADER_ICON_BTN_CLASS} rounded-full font-bold text-[11px] min-[375px]:text-xs text-slate-700 dark:text-accent`}
               aria-label="Open HOD menu"
               title="Open menu & tools"
             >
@@ -514,7 +514,7 @@ export default function HODDashboardPage() {
                 setIsExportModalOpen(true);
               }}
               id="btn-hod-export-data"
-              className="rounded-lg bg-[#337418] hover:bg-[#2a6113] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
+              className="rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground px-3 h-9 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -528,7 +528,7 @@ export default function HODDashboardPage() {
               id="btn-hod-point-settings"
               className="rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3 h-9 text-xs font-semibold text-slate-600 dark:text-[#F8F8F8] hover:bg-slate-50 dark:hover:bg-[#282828] transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
-              <svg className="w-3.5 h-3.5 text-emerald-500 dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <svg className="w-3.5 h-3.5 text-emerald-500 dark:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
               </svg>
               <span>PGPA Points</span>
@@ -566,8 +566,8 @@ export default function HODDashboardPage() {
         <div className="rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-4 sm:p-6 shadow-2xs">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-[#5DD62C]/15 px-3 py-0.5 text-xs font-medium text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200/70 dark:border-[#5DD62C]/30 mb-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#337418] dark:bg-[#5DD62C]" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-accent/15 px-3 py-0.5 text-xs font-medium text-[#2a6113] dark:text-accent border border-emerald-200/70 dark:border-accent/30 mb-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent dark:bg-accent" />
                 HOD Portal
               </div>
               <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8]">
@@ -607,7 +607,7 @@ export default function HODDashboardPage() {
               </div>
 
               <div className="rounded-xl border border-slate-200/80 dark:border-[#2e2e2e] bg-slate-50/70 dark:bg-[#202020] p-3 text-center">
-                <p className="text-xs font-medium text-[#337418] dark:text-[#5DD62C]">Submissions</p>
+                <p className="text-xs font-medium text-accent dark:text-accent">Submissions</p>
                 <p className="text-xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-0.5">{submissions.length}</p>
                 <p className="text-xs text-slate-400 dark:text-[#808080]">Total</p>
               </div>
@@ -627,7 +627,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("submissions")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "submissions"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -638,7 +638,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("students")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "students"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -649,7 +649,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("overview")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -660,7 +660,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("messages")}
               className={`shrink-0 relative rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "messages"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -679,7 +679,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("excel-import")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "excel-import"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -693,7 +693,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("pgpa-grades")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "pgpa-grades"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -707,7 +707,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("events")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "events"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -721,7 +721,7 @@ export default function HODDashboardPage() {
               onClick={() => setActiveTab("component-requests")}
               className={`shrink-0 rounded-xl px-3.5 h-9 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "component-requests"
-                  ? "bg-[#337418] text-white dark:bg-[#5DD62C] dark:text-[#0F0F0F] shadow-2xs"
+                  ? "bg-accent text-white dark:bg-accent dark:text-white shadow-2xs"
                   : "bg-white dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2e2e2e]"
               }`}
             >
@@ -899,7 +899,7 @@ export default function HODDashboardPage() {
                             <p className="font-semibold text-slate-900 dark:text-[#F8F8F8] text-sm leading-snug truncate">
                               {sub.student_name || "Student"}
                             </p>
-                            <p className="font-mono text-xs font-medium text-[#337418] dark:text-[#5DD62C] mt-0.5">
+                            <p className="font-mono text-xs font-medium text-accent dark:text-accent mt-0.5">
                               {sub.student_register_number || "—"}
                             </p>
                           </div>
@@ -947,7 +947,7 @@ export default function HODDashboardPage() {
                                 type="button"
                                 onClick={() => handleViewEvidence(sub.files[0].id)}
                                 disabled={isOpeningFile === sub.files[0].id}
-                                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-emerald-200 dark:border-[#337418] bg-emerald-50/70 dark:bg-[#337418]/20 text-xs font-medium text-[#2a6113] dark:text-[#5DD62C] active:scale-95 transition-all cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-emerald-200 dark:border-accent bg-emerald-50/70 dark:bg-accent/20 text-xs font-medium text-[#2a6113] dark:text-accent active:scale-95 transition-all cursor-pointer"
                               >
                                 {isOpeningFile === sub.files[0].id ? (
                                   <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -974,7 +974,7 @@ export default function HODDashboardPage() {
                               }}
                               className="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] text-xs font-medium text-slate-700 dark:text-[#E5E5E5] active:scale-95 transition-all cursor-pointer"
                             >
-                              <svg className="h-3.5 w-3.5 text-[#337418] dark:text-[#5DD62C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                              <svg className="h-3.5 w-3.5 text-accent dark:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-.974-.974 5.96 5.96 0 01.996-3.036A7.48 7.48 0 013 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                               </svg>
                               <span>Remarks</span>
@@ -989,7 +989,7 @@ export default function HODDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenSubmission(sub)}
-                            className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-[#337418] hover:bg-[#295f13] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] text-white dark:text-[#0F0F0F] font-semibold text-xs active:scale-95 transition-all cursor-pointer shadow-2xs"
+                            className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground font-semibold text-xs active:scale-95 transition-all cursor-pointer shadow-2xs"
                           >
                             <span>Inspect</span>
                             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -1211,7 +1211,7 @@ export default function HODDashboardPage() {
                             <p className="font-bold text-slate-900 dark:text-[#F5F5F5] text-sm leading-snug truncate">
                               {st.full_name}
                             </p>
-                            <p className="font-mono text-xs font-semibold text-amber-600 dark:text-[#FFB347] mt-0.5">
+                            <p className="font-mono text-xs font-semibold text-amber-600 dark:text-accent mt-0.5">
                               {st.register_number || "—"}
                             </p>
                           </div>
@@ -1226,7 +1226,7 @@ export default function HODDashboardPage() {
                         </div>
 
                         <div className="flex items-center gap-2 pt-1">
-                          <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-[#FFB347] border border-amber-200/60 dark:border-amber-900/60">
+                          <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-accent border border-amber-200/60 dark:border-amber-900/60">
                             {(st as any).total_points ?? 0} pts
                           </span>
                           <span className="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#202020] px-2 py-0.5 text-xs font-bold text-slate-800 dark:text-[#F5F5F5]">
@@ -1277,7 +1277,7 @@ export default function HODDashboardPage() {
                                 setSearchQuery(st.register_number || st.full_name);
                                 setActiveTab("submissions");
                               }}
-                              className="inline-flex items-center rounded-md bg-[#FFB347] hover:bg-[#FFA21A] px-2 py-1.5 text-[11px] font-bold text-slate-950 transition-colors cursor-pointer"
+                              className="inline-flex items-center rounded-md bg-accent hover:bg-accent-hover px-2 py-1.5 text-[11px] font-bold text-slate-950 transition-colors cursor-pointer"
                             >
                               <span>View &rarr;</span>
                             </button>
@@ -1311,12 +1311,12 @@ export default function HODDashboardPage() {
                         <tr key={st.student_id} className="hover:bg-slate-50/70 dark:hover:bg-[#222222]/70 transition-colors">
                           <td className="py-2.5 px-4 text-slate-400 dark:text-[#A3A3A3] font-mono text-[11px]">{idx + 1}</td>
                           <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-[#F5F5F5]">{st.full_name}</td>
-                          <td className="py-2.5 px-4 font-mono text-amber-600 dark:text-[#FFB347] font-semibold">{st.register_number || "—"}</td>
+                          <td className="py-2.5 px-4 font-mono text-amber-600 dark:text-accent font-semibold">{st.register_number || "—"}</td>
                           <td className="py-2.5 px-4 text-slate-500 dark:text-[#A3A3A3]">{st.email}</td>
                           <td className="py-2.5 px-4 text-slate-600 dark:text-[#A3A3A3] font-medium">{st.section || "A"}</td>
                           <td className="py-2.5 px-4 text-slate-800 dark:text-[#F5F5F5] font-medium">{st.mentor_name || "Unassigned"}</td>
                           <td className="py-2.5 px-4 text-center">
-                            <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-[#FFB347] border border-amber-200/60 dark:border-amber-900/60">
+                            <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-accent border border-amber-200/60 dark:border-amber-900/60">
                               {(st as any).total_points ?? 0} pts
                             </span>
                           </td>
@@ -1349,7 +1349,7 @@ export default function HODDashboardPage() {
                                 setSearchQuery(st.register_number || st.full_name);
                                 setActiveTab("submissions");
                               }}
-                              className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-1 text-[11px] font-bold text-amber-700 dark:text-[#FFB347] hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors cursor-pointer"
+                              className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-2 py-1 text-[11px] font-bold text-amber-700 dark:text-accent hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors cursor-pointer"
                               title="Filter submissions for this student"
                             >
                               {studentSubmissions.length} &rarr;
@@ -1415,7 +1415,7 @@ export default function HODDashboardPage() {
                     className="rounded-xl border border-slate-200/80 dark:border-[#292929] bg-slate-50/50 dark:bg-[#181818] p-5 space-y-4 hover:border-amber-300 dark:hover:border-amber-500 hover:bg-white dark:hover:bg-[#222222] transition-all shadow-2xs"
                   >
                     <div>
-                      <span className="text-xs font-semibold text-[#337418] dark:text-[#5DD62C]">
+                      <span className="text-xs font-semibold text-accent dark:text-accent">
                         Faculty Mentor
                       </span>
                       <h4 className="text-base font-bold text-slate-900 dark:text-[#F5F5F5] mt-0.5">{mentorName}</h4>
@@ -1428,7 +1428,7 @@ export default function HODDashboardPage() {
                         <span className="text-lg font-bold text-slate-900 dark:text-[#F5F5F5]">{mentees.length}</span>
                       </div>
                       <div className="p-2 bg-white dark:bg-[#111111] rounded-lg border border-slate-200/60 dark:border-[#292929]">
-                        <span className="block text-xs text-[#337418] dark:text-[#5DD62C] font-medium">Submissions</span>
+                        <span className="block text-xs text-accent dark:text-accent font-medium">Submissions</span>
                         <span className="text-lg font-bold text-amber-700 dark:text-amber-400">{mentorSubmissions.length}</span>
                       </div>
                     </div>

@@ -674,7 +674,7 @@ export default function StudentDashboardPage() {
               <button
                 type="button"
                 onClick={() => handleOpenSubmitModal(null)}
-                className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-[#337418] hover:bg-[#295f13] active:bg-[#235210] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:text-[#0F0F0F] font-semibold text-sm active:scale-[0.99] transition-all cursor-pointer self-start sm:self-auto shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-4 h-10 rounded-xl bg-accent hover:bg-accent-hover active:bg-[#235210] text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white font-semibold text-sm active:scale-[0.99] transition-all cursor-pointer self-start sm:self-auto shrink-0"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -755,7 +755,7 @@ export default function StudentDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("components")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-[#337418]/60 bg-slate-50 dark:bg-[#337418]/25 hover:bg-slate-100 dark:hover:bg-[#337418]/40 text-slate-800 dark:text-[#5DD62C] font-semibold text-xs transition-colors cursor-pointer min-h-[38px]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-accent/60 bg-slate-50 dark:bg-accent/25 hover:bg-slate-100 dark:hover:bg-accent/40 text-slate-800 dark:text-accent font-semibold text-xs transition-colors cursor-pointer min-h-[38px]"
                 >
                   <span>Browse 14 Components</span>
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -767,7 +767,7 @@ export default function StudentDashboardPage() {
               {/* Metrics Grid */}
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div className="rounded-xl bg-emerald-50/70 dark:bg-[#14261c] border border-emerald-200/80 dark:border-emerald-800/50 p-3.5">
-                  <span className="text-xs font-semibold text-emerald-800 dark:text-[#5DD62C]">
+                  <span className="text-xs font-semibold text-emerald-800 dark:text-accent">
                     Approved
                   </span>
                   <p className="text-2xl font-bold text-emerald-900 dark:text-[#F8F8F8] mt-1">
@@ -779,7 +779,7 @@ export default function StudentDashboardPage() {
                 </div>
 
                 <div className="rounded-xl bg-amber-50/70 dark:bg-[#202020] border border-amber-200/70 dark:border-[#2e2e2e] p-3.5">
-                  <span className="text-xs font-semibold text-amber-800 dark:text-[#FFB347]">
+                  <span className="text-xs font-semibold text-amber-800 dark:text-accent">
                     In Review
                   </span>
                   <p className="text-2xl font-bold text-slate-900 dark:text-[#F8F8F8] mt-1">

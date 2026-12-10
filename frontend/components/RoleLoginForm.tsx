@@ -19,27 +19,16 @@ interface RoleLoginFormProps {
   role: UserRole;
 }
 
+const ACCENT_THEME = {
+  ringColor: "focus:border-accent focus:ring-accent/25",
+  buttonBg: "bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground border border-transparent font-medium",
+};
+
 const ROLE_THEME_DETAILS = {
-  student: {
-    ringColor: "focus:border-[#FFB347] focus:ring-[#FFB347]/30 dark:focus:border-[#5DD62C] dark:focus:ring-[#5DD62C]/20",
-    buttonBg: "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:active:bg-[#44a81f] dark:text-[#0F0F0F] dark:border-transparent font-bold shadow-xs",
-    dotColor: "bg-[#FFB347] dark:bg-[#5DD62C]",
-  },
-  mentor: {
-    ringColor: "focus:border-[#FFB347] focus:ring-[#FFB347]/30 dark:focus:border-[#5DD62C] dark:focus:ring-[#5DD62C]/20",
-    buttonBg: "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:active:bg-[#44a81f] dark:text-[#0F0F0F] dark:border-transparent font-bold shadow-xs",
-    dotColor: "bg-[#FFB347] dark:bg-[#5DD62C]",
-  },
-  hod: {
-    ringColor: "focus:border-[#FFB347] focus:ring-[#FFB347]/30 dark:focus:border-[#5DD62C] dark:focus:ring-[#5DD62C]/20",
-    buttonBg: "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:active:bg-[#44a81f] dark:text-[#0F0F0F] dark:border-transparent font-bold shadow-xs",
-    dotColor: "bg-[#FFB347] dark:bg-[#5DD62C]",
-  },
-  admin: {
-    ringColor: "focus:border-[#FFB347] focus:ring-[#FFB347]/30 dark:focus:border-[#5DD62C] dark:focus:ring-[#5DD62C]/20",
-    buttonBg: "bg-[#FFB347] hover:bg-[#FFA21A] active:bg-[#E69528] text-[#1E2A33] border border-[#FFA21A] dark:bg-[#5DD62C] dark:hover:bg-[#4ec224] dark:active:bg-[#44a81f] dark:text-[#0F0F0F] dark:border-transparent font-bold shadow-xs",
-    dotColor: "bg-[#FFB347] dark:bg-[#5DD62C]",
-  },
+  student: ACCENT_THEME,
+  mentor: ACCENT_THEME,
+  hod: ACCENT_THEME,
+  admin: ACCENT_THEME,
 };
 
 export function RoleLoginForm({ role }: RoleLoginFormProps) {
@@ -187,10 +176,10 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
   }
 
   return (
-    <div className="w-full min-h-[100dvh] flex flex-col justify-between bg-[#F6F8FA] dark:bg-[#0F0F0F] text-slate-900 dark:text-[#F8F8F8] overflow-x-hidden transition-colors">
+    <div className="w-full min-h-[100dvh] flex flex-col justify-between bg-surface-elevated text-text-primary overflow-x-hidden transition-colors">
       {/* 1. Header with FineWorks Brand & Theme Toggle */}
-      <header className="w-full shrink-0 border-b border-slate-200/80 dark:border-[#242424] bg-white/90 dark:bg-[#141414]/90 backdrop-blur-md sticky top-0 z-40 transition-colors">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header className="w-full shrink-0 border-b border-border-subtle bg-surface sticky top-0 z-40 transition-colors">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="flex min-h-14 sm:min-h-16 py-2 items-center justify-between gap-3">
             <FineWorksBrand role={role} showDepartment size="md" />
             <ThemeToggle size="sm" />
@@ -204,7 +193,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
         <div className="w-full flex items-center justify-between gap-2 mb-4 text-xs sm:text-[13px] shrink-0">
           <Link
             href="/login"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition-colors py-1.5 min-h-[36px]"
+            className="inline-flex items-center gap-1.5 font-medium text-text-secondary hover:text-accent transition-colors py-1.5 min-h-[36px]"
           >
             <span>&larr;</span>
             <span>All Portals</span>
@@ -212,17 +201,17 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
 
           {/* Quick role switcher links */}
           {role !== "admin" && (
-            <div className="flex items-center gap-1 rounded-lg bg-slate-200/60 dark:bg-[#181818] p-0.5 border border-slate-200 dark:border-[#292929] shrink-0">
+            <div className="flex items-center gap-1 rounded-md bg-surface p-0.5 border border-border-subtle shrink-0">
               {PUBLIC_SWITCH_ROLES.map((r) => {
                 const isCurrent = r === role;
                 return (
                   <Link
                     key={r}
                     href={ROLE_CONFIGS[r].path}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors min-h-[30px] inline-flex items-center ${
+                    className={`px-2.5 py-1 rounded text-xs font-medium transition-colors min-h-[30px] inline-flex items-center ${
                       isCurrent
-                        ? "bg-white dark:bg-[#242424] text-slate-900 dark:text-[#5DD62C] shadow-2xs font-semibold cursor-default"
-                        : "text-slate-600 hover:text-slate-900 dark:text-[#A3A3A3] dark:hover:text-[#F8F8F8]"
+                        ? "bg-surface-elevated text-accent font-semibold cursor-default"
+                        : "text-text-secondary hover:text-text-primary"
                     }`}
                   >
                     {ROLE_CONFIGS[r].shortTitle}
@@ -256,16 +245,13 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
         )}
 
         {/* Login Card */}
-        <div className="w-full rounded-2xl border border-slate-200/90 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] p-5 sm:p-7 shadow-xs">
-          {/* Card Header with Proper Hierarchy */}
-          <div className="pb-4 mb-5 border-b border-slate-100 dark:border-[#292929]">
-            <p className="text-xs font-medium text-[#E69528] dark:text-[#5DD62C]">
-              CCE-PGPA Portal
-            </p>
-            <h1 className="pgpa-h1 text-slate-900 dark:text-[#F8F8F8] mt-1">
+        <div className="w-full rounded-lg border border-border-subtle bg-surface p-5 sm:p-7">
+          {/* Card Header */}
+          <div className="pb-4 mb-5 border-b border-border-subtle">
+            <h1 className="pgpa-h1 text-text-primary">
               {currentConfig.portalTitle}
             </h1>
-            <p className="pgpa-label text-slate-500 dark:text-[#A3A3A3] mt-1">
+            <p className="pgpa-label text-text-secondary mt-1">
               Sri Sairam Engineering College &bull; Dept. of CCE
             </p>
           </div>
@@ -313,7 +299,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                     : "College email address"
                 }
                 disabled={isSubmitting}
-                className={`block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
+                className={`block w-full min-h-[42px] rounded-md border border-border bg-surface px-3.5 py-2 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
               />
             </div>
 
@@ -322,13 +308,13 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
               <div className="flex items-center justify-between mb-1.5 gap-2">
                 <label
                   htmlFor="login-password-input"
-                  className="block text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-[#D8D8D8]"
+                  className="block text-xs sm:text-[13px] font-medium text-text-secondary"
                 >
                   Password
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs sm:text-[13px] font-medium text-[#1E2A33] hover:text-[#FFA21A] dark:text-[#5DD62C] dark:hover:text-[#4ec224] transition-colors"
+                  className="text-xs sm:text-[13px] font-medium text-accent hover:text-accent-hover transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -344,7 +330,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
                   disabled={isSubmitting}
-                  className={`block w-full min-h-[44px] rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#202020] px-3.5 py-2.5 pr-11 text-sm text-slate-900 dark:text-[#F8F8F8] placeholder-slate-400 dark:placeholder-[#808080] focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
+                  className={`block w-full min-h-[42px] rounded-md border border-border bg-surface px-3.5 py-2 pr-11 text-sm text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 disabled:opacity-60 transition duration-150 ${themeDetails.ringColor}`}
                 />
                 <button
                   type="button"
@@ -372,7 +358,7 @@ export function RoleLoginForm({ role }: RoleLoginFormProps) {
                 type="submit"
                 id="login-submit-button"
                 disabled={isSubmitting}
-                className={`w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl py-2.5 px-4 font-bold text-sm transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] ${themeDetails.buttonBg}`}
+                className={`w-full min-h-[42px] flex items-center justify-center gap-2 rounded-md py-2.5 px-4 text-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${themeDetails.buttonBg}`}
               >
                 {isSubmitting ? (
                   <>

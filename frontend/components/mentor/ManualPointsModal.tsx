@@ -410,7 +410,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-[#202020] bg-slate-50/70 dark:bg-[#161616] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 dark:bg-[#337418]/30 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-[#337418]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 dark:bg-accent/30 text-emerald-700 dark:text-accent border border-emerald-200 dark:border-accent">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -464,7 +464,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                     const found = students.find((s) => s.student_id === e.target.value);
                     if (found) onSelectStudent(found);
                   }}
-                  className="w-full h-10 text-sm font-medium rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8] px-3 focus:outline-hidden focus:border-[#337418] dark:focus:border-[#5DD62C] focus:ring-1 focus:ring-[#337418] dark:focus:ring-[#5DD62C]"
+                  className="w-full h-10 text-sm font-medium rounded-xl border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] text-slate-900 dark:text-[#F8F8F8] px-3 focus:outline-hidden focus:border-accent dark:focus:border-accent focus:ring-1 focus:ring-accent dark:focus:ring-accent"
                 >
                   {students.map((st) => (
                     <option key={st.student_id} value={st.student_id}>
@@ -478,12 +478,12 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
 
           {/* Feedback Messages */}
           {successMsg && (
-            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-[#337418]/25 border border-emerald-200 dark:border-[#337418] text-emerald-800 dark:text-[#5DD62C] text-xs font-semibold flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-accent/25 border border-emerald-200 dark:border-accent text-emerald-800 dark:text-accent text-xs font-semibold flex items-center justify-between">
               <span>{successMsg}</span>
               <button
                 type="button"
                 onClick={() => setSuccessMsg(null)}
-                className="text-emerald-700 dark:text-[#5DD62C] hover:text-emerald-900 font-bold ml-2"
+                className="text-emerald-700 dark:text-accent hover:text-emerald-900 font-bold ml-2"
               >
                 &times;
               </button>
@@ -510,12 +510,12 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-[#5DD62C]" />
+                <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-accent" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-[#F8F8F8]">
                   {editingPointId ? "Edit Awarded Points" : "Award Component Points"}
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold text-emerald-700 dark:text-[#5DD62C]">
+              <span className="text-[11px] font-semibold text-emerald-700 dark:text-accent">
                 Scale: {currentScaleRule.scaleLabel}
               </span>
             </div>
@@ -530,7 +530,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                   onChange={(e) => setSelectedComponentId(e.target.value)}
                   disabled={isSaving || !!editingPointId}
                   required
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs text-slate-900 dark:text-[#F8F8F8] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-[#5DD62C] disabled:opacity-70"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs text-slate-900 dark:text-[#F8F8F8] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-accent disabled:opacity-70"
                 >
                   {availableComponents.map((c) => {
                     const rule = OFFICIAL_COMPONENT_SCALES[c.slug];
@@ -553,7 +553,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                   onChange={(e) => setSelectedSemesterId(e.target.value)}
                   disabled={isSaving || !!editingPointId}
                   required
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs text-slate-900 dark:text-[#F8F8F8] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-[#5DD62C] disabled:opacity-70"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs text-slate-900 dark:text-[#F8F8F8] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-accent disabled:opacity-70"
                 >
                   {semesters.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -565,7 +565,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
             </div>
 
             {/* Component-Specific Guidelines Notice */}
-            <div className="p-2.5 rounded-lg bg-emerald-50/50 dark:bg-[#337418]/15 border border-emerald-200/60 dark:border-[#337418]/40 text-[11px] text-emerald-800 dark:text-[#5DD62C]">
+            <div className="p-2.5 rounded-lg bg-emerald-50/50 dark:bg-accent/15 border border-emerald-200/60 dark:border-accent/40 text-[11px] text-emerald-800 dark:text-accent">
               <span className="font-bold">Evaluation Rule: </span>
               {currentScaleRule.guideline}
             </div>
@@ -585,7 +585,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                   placeholder={`e.g. ${currentScaleRule.max >= 100 ? currentScaleRule.max / 2 : 8.5}`}
                   required
                   disabled={isSaving}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-[#5DD62C] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-[#5DD62C]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-accent focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-accent"
                 />
               </div>
 
@@ -600,7 +600,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                   placeholder="e.g. Verified paper presentation award in National Symposium"
                   required
                   disabled={isSaving}
-                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs text-slate-900 dark:text-[#F8F8F8] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-[#5DD62C]"
+                  className="w-full rounded-xl border border-slate-300 dark:border-[#2e2e2e] bg-white dark:bg-[#161616] px-3 py-2 text-xs text-slate-900 dark:text-[#F8F8F8] focus:outline-hidden focus:ring-1 focus:ring-emerald-500 dark:focus:ring-accent"
                 />
               </div>
             </div>
@@ -619,7 +619,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-[#337418] dark:hover:bg-[#275913] text-white font-bold text-xs shadow-xs transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-accent dark:hover:bg-[#275913] text-white font-bold text-xs shadow-xs transition cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? (
                   <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -683,7 +683,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                             SkillRack Manual Entry
                           </span>
                         )}
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-[#337418]/30 text-emerald-700 dark:text-[#5DD62C] font-semibold border border-emerald-200 dark:border-[#337418]">
+                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-accent/30 text-emerald-700 dark:text-accent font-semibold border border-emerald-200 dark:border-accent">
                           {mp.semester_name || `Sem ${mp.semester_number || ""}`}
                         </span>
                       </div>
@@ -697,7 +697,7 @@ export const ManualPointsModal: React.FC<ManualPointsModalProps> = ({
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-mono font-bold text-sm text-emerald-700 dark:text-[#5DD62C]">
+                      <span className="font-mono font-bold text-sm text-emerald-700 dark:text-accent">
                         {mp.points} pts
                       </span>
                       <div className="flex items-center gap-1.5">

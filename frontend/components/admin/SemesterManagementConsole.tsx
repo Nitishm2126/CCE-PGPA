@@ -228,7 +228,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFB347] text-[#1E2A33] tracking-wide uppercase border border-[#FFA21A]">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent text-[#1E2A33] tracking-wide uppercase border border-accent">
                   ★ Default Semester
                 </span>
                 <h3 className="text-sm font-bold text-[#1E2A33] dark:text-white">
@@ -247,7 +247,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
                   onChange={(e) => setSelectedDefaultId(e.target.value)}
                   disabled={loading || isSavingDefault || semesters.length === 0}
                   aria-label="Select default semester"
-                  className="w-full appearance-none rounded-xl border border-[#C9D3DC] dark:border-slate-600 bg-white dark:bg-slate-900 px-3.5 py-2.5 pr-8 text-xs font-bold text-[#1E2A33] dark:text-white shadow-2xs focus:border-[#FFB347] focus:ring-2 focus:ring-[#FFB347]/30 transition outline-none cursor-pointer"
+                  className="w-full appearance-none rounded-xl border border-[#C9D3DC] dark:border-slate-600 bg-white dark:bg-slate-900 px-3.5 py-2.5 pr-8 text-xs font-bold text-[#1E2A33] dark:text-white shadow-2xs focus:border-accent focus:ring-2 focus:ring-accent/30 transition outline-none cursor-pointer"
                 >
                   {semesters.length === 0 ? (
                     <option value="">Loading semesters...</option>
@@ -270,7 +270,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
                 type="button"
                 onClick={handleSaveDefaultSemester}
                 disabled={isSavingDefault || loading || !selectedDefaultId}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#FFB347] hover:bg-[#FFA21A] active:scale-95 text-[#1E2A33] shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2.5 rounded-xl text-xs font-bold bg-accent hover:bg-accent-hover active:scale-95 text-[#1E2A33] shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSavingDefault ? (
                   <>
@@ -335,7 +335,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
                     key={sem.id}
                     className={`p-4 rounded-xl border transition-all ${
                       isDefault
-                        ? "border-[#FFB347] ring-2 ring-[#FFB347]/30 dark:ring-[#FFB347]/20 bg-white dark:bg-slate-900 shadow-xs"
+                        ? "border-accent ring-2 ring-accent/30 dark:ring-accent/20 bg-white dark:bg-slate-900 shadow-xs"
                         : sem.is_enabled
                         ? "bg-gradient-to-br from-emerald-50/50 to-white dark:from-emerald-950/20 dark:to-slate-800/50 border-emerald-200 dark:border-emerald-800/60 shadow-xs"
                         : "bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 opacity-90"
@@ -348,7 +348,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
                             Semester {sem.semester_number}
                           </span>
                           {isDefault && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFB347] text-[#1E2A33] border border-[#FFA21A] shadow-2xs">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent text-[#1E2A33] border border-accent shadow-2xs">
                               DEFAULT SEMESTER
                             </span>
                           )}

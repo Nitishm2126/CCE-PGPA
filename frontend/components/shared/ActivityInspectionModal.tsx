@@ -569,7 +569,7 @@ export const ActivityInspectionModal: React.FC<ActivityInspectionModalProps> = (
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-[#FFB347]">
+                          <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-accent">
                             {formatSemester(prev.semester_id, prev.semester_name)}
                           </span>
                           <span className="font-semibold text-slate-900 dark:text-[#F5F5F5] truncate">
@@ -610,7 +610,7 @@ export const ActivityInspectionModal: React.FC<ActivityInspectionModalProps> = (
                     <span className="flex h-2 w-2 rounded-full bg-amber-500" />
                     Record Verification Decision
                   </h4>
-                  <span className="text-[11px] text-amber-700 dark:text-[#FFB347] font-medium">
+                  <span className="text-[11px] text-amber-700 dark:text-accent font-medium">
                     Points calculate automatically
                   </span>
                 </div>

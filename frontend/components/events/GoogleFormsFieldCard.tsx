@@ -210,7 +210,7 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
           type="button"
           onClick={onDuplicate}
           aria-label="Duplicate block"
-          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-[#5DD62C] cursor-pointer transition-colors"
+          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-accent cursor-pointer transition-colors"
           title="Duplicate"
         >
           <Copy className="w-3.5 h-3.5" />
@@ -246,7 +246,7 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
             onClick={() => setShowAdvanced((v) => !v)}
             className={`ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
               showAdvanced
-                ? "bg-slate-900 dark:bg-[#5DD62C] text-white dark:text-black border-transparent"
+                ? "bg-slate-900 dark:bg-accent text-white dark:text-white border-transparent"
                 : "border-slate-200 dark:border-[#333] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#222]"
             }`}
             title="Validation, Help Text, Branching & Visibility Logic"
@@ -564,7 +564,7 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
                   type="button"
                   onClick={() => imgInputRef.current?.click()}
                   disabled={uploadingImg}
-                  className="px-3 py-1.5 rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
                 >
                   {uploadingImg ? "Uploading..." : "Upload Image"}
                 </button>
@@ -846,7 +846,7 @@ export const GoogleFormsFieldCard: React.FC<GoogleFormsFieldCardProps> = ({
                         options_config: [...cur, { label: `Option ${n}`, value: `option_${n}` }],
                       });
                     }}
-                    className="font-semibold text-blue-600 dark:text-[#5DD62C] hover:underline cursor-pointer"
+                    className="font-semibold text-blue-600 dark:text-accent hover:underline cursor-pointer"
                   >
                     + Add option
                   </button>

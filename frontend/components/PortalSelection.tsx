@@ -3,16 +3,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  ChevronDown,
-  GraduationCap,
-  ShieldCheck,
-  UserCheck,
-  X,
-} from "lucide-react";
+import { CheckCircle2, ChevronDown, X } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { ROLE_CONFIGS } from "@/lib/role-config";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -69,198 +60,121 @@ function PortalSelectionContent() {
   const hodHref = user && user.role === "hod" ? "/hod" : "/login/hod";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0A0A0A] text-[#0F172A] dark:text-[#F8FAFC] transition-colors duration-200 selection:bg-[#337418]/15 dark:selection:bg-[#5DD62C]/20">
+    <div className="min-h-screen flex flex-col bg-surface-elevated text-text-primary transition-colors duration-150">
       {/* Top Navigation Header */}
-      <header className="w-full border-b border-[#E2E8F0] dark:border-[#1F1F1F] bg-white/95 dark:bg-[#0F0F0F]/95 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <header className="w-full border-b border-border-subtle bg-surface">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <FineWorksBrand showDepartment size="md" />
           <ThemeToggle size="sm" />
         </div>
       </header>
 
       {/* Main Portal Landing Content */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col justify-center">
         {/* Signed-out Confirmation Notice */}
         {justSignedOut && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-[#337418]/25 dark:border-[#5DD62C]/30 bg-[#337418]/[0.06] dark:bg-[#5DD62C]/[0.08] px-4 py-3 flex items-center justify-between gap-3"
+            className="mb-6 rounded-md border border-border bg-surface px-4 py-2.5 flex items-center justify-between gap-3"
           >
-            <div className="flex items-center gap-2.5 text-sm font-medium text-[#225010] dark:text-[#7CE84E]">
-              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-sm text-text-primary">
+              <CheckCircle2 className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
               <span>You have been signed out safely.</span>
             </div>
             <button
               type="button"
               onClick={() => setDismissed(true)}
               aria-label="Dismiss sign-out notice"
-              className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#475569] dark:text-[#9CA3AF] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded text-text-muted hover:text-text-primary hover:bg-surface-hover transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
-        {/* Institutional Portal Title Block */}
-        <section className="text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E2E8F0] dark:border-[#262626] bg-white dark:bg-[#141414] text-xs font-medium text-[#475569] dark:text-[#A1A1AA]">
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-[#337418] dark:bg-[#5DD62C]"
-              aria-hidden="true"
-            />
-            <span>Sri Sairam Engineering College · Dept. of CCE</span>
-          </div>
-
-          <h1 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-white">
-            CCE PGPA Portal
-          </h1>
-
-          <p className="mt-2.5 text-sm sm:text-base text-[#475569] dark:text-[#A1A1AA] leading-relaxed">
-            Program Grade Point Average portal for academic submissions, mentoring, and department review.
+        {/* Institutional Title Block */}
+        <section className="mb-8">
+          <h1 className="pgpa-h1 text-text-primary">CCE PGPA Portal</h1>
+          <p className="mt-1.5 text-sm text-text-secondary">
+            Select your institutional role to access PGPA submissions, reviews, and records.
           </p>
         </section>
 
         {/* Primary Two-Option Login Hierarchy */}
-        <section
-          aria-label="Portal login options"
-          className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 items-start"
-        >
-          {/* 1. Student Login Card */}
-          <Link
+        <section aria-label="Portal login options" className="space-y-4">
+          {/* 1. Student Login Panel */}
+          <div
             id="portal-card-student"
-            href={studentHref}
-            className="group flex flex-col justify-between rounded-2xl border border-[#E2E8F0] dark:border-[#242424] bg-white dark:bg-[#141414] p-6 sm:p-7 shadow-xs hover:border-[#337418]/70 dark:hover:border-[#5DD62C]/60 hover:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#337418] dark:focus-visible:ring-[#5DD62C]"
+            className="rounded-lg border border-border-subtle bg-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#337418]/10 dark:bg-[#5DD62C]/12 text-[#337418] dark:text-[#5DD62C] flex items-center justify-center">
-                  <GraduationCap className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#F1F5F9] dark:bg-[#1F1F1F] text-[#475569] dark:text-[#A1A1AA]">
-                  Student
-                </span>
-              </div>
-
-              <h2 className="mt-5 text-lg font-semibold text-[#0F172A] dark:text-white">
-                Student Login
-              </h2>
-
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#A1A1AA] leading-relaxed">
-                Submit PGPA achievements, upload verification evidence, and track semester progress.
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-text-primary">Student Login</h2>
+              <p className="mt-1 text-sm text-text-secondary">
+                Submit PGPA achievements and track your progress.
               </p>
             </div>
+            <Link
+              href={studentHref}
+              className="inline-flex items-center justify-center shrink-0 min-h-[40px] px-5 py-2 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Student Login
+            </Link>
+          </div>
 
-            <div className="mt-6 min-h-[44px] w-full rounded-xl bg-[#337418] group-hover:bg-[#285E12] dark:bg-[#5DD62C] dark:group-hover:bg-[#4DC420] text-white dark:text-[#0A0A0A] px-4 py-2.5 text-sm font-semibold flex items-center justify-between transition-colors">
-              <span>Continue as Student</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </div>
-          </Link>
-
-          {/* 2. Faculty Login Card (Reveals Mentor Login & HOD Login) */}
+          {/* 2. Faculty Login Panel (Expands Mentor Login & HOD Login) */}
           <div
             id="portal-card-faculty"
-            className={`rounded-2xl border bg-white dark:bg-[#141414] p-6 sm:p-7 transition-all duration-200 ${
-              facultyOpen
-                ? "border-[#337418] dark:border-[#5DD62C] shadow-md"
-                : "border-[#E2E8F0] dark:border-[#242424] shadow-xs hover:border-[#0F172A]/35 dark:hover:border-white/25 hover:shadow-md"
-            }`}
+            className="rounded-lg border border-border-subtle bg-surface p-5 sm:p-6"
           >
-            <button
-              type="button"
-              onClick={() => setFacultyOpen((prev) => !prev)}
-              aria-expanded={facultyOpen}
-              aria-controls="faculty-role-options"
-              className="w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#337418] dark:focus-visible:ring-[#5DD62C] rounded-xl"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#0F172A]/[0.06] dark:bg-white/[0.08] text-[#0F172A] dark:text-white flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#F1F5F9] dark:bg-[#1F1F1F] text-[#475569] dark:text-[#A1A1AA]">
-                  Faculty
-                </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="min-w-0">
+                <h2 className="text-base font-semibold text-text-primary">Faculty Login</h2>
+                <p className="mt-1 text-sm text-text-secondary">
+                  For Department Mentors and Head of Department.
+                </p>
               </div>
-
-              <h2 className="mt-5 text-lg font-semibold text-[#0F172A] dark:text-white">
-                Faculty Login
-              </h2>
-
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#A1A1AA] leading-relaxed">
-                Access faculty evaluation workflows as a Department Mentor or Head of Department.
-              </p>
-
-              <div
-                className={`mt-6 min-h-[44px] w-full rounded-xl px-4 py-2.5 text-sm font-semibold flex items-center justify-between transition-colors ${
-                  facultyOpen
-                    ? "bg-[#F1F5F9] dark:bg-[#202020] text-[#0F172A] dark:text-white border border-[#CBD5E1] dark:border-[#303030]"
-                    : "bg-[#0F172A] hover:bg-[#1E293B] text-white dark:bg-[#F8FAFC] dark:hover:bg-[#E2E8F0] dark:text-[#0A0A0A]"
-                }`}
+              <button
+                type="button"
+                onClick={() => setFacultyOpen((prev) => !prev)}
+                aria-expanded={facultyOpen}
+                aria-controls="faculty-role-options"
+                className="inline-flex items-center justify-center gap-2 shrink-0 min-h-[40px] px-5 py-2 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-active text-accent-foreground text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
-                <span>{facultyOpen ? "Select Faculty Role" : "Faculty Login"}</span>
+                <span>Faculty Login</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-4 h-4 transition-transform duration-150 ${
                     facultyOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
                 />
-              </div>
-            </button>
+              </button>
+            </div>
 
-            {/* Revealed Mentor & HOD Login Options */}
             {facultyOpen && (
               <div
                 id="faculty-role-options"
-                className="mt-4 pt-4 border-t border-[#E2E8F0] dark:border-[#242424] space-y-2.5"
+                className="mt-4 pt-4 border-t border-border-subtle grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
                 <Link
                   id="portal-card-mentor"
                   href={mentorHref}
-                  className="group/role min-h-[56px] w-full rounded-xl border border-[#E2E8F0] dark:border-[#2A2A2A] bg-[#F8FAFC] dark:bg-[#191919] hover:border-[#337418] dark:hover:border-[#5DD62C] hover:bg-[#337418]/[0.04] dark:hover:bg-[#5DD62C]/[0.06] px-4 py-3 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#337418] dark:focus-visible:ring-[#5DD62C]"
+                  className="rounded-md border border-border-subtle bg-surface-elevated hover:border-accent hover:bg-surface-hover px-4 py-3 flex flex-col justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-[#337418]/10 dark:bg-[#5DD62C]/12 text-[#337418] dark:text-[#5DD62C] flex items-center justify-center shrink-0">
-                      <UserCheck className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#0F172A] dark:text-white">
-                        Mentor Login
-                      </div>
-                      <div className="text-xs text-[#64748B] dark:text-[#9CA3AF] truncate">
-                        Review submissions &amp; mentor cohorts
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowRight
-                    className="w-4 h-4 shrink-0 text-[#64748B] dark:text-[#9CA3AF] group-hover/role:text-[#337418] dark:group-hover/role:text-[#5DD62C] group-hover/role:translate-x-0.5 transition-all"
-                    aria-hidden="true"
-                  />
+                  <span className="text-sm font-semibold text-text-primary">Mentor Login</span>
+                  <span className="mt-0.5 text-xs text-text-secondary">
+                    Review submissions and mentor cohorts.
+                  </span>
                 </Link>
 
                 <Link
                   id="portal-card-hod"
                   href={hodHref}
-                  className="group/role min-h-[56px] w-full rounded-xl border border-[#E2E8F0] dark:border-[#2A2A2A] bg-[#F8FAFC] dark:bg-[#191919] hover:border-[#337418] dark:hover:border-[#5DD62C] hover:bg-[#337418]/[0.04] dark:hover:bg-[#5DD62C]/[0.06] px-4 py-3 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#337418] dark:focus-visible:ring-[#5DD62C]"
+                  className="rounded-md border border-border-subtle bg-surface-elevated hover:border-accent hover:bg-surface-hover px-4 py-3 flex flex-col justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-[#337418]/10 dark:bg-[#5DD62C]/12 text-[#337418] dark:text-[#5DD62C] flex items-center justify-center shrink-0">
-                      <Building2 className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#0F172A] dark:text-white">
-                        HOD Login
-                      </div>
-                      <div className="text-xs text-[#64748B] dark:text-[#9CA3AF] truncate">
-                        Department oversight &amp; analytics
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowRight
-                    className="w-4 h-4 shrink-0 text-[#64748B] dark:text-[#9CA3AF] group-hover/role:text-[#337418] dark:group-hover/role:text-[#5DD62C] group-hover/role:translate-x-0.5 transition-all"
-                    aria-hidden="true"
-                  />
+                  <span className="text-sm font-semibold text-text-primary">HOD Login</span>
+                  <span className="mt-0.5 text-xs text-text-secondary">
+                    Department oversight and analytics.
+                  </span>
                 </Link>
               </div>
             )}
@@ -268,7 +182,7 @@ function PortalSelectionContent() {
         </section>
       </main>
 
-      {/* Discreet Admin Login Entry Preserved in Footer */}
+      {/* Institutional Footer */}
       <FineWorksFooter enableAdminLoginEntry={true} />
     </div>
   );
@@ -276,18 +190,12 @@ function PortalSelectionContent() {
 
 function PortalSelectionFallback() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0A0A0A]">
-      <div className="w-full h-16 border-b border-[#E2E8F0] dark:border-[#1F1F1F] bg-white dark:bg-[#0F0F0F]" />
-      <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 flex flex-col justify-center">
-        <div className="h-24 max-w-md mx-auto w-full rounded-xl bg-black/5 dark:bg-white/5 animate-pulse" />
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {[1, 2].map((i) => (
-            <div
-              key={i}
-              className="h-56 rounded-2xl border border-[#E2E8F0] dark:border-[#242424] bg-white dark:bg-[#141414] animate-pulse"
-            />
-          ))}
-        </div>
+    <div className="min-h-screen flex flex-col bg-surface-elevated">
+      <div className="w-full h-16 border-b border-border-subtle bg-surface" />
+      <div className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-12 flex flex-col justify-center space-y-4">
+        <div className="h-14 w-64 rounded bg-surface border border-border-subtle animate-pulse" />
+        <div className="h-24 rounded-lg bg-surface border border-border-subtle animate-pulse" />
+        <div className="h-24 rounded-lg bg-surface border border-border-subtle animate-pulse" />
       </div>
     </div>
   );

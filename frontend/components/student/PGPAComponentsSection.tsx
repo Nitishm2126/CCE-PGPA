@@ -237,7 +237,7 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
           {/* Semester Selector */}
           {semesters.length > 0 && onSemesterChange && (
             <div className="flex items-center gap-2 bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-[#2e2e2e] rounded-xl px-3 h-10 shrink-0">
-              <svg className="h-4 w-4 text-[#E69528] dark:text-[#5DD62C] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <svg className="h-4 w-4 text-accent dark:text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
                 <line x1="16" x2="16" y1="2" y2="6" />
                 <line x1="8" x2="8" y1="2" y2="6" />
@@ -273,7 +273,7 @@ export const PGPAComponentsSection: React.FC<PGPAComponentsSectionProps> = ({
                   onClick={() => setSelectedSemesterTab(tab.id)}
                   className={`shrink-0 rounded-xl px-3.5 py-2 text-xs transition-all cursor-pointer min-h-[38px] ${
                     isSelected
-                      ? "bg-[#FFB347]/20 dark:bg-[#222222] text-[#1E2A33] dark:text-[#5DD62C] border border-[#FFB347]/70 dark:border-[#5DD62C]/40 font-semibold"
+                      ? "bg-accent/20 dark:bg-[#222222] text-[#1E2A33] dark:text-accent border border-accent/70 dark:border-accent/40 font-semibold"
                       : "bg-white dark:bg-[#202020] border border-slate-200 dark:border-[#2e2e2e] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-[#F8F8F8] font-medium"
                   }`}
                 >

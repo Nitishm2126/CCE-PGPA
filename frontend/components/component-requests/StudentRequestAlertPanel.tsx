@@ -54,7 +54,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
         key={req.id}
         className={`rounded-2xl border p-4 sm:p-5 transition-colors ${
           prominent
-            ? "border-[#FFB347]/70 dark:border-[#5DD62C]/40 bg-white dark:bg-[#181818] shadow-xs"
+            ? "border-accent/70 dark:border-accent/40 bg-white dark:bg-[#181818] shadow-xs"
             : "border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818]"
         }`}
       >
@@ -63,10 +63,10 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
                 isSubmitted
-                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-[#5DD62C] border-emerald-200 dark:border-emerald-800/60"
+                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-accent border-emerald-200 dark:border-emerald-800/60"
                   : isExpired
                   ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60"
-                  : "bg-[#FFB347]/20 dark:bg-[#5DD62C]/15 text-[#1E2A33] dark:text-[#5DD62C] border-[#FFB347]/50 dark:border-[#5DD62C]/30"
+                  : "bg-accent/20 dark:bg-accent/15 text-[#1E2A33] dark:text-accent border-accent/50 dark:border-accent/30"
               }`}
             >
               <ComponentIcon slug={req.component_slug} className="w-5 h-5" />
@@ -78,12 +78,12 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
                   {req.component_name}
                 </span>
                 {prominent && (
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-[#5DD62C]/15 text-[#2a6113] dark:text-[#5DD62C] border border-emerald-200 dark:border-[#5DD62C]/30">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-accent/15 text-[#2a6113] dark:text-accent border border-emerald-200 dark:border-accent/30">
                     New Request
                   </span>
                 )}
                 {isSubmitted ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-[#5DD62C] border border-emerald-200 dark:border-emerald-800/60">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-accent border border-emerald-200 dark:border-emerald-800/60">
                     <CheckCircle2 className="w-3 h-3" />
                     Submitted
                   </span>
@@ -143,7 +143,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
                     onClick={() =>
                       setExpandedMsgIds((prev) => ({ ...prev, [req.id]: !prev[req.id] }))
                     }
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#E69528] dark:text-[#5DD62C] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-accent dark:text-accent hover:underline cursor-pointer"
                   >
                     <span>{isExpanded ? "Hide instructions" : "Read full instructions"}</span>
                     {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -172,7 +172,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
             )}
 
             {isSubmitted ? (
-              <span className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-[#5DD62C] text-[13px] font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-accent text-[13px] font-semibold">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Submitted</span>
               </span>
@@ -183,7 +183,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
                 onClick={() => onSubmitNow(req)}
                 className={`inline-flex items-center gap-1.5 px-4 h-10 rounded-xl text-[13px] font-semibold transition-all ${
                   canSubmit
-                    ? "bg-[#337418] hover:bg-[#295f13] text-white dark:bg-[#5DD62C] dark:hover:bg-[#4cb824] dark:text-[#0F0F0F] active:scale-[0.98] cursor-pointer"
+                    ? "bg-accent hover:bg-accent-hover text-white dark:bg-accent dark:hover:bg-accent-hover dark:text-white active:scale-[0.98] cursor-pointer"
                     : "bg-slate-200 dark:bg-[#252525] text-slate-500 dark:text-[#808080] border border-slate-300 dark:border-[#333] cursor-not-allowed opacity-70"
                 }`}
               >
@@ -215,7 +215,7 @@ export const StudentRequestAlertPanel: React.FC<StudentRequestAlertPanelProps> =
             className="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-[#1a1a1a] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Bell className="w-4 h-4 text-[#337418] dark:text-[#5DD62C] shrink-0" />
+              <Bell className="w-4 h-4 text-accent dark:text-accent shrink-0" />
               <span className="text-[13px] font-semibold text-slate-900 dark:text-[#F8F8F8] truncate">
                 Active Submission Requests ({secondaryRequests.length})
               </span>

@@ -244,7 +244,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
       <div className="rounded-2xl border border-slate-200 dark:border-[#292929] bg-white dark:bg-[#181818] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div>
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-[#5DD62C]" />
+            <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-accent" />
             <h2 className="pgpa-h2 text-slate-900 dark:text-[#F5F5F5]">
               CCE Events &amp; Forms
             </h2>
@@ -260,7 +260,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
         <button
           type="button"
           onClick={handleCreateNewEvent}
-          className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] hover:bg-blue-700 dark:hover:bg-[#4cb824] text-white dark:text-black font-semibold text-xs px-4 py-2 shadow-2xs active:scale-[0.98] transition-all cursor-pointer min-h-[38px] inline-flex items-center justify-center gap-1.5"
+          className="rounded-xl bg-blue-600 dark:bg-accent hover:bg-blue-700 dark:hover:bg-accent-hover text-white dark:text-white font-semibold text-xs px-4 py-2 shadow-2xs active:scale-[0.98] transition-all cursor-pointer min-h-[38px] inline-flex items-center justify-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Event</span>
@@ -284,7 +284,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${statusFilter === tab.id
-                  ? "bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black shadow-2xs"
+                  ? "bg-blue-600 dark:bg-accent text-white dark:text-white shadow-2xs"
                   : "bg-slate-100 dark:bg-[#202020] text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900"
                   }`}
               >
@@ -424,7 +424,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
             <button
               type="button"
               onClick={handleCreateNewEvent}
-              className="rounded-xl bg-blue-600 dark:bg-[#5DD62C] text-white dark:text-black font-semibold text-xs px-4 py-2 cursor-pointer shadow-2xs hover:opacity-90 inline-flex items-center gap-1.5"
+              className="rounded-xl bg-blue-600 dark:bg-accent text-white dark:text-white font-semibold text-xs px-4 py-2 cursor-pointer shadow-2xs hover:opacity-90 inline-flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Event in CCE Forms</span>
@@ -483,7 +483,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                     {/* Title & Category & Subtitle */}
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-[#5DD62C]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-accent">
                           {evt.custom_category || evt.category}
                         </span>
                         {evt.attachments && evt.attachments.length > 0 && (
@@ -503,7 +503,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                         {evt.title}
                       </h3>
                       {evt.subtitle && (
-                        <p className="text-xs text-blue-600 dark:text-[#5DD62C] font-medium line-clamp-1">
+                        <p className="text-xs text-blue-600 dark:text-accent font-medium line-clamp-1">
                           {evt.subtitle}
                         </p>
                       )}
@@ -551,7 +551,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                             <FileSpreadsheet className="w-3.5 h-3.5 text-slate-400" />
                             <span>Responses</span>
                           </span>
-                          <span className="font-mono font-bold text-blue-600 dark:text-[#5DD62C]">
+                          <span className="font-mono font-bold text-blue-600 dark:text-accent">
                             {subCount} {hasCapacity ? `/ ${evt.registration_capacity}` : ""}
                             {isFull && <span className="ml-1 text-[10px] text-rose-500 font-bold">(Full)</span>}
                           </span>
@@ -563,7 +563,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                                 ? "bg-rose-500"
                                 : capacityRatio > 80
                                   ? "bg-amber-500"
-                                  : "bg-blue-600 dark:bg-[#5DD62C]"
+                                  : "bg-blue-600 dark:bg-accent"
                                 }`}
                               style={{ width: `${capacityRatio}%` }}
                             />
@@ -588,7 +588,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                       <button
                         type="button"
                         onClick={() => handleOpenResponses(evt)}
-                        className="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-[#5DD62C]/10 hover:bg-blue-100 dark:hover:bg-[#5DD62C]/20 text-blue-700 dark:text-[#5DD62C] font-semibold text-xs transition-all cursor-pointer text-center inline-flex items-center justify-center gap-1.5"
+                        className="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-accent/10 hover:bg-blue-100 dark:hover:bg-accent/20 text-blue-700 dark:text-accent font-semibold text-xs transition-all cursor-pointer text-center inline-flex items-center justify-center gap-1.5"
                       >
                         <BarChart3 className="w-3.5 h-3.5" />
                         <span>Responses ({subCount})</span>
@@ -761,7 +761,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                   className={`h-10 w-10 shrink-0 rounded-xl flex items-center justify-center ${
                     pendingLifecycleAction.action === "close"
                       ? "bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400"
-                      : "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-[#5DD62C]"
+                      : "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-accent"
                   }`}
                 >
                   {pendingLifecycleAction.action === "publish" ? (
@@ -791,7 +791,7 @@ export const AdminEventsConsole: React.FC<AdminEventsConsoleProps> = ({ userRole
                   <>
                     <p>Eligible students will immediately be able to view and submit this CCE Forms event.</p>
                     {pendingLifecycleAction.event.notify_students && (
-                      <p className="inline-flex items-start gap-1.5 text-emerald-700 dark:text-[#5DD62C] font-semibold">
+                      <p className="inline-flex items-start gap-1.5 text-emerald-700 dark:text-accent font-semibold">
                         <Bell className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                         <span>Student in-app notification is enabled and will dispatch to the target cohort.</span>
                       </p>
