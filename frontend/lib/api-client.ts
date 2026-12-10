@@ -416,6 +416,8 @@ export const api = {
         "/auth/logout",
         {
           method: "POST",
+          body: JSON.stringify({}),
+          keepalive: true,
         },
         token
       );

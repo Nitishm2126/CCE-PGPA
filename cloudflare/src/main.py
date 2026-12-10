@@ -44,6 +44,7 @@ from security import (
     encrypt_token,
     generate_oauth_state,
     hash_password,
+    is_token_revoked,
     revoke_token,
     verify_firebase_id_token,
     verify_google_id_token,
@@ -204,7 +205,9 @@ class Default(WorkerEntrypoint):
         except Exception:
             pass
 
-        # 2. Try Firebase ID token (RS256) fallback for Admin
+        # 2. Try Firebase ID token (RS256) fallback
+        if is_token_revoked(token):
+            return None
         try:
             parts = token.split(".")
             if len(parts) == 3:
@@ -579,6 +582,12 @@ class Default(WorkerEntrypoint):
                 "accessible_portals": portals,
             })
 
+        if path == "/api/v1/auth/logout" and method == "POST":
+            auth_header = request.headers.get("Authorization") or request.headers.get("authorization") or ""
+            if auth_header.startswith("Bearer "):
+                revoke_token(auth_header[7:].strip())
+            return json_response({"message": "Signed out successfully."}, extra_headers={"Cache-Control": "no-store"})
+
         # Require authenticated user for subsequent endpoints
         current_user = await self.get_current_user(request, dal) if dal else None
 
@@ -659,12 +668,6 @@ class Default(WorkerEntrypoint):
                 "must_change_password": bool(current_user["must_change_password"]),
                 "accessible_portals": portals,
             })
-
-        if path == "/api/v1/auth/logout" and method == "POST":
-            auth_header = request.headers.get("Authorization", "")
-            if auth_header.startswith("Bearer "):
-                revoke_token(auth_header[7:].strip())
-            return json_response({"message": "Signed out successfully."})
 
         if path == "/api/v1/auth/change-password" and method == "POST":
             if not current_user:

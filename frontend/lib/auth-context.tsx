@@ -107,6 +107,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (fbUser) {
         try {
+          // Prefer existing valid Worker session JWT on page refresh to avoid unnecessary token churn
+          const existingJwt = getStoredToken();
+          if (existingJwt) {
+            try {
+              const userData = await api.getMe(existingJwt);
+              if (isMounted && !isLoggingOutRef.current && !isLoggingInRef.current) {
+                setToken(existingJwt);
+                setUser(userData);
+                setIsProvisioned(true);
+              }
+              return;
+            } catch {
+              // Stored Worker JWT is missing/expired; fall through to Firebase ID token
+            }
+          }
+
           const idToken = await fbUser.getIdToken();
           if (!isMounted || isLoggingOutRef.current || isLoggingInRef.current) return;
           setToken(idToken);
@@ -133,7 +149,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setUser(null);
             setIsProvisioned(false);
           }
+        } finally {
+          if (isMounted) {
+            setIsLoading(false);
+          }
         }
+        return;
       } else {
         if (isMounted) {
           if (isLoggingOutRef.current) {
@@ -196,6 +217,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     password: string,
     portalRole?: UserRole
   ): Promise<UserResponse | null> => {
+    if (isLoggingInRef.current) {
+      return null;
+    }
     setIsLoading(true);
     setError(null);
     isLoggingInRef.current = true;
@@ -383,9 +407,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [token]);
 
   const logout = async (): Promise<void> => {
+    if (isLoggingOutRef.current) return;
     setIsLoggingOut(true);
     isLoggingOutRef.current = true;
     setIsLoading(true);
+
+    const activeToken = token || getStoredToken();
 
     // 1. Immediately and synchronously flush stored token and in-memory caches
     clearStoredToken();
@@ -413,14 +440,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsProvisioned(false);
     setError(null);
 
-    // 4. Perform asynchronous remote sign-outs
+    // 4. Perform asynchronous remote sign-outs (keepalive prevents ERR_CONNECTION_CLOSED on redirect)
     try {
       const activeAuth = getFirebaseAuth() || firebaseAuth;
       if (activeAuth && activeAuth.currentUser) {
         await firebaseSignOut(activeAuth).catch(() => {});
       }
-      if (token) {
-        await api.logout(token).catch(() => {});
+      if (activeToken) {
+        await api.logout(activeToken).catch(() => {});
       }
     } catch {
       // Best-effort remote session revocation
