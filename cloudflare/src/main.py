@@ -20,7 +20,9 @@ from drive import (
     download_evidence_file,
     exchange_code_for_tokens,
     get_or_create_folder,
+    get_or_create_folder_with_status,
     refresh_access_token,
+    resolve_student_drive_folder,
     upload_evidence_file,
 )
 from firebase_admin_auth import create_or_update_firebase_user, update_firebase_password
@@ -832,6 +834,66 @@ class Default(WorkerEntrypoint):
         # ======================================================================
         # 3. Student Portal Endpoints (/api/v1/students/*)
         # ======================================================================
+        if path == "/api/v1/students/me/drive-folder" and method == "GET":
+            if not current_user or current_user.get("role") != "student":
+                return error_response("Forbidden: Student access required", 403)
+            sp = await dal.first(
+                "SELECT register_number, google_drive_folder_id FROM student_profiles WHERE user_id = ?",
+                current_user["id"],
+            )
+            folder_id = (sp.get("google_drive_folder_id") or "").strip() if sp else ""
+            if not folder_id:
+                return json_response(
+                    {
+                        "available": False,
+                        "status": "pending",
+                        "message": "Your document folder is being prepared.",
+                        "folder_id": None,
+                        "folder_url": None,
+                        "folder_name": None,
+                        "semester_folders": [],
+                    },
+                    extra_headers={"Cache-Control": "private, no-store"},
+                )
+
+            reg = (sp.get("register_number") or "STUDENT") if sp else "STUDENT"
+            clean_reg = re.sub(r"[^A-Za-z0-9]", "", reg).upper()
+            clean_name = re.sub(r"[^A-Za-z0-9]+", "_", (current_user.get("full_name") or "STUDENT")).strip("_").upper()
+            folder_name = f"{clean_reg}_{clean_name}"
+
+            sem_rows = await dal.query(
+                """SELECT ssf.semester_id, s.semester_number, s.display_name,
+                          ssf.drive_folder_id, ssf.drive_folder_name
+                   FROM student_semester_folders ssf
+                   JOIN semesters s ON ssf.semester_id = s.id
+                   WHERE ssf.student_id = ?
+                   ORDER BY s.semester_number ASC""",
+                current_user["id"],
+            )
+            semester_folders = [
+                {
+                    "semester_id": r["semester_id"],
+                    "semester_number": r["semester_number"],
+                    "display_name": r["display_name"],
+                    "folder_name": r["drive_folder_name"],
+                    "folder_id": r["drive_folder_id"],
+                    "folder_url": f"https://drive.google.com/drive/folders/{r['drive_folder_id']}",
+                }
+                for r in sem_rows
+                if r.get("drive_folder_id")
+            ]
+            return json_response(
+                {
+                    "available": True,
+                    "status": "ready",
+                    "folder_id": folder_id,
+                    "folder_name": folder_name,
+                    "folder_url": f"https://drive.google.com/drive/folders/{folder_id}",
+                    "semester_folders": semester_folders,
+                },
+                extra_headers={"Cache-Control": "private, no-store"},
+            )
+
         if path == "/api/v1/students/me" and method == "GET":
             if not current_user or current_user.get("role") != "student":
                 return error_response("Forbidden: Student access required", 403)
@@ -2521,6 +2583,173 @@ class Default(WorkerEntrypoint):
                     return error_response("Component not found", 404)
                 return json_response(updated)
 
+        admin_sem_provision = re.match(r"^/api/v1/admin/semesters/([a-zA-Z0-9_\-]+)/provision-drive$", path)
+        if admin_sem_provision and method == "POST":
+            sem_id = admin_sem_provision.group(1)
+            if not current_user or current_user.get("role") != "admin":
+                return error_response("Forbidden: Admin privileges required", 403)
+
+            sem = await dal.first(
+                "SELECT id, semester_number, display_name, is_enabled FROM semesters WHERE id = ?",
+                sem_id,
+            )
+            if not sem:
+                return error_response("Semester not found", 404)
+
+            cred = await dal.get_oauth_credential("google_drive")
+            if not cred or not cred.get("encrypted_refresh_token"):
+                return error_response(
+                    "Google Drive OAuth credentials not found. Please connect Google Drive first.",
+                    400,
+                )
+
+            try:
+                refresh_tok = decrypt_token(cred["encrypted_refresh_token"], jwt_secret)
+                client_id = cred.get("client_id") or getattr(self.env, "GOOGLE_OAUTH_CLIENT_ID", "")
+                client_sec = getattr(self.env, "GOOGLE_OAUTH_CLIENT_SECRET", "")
+                acc_tok = await refresh_access_token(client_id, client_sec, refresh_tok)
+            except Exception as e:
+                logger.error("Drive token refresh failed for semester provisioning: %s", e)
+                return error_response(f"Drive token refresh failed: {str(e)}", 502)
+
+            drive_root_id = getattr(self.env, "GOOGLE_DRIVE_FOLDER_ID", "1Qdkvrmb8XDZQSEAhSbrbuIRzaYbR2gWI")
+            target_sem_folder_name = f"Semester {sem['semester_number']}"
+
+            all_students = await dal.query(
+                """SELECT u.id as student_id, u.full_name as student_name,
+                          sp.register_number, sp.google_drive_folder_id as db_folder_id
+                   FROM users u
+                   JOIN student_profiles sp ON u.id = sp.user_id
+                   WHERE u.role = 'student'
+                   ORDER BY sp.register_number ASC"""
+            )
+
+            retry_ids = body.get("student_ids")
+            if isinstance(retry_ids, list) and len(retry_ids) > 0:
+                retry_set = {str(x) for x in retry_ids}
+                target_students = [s for s in all_students if s["student_id"] in retry_set]
+                offset = 0
+                limit = len(target_students)
+            else:
+                offset = max(0, int(body.get("offset") or 0))
+                limit = max(1, min(20, int(body.get("limit") or 15)))
+                target_students = all_students[offset : offset + limit]
+
+            existing_sem_rows = await dal.query(
+                "SELECT student_id, drive_folder_id FROM student_semester_folders WHERE semester_id = ?",
+                sem_id,
+            )
+            existing_sem_map = {
+                r["student_id"]: r["drive_folder_id"]
+                for r in existing_sem_rows
+                if r.get("drive_folder_id")
+            }
+
+            created = 0
+            reused = 0
+            failed = 0
+            failed_student_ids: List[str] = []
+            results: List[Dict[str, Any]] = []
+
+            for s in target_students:
+                sid = s["student_id"]
+                reg = s.get("register_number") or "STUDENT"
+                name = s.get("student_name") or "UNNAMED"
+                try:
+                    existing_sem_fid = existing_sem_map.get(sid)
+                    if existing_sem_fid:
+                        reused += 1
+                        results.append({
+                            "student_id": sid,
+                            "register_number": reg,
+                            "student_name": name,
+                            "folder_id": existing_sem_fid,
+                            "folder_name": target_sem_folder_name,
+                            "action_taken": "REUSED_EXISTING",
+                            "success": True,
+                        })
+                        continue
+
+                    student_fid, newly_set = await resolve_student_drive_folder(
+                        acc_tok,
+                        drive_root_id,
+                        reg,
+                        name,
+                        existing_db_folder_id=s.get("db_folder_id"),
+                    )
+                    if newly_set:
+                        await dal.execute(
+                            "UPDATE student_profiles SET google_drive_folder_id = ? WHERE user_id = ?",
+                            student_fid,
+                            sid,
+                        )
+
+                    sem_fid, was_created = await get_or_create_folder_with_status(
+                        acc_tok, target_sem_folder_name, student_fid
+                    )
+                    await dal.execute(
+                        """INSERT INTO student_semester_folders (id, student_id, semester_id, drive_folder_id, drive_folder_name, created_at, updated_at)
+                           VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                           ON CONFLICT(student_id, semester_id) DO UPDATE SET
+                             drive_folder_id = excluded.drive_folder_id,
+                             drive_folder_name = excluded.drive_folder_name,
+                             updated_at = CURRENT_TIMESTAMP""",
+                        str(uuid.uuid4()),
+                        sid,
+                        sem_id,
+                        sem_fid,
+                        target_sem_folder_name,
+                    )
+                    if was_created:
+                        created += 1
+                        action = "CREATED"
+                    else:
+                        reused += 1
+                        action = "REUSED_EXISTING"
+
+                    results.append({
+                        "student_id": sid,
+                        "register_number": reg,
+                        "student_name": name,
+                        "folder_id": sem_fid,
+                        "folder_name": target_sem_folder_name,
+                        "action_taken": action,
+                        "success": True,
+                    })
+                except Exception as exc:
+                    failed += 1
+                    failed_student_ids.append(sid)
+                    logger.error("Failed semester folder creation for %s (%s): %s", reg, target_sem_folder_name, exc)
+                    results.append({
+                        "student_id": sid,
+                        "register_number": reg,
+                        "student_name": name,
+                        "folder_id": None,
+                        "folder_name": target_sem_folder_name,
+                        "action_taken": "FAILED",
+                        "error": str(exc),
+                        "success": False,
+                    })
+
+            next_offset = offset + len(target_students)
+            has_more = (not isinstance(retry_ids, list) or len(retry_ids) == 0) and next_offset < len(all_students)
+            return json_response({
+                "semester_id": sem_id,
+                "semester_number": sem["semester_number"],
+                "display_name": sem["display_name"],
+                "folder_name": target_sem_folder_name,
+                "total_students": len(all_students),
+                "processed_in_batch": len(target_students),
+                "offset": offset,
+                "next_offset": next_offset,
+                "has_more": has_more,
+                "created": created,
+                "reused": reused,
+                "failed": failed,
+                "failed_student_ids": failed_student_ids,
+                "results": results,
+            })
+
         admin_sem_set_default = re.match(r"^/api/v1/admin/semesters/([a-zA-Z0-9_\-]+)/set-default$", path)
         if admin_sem_set_default:
             sem_id = admin_sem_set_default.group(1)
@@ -2986,11 +3215,49 @@ class Default(WorkerEntrypoint):
             if not current_user or current_user.get("role") != "admin":
                 return error_response("Forbidden: Admin privileges required", 403)
             cred = await dal.get_oauth_credential("google_drive")
+            sems = await dal.get_semesters(enabled_only=True)
+            target_sem_nums = [int(s["semester_number"]) for s in sems] or [1, 2, 3]
+            sem_id_to_num = {s["id"]: int(s["semester_number"]) for s in sems}
+
+            students = await dal.query(
+                """SELECT u.id as student_id, u.full_name as student_name,
+                          sp.register_number, sp.google_drive_folder_id
+                   FROM users u
+                   JOIN student_profiles sp ON u.id = sp.user_id
+                   WHERE u.role = 'student'
+                   ORDER BY sp.register_number ASC"""
+            )
+            sem_folders = await dal.query(
+                "SELECT student_id, semester_id, drive_folder_id FROM student_semester_folders"
+            )
+            sf_map: Dict[str, Dict[int, str]] = {}
+            for r in sem_folders:
+                snum = sem_id_to_num.get(r["semester_id"])
+                if snum is not None and r.get("drive_folder_id"):
+                    sf_map.setdefault(r["student_id"], {})[snum] = r["drive_folder_id"]
+
+            audit_students = []
+            for st in students:
+                sid = st["student_id"]
+                st_map = sf_map.get(sid, {})
+                sem_status = {}
+                for num in target_sem_nums:
+                    sem_status[f"Semester {num}"] = bool(st_map.get(num))
+                audit_students.append({
+                    "student_id": sid,
+                    "student_name": st.get("student_name") or "",
+                    "register_number": st.get("register_number") or "",
+                    "has_student_folder": bool(st.get("google_drive_folder_id")),
+                    "student_folder_id": st.get("google_drive_folder_id"),
+                    "semesters": sem_status,
+                })
+
             return json_response({
-                "total_students": 61,
-                "semesters_audited": [1, 2, 3],
+                "total_students": len(students),
+                "target_semesters": target_sem_nums,
                 "drive_connected": bool(cred and cred.get("encrypted_refresh_token")),
-                "message": "Semester Drive audit completed successfully",
+                "students": audit_students,
+                "message": f"Semester Drive audit completed across {len(students)} students.",
             })
 
         if path == "/api/v1/admin/drive/test-connection" and method == "POST":
@@ -3061,12 +3328,14 @@ class Default(WorkerEntrypoint):
             if method == "GET":
                 files = await dal.query(
                     """SELECT id, achievement_id, provider, drive_file_id, drive_folder_id,
-                              original_filename, mime_type, size_bytes, file_category, uploaded_by, created_at
+                              original_filename, mime_type, size_bytes, file_category, document_type, uploaded_by, created_at
                        FROM achievement_files WHERE achievement_id = ? ORDER BY created_at ASC""",
                     ach_id
                 )
                 for f in files:
                     f["content_url"] = f"/api/v1/files/{f['id']}/content"
+                    if f.get("document_type"):
+                        f["file_category"] = f["document_type"]
                 return json_response(files)
 
             if method == "POST":
@@ -3074,36 +3343,129 @@ class Default(WorkerEntrypoint):
                 if not file_bytes:
                     return error_response("No file provided in form data. Please attach a valid file in the 'file' field.", 400)
 
-                # Find student profile to get google_drive_folder_id
-                sp = await dal.first("SELECT google_drive_folder_id FROM student_profiles WHERE user_id = ?", ach["student_id"])
-                drive_folder_id = sp.get("google_drive_folder_id") if sp else None
-                if not drive_folder_id:
-                    drive_folder_id = getattr(self.env, "GOOGLE_DRIVE_FOLDER_ID", "1Qdkvrmb8XDZQSEAhSbrbuIRzaYbR2gWI")
+                if len(file_bytes) > 5 * 1024 * 1024:
+                    return error_response("File size exceeds the 5 MB maximum limit.", 400)
 
-                # Retrieve Google Drive credentials and upload
+                clean_category = (file_category or "certificate").strip().lower()
+                if clean_category in ("offer_letter", "completion_certificate"):
+                    is_pdf_file = (
+                        "pdf" in (mime_type or "").lower()
+                        or (filename or "").lower().endswith(".pdf")
+                    )
+                    if not is_pdf_file:
+                        label = "Offer Letter" if clean_category == "offer_letter" else "Completion Certificate"
+                        return error_response(f"{label} must be a valid PDF file.", 400)
+
+                # Resolve student's semester-specific Google Drive folder
+                sp = await dal.first(
+                    "SELECT register_number, google_drive_folder_id FROM student_profiles WHERE user_id = ?",
+                    ach["student_id"],
+                )
+                student_root_fid = (sp.get("google_drive_folder_id") or "").strip() if sp else ""
+                drive_root_id = getattr(self.env, "GOOGLE_DRIVE_FOLDER_ID", "1Qdkvrmb8XDZQSEAhSbrbuIRzaYbR2gWI")
+
+                sem_id = ach.get("semester_id")
+                sem_folder_rec = (
+                    await dal.first(
+                        "SELECT drive_folder_id FROM student_semester_folders WHERE student_id = ? AND semester_id = ?",
+                        ach["student_id"],
+                        sem_id,
+                    )
+                    if sem_id
+                    else None
+                )
+                target_folder_id = (
+                    (sem_folder_rec.get("drive_folder_id") or "").strip()
+                    if sem_folder_rec
+                    else ""
+                )
+
                 cred = await dal.get_oauth_credential("google_drive")
-                drive_file_id = f"gdrive_{uuid.uuid4().hex[:16]}"
-                if cred and cred.get("encrypted_refresh_token"):
-                    try:
-                        refresh_tok = decrypt_token(cred["encrypted_refresh_token"], jwt_secret)
-                        client_id = cred.get("client_id") or getattr(self.env, "GOOGLE_OAUTH_CLIENT_ID", "")
-                        client_sec = getattr(self.env, "GOOGLE_OAUTH_CLIENT_SECRET", "")
-                        acc_tok = await refresh_access_token(client_id, client_sec, refresh_tok)
-                        res_drive = await upload_evidence_file(acc_tok, file_bytes, filename, mime_type, drive_folder_id)
-                        drive_file_id = res_drive["drive_file_id"]
-                    except Exception as e:
-                        logger.warning("Google Drive live upload error: %s", e)
+                if not cred or not cred.get("encrypted_refresh_token"):
+                    return error_response(
+                        "Google Drive is not connected. Please contact an administrator to authorize Google Drive storage.",
+                        503,
+                    )
+
+                try:
+                    refresh_tok = decrypt_token(cred["encrypted_refresh_token"], jwt_secret)
+                    client_id = cred.get("client_id") or getattr(self.env, "GOOGLE_OAUTH_CLIENT_ID", "")
+                    client_sec = getattr(self.env, "GOOGLE_OAUTH_CLIENT_SECRET", "")
+                    acc_tok = await refresh_access_token(client_id, client_sec, refresh_tok)
+
+                    if not target_folder_id:
+                        if not student_root_fid:
+                            st_user = await dal.get_user_by_id(ach["student_id"])
+                            st_name = (st_user.get("full_name") if st_user else None) or "STUDENT"
+                            st_reg = (sp.get("register_number") if sp else None) or "STUDENT"
+                            student_root_fid, newly_set = await resolve_student_drive_folder(
+                                acc_tok, drive_root_id, st_reg, st_name
+                            )
+                            if newly_set:
+                                await dal.execute(
+                                    "UPDATE student_profiles SET google_drive_folder_id = ? WHERE user_id = ?",
+                                    student_root_fid,
+                                    ach["student_id"],
+                                )
+
+                        if sem_id:
+                            sem_row = await dal.first(
+                                "SELECT semester_number FROM semesters WHERE id = ?",
+                                sem_id,
+                            )
+                            if sem_row and sem_row.get("semester_number"):
+                                sem_folder_name = f"Semester {sem_row['semester_number']}"
+                                target_folder_id = await get_or_create_folder(
+                                    acc_tok, sem_folder_name, student_root_fid
+                                )
+                                await dal.execute(
+                                    """INSERT INTO student_semester_folders (id, student_id, semester_id, drive_folder_id, drive_folder_name, created_at, updated_at)
+                                       VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+                                       ON CONFLICT(student_id, semester_id) DO UPDATE SET
+                                         drive_folder_id = excluded.drive_folder_id,
+                                         drive_folder_name = excluded.drive_folder_name,
+                                         updated_at = CURRENT_TIMESTAMP""",
+                                    str(uuid.uuid4()),
+                                    ach["student_id"],
+                                    sem_id,
+                                    target_folder_id,
+                                    sem_folder_name,
+                                )
+
+                    if not target_folder_id:
+                        target_folder_id = student_root_fid or drive_root_id
+
+                    res_drive = await upload_evidence_file(acc_tok, file_bytes, filename, mime_type, target_folder_id)
+                    drive_file_id = res_drive["drive_file_id"]
+                except Exception as e:
+                    logger.error("Google Drive live upload error: %s", e)
+                    return error_response(f"Google Drive upload failed: {str(e)}. Please retry.", 502)
+
+                # If replacing a categorized document on a draft/rejected submission, remove prior record of same category
+                if ach.get("status") in ("draft", "rejected") and clean_category in ("offer_letter", "completion_certificate"):
+                    existing_cat_files = await dal.query(
+                        "SELECT id, drive_file_id FROM achievement_files WHERE achievement_id = ? AND LOWER(COALESCE(document_type, file_category)) = ?",
+                        ach_id,
+                        clean_category,
+                    )
+                    for ef in existing_cat_files:
+                        await dal.delete_file(ef["id"])
+                        if ef.get("drive_file_id"):
+                            try:
+                                await delete_evidence_file(acc_tok, ef["drive_file_id"])
+                            except Exception:
+                                pass
 
                 # Record file metadata in D1
                 rec = await dal.create_achievement_file(
                     achievement_id=ach_id,
                     provider="google_drive",
                     drive_file_id=drive_file_id,
-                    drive_folder_id=drive_folder_id,
+                    drive_folder_id=target_folder_id,
                     filename=filename,
                     mime_type=mime_type,
                     size_bytes=len(file_bytes),
-                    category=file_category,
+                    category=clean_category,
                     uploaded_by=current_user["id"],
                 )
 

@@ -65,6 +65,8 @@ import {
   StudentPGPAGradeRow,
   ManualComponentPointResponse,
   ManualPointCreatePayload,
+  StudentDriveFolderResponse,
+  SemesterDriveProvisionBatchResponse,
 } from "@/types/achievement";
 import {
   ComponentPointSettingsResponse,
@@ -627,7 +629,13 @@ export const api = {
   uploadEvidenceFile: async (
     achievementId: string,
     file: File,
-    category: "certificate" | "photo" | "supporting_document" = "certificate",
+    category:
+      | "certificate"
+      | "photo"
+      | "supporting_document"
+      | "offer_letter"
+      | "completion_certificate"
+      | string = "certificate",
     token?: string | null
   ): Promise<AchievementFileResponse> => {
     const url = `${API_BASE_URL}/achievements/${achievementId}/files`;
@@ -1450,6 +1458,32 @@ export const api = {
     return request<SemesterDriveProvisionResponse>(
       `/admin/semesters/provision-folders?dry_run=${dryRun}`,
       { method: "POST" },
+      token
+    );
+  },
+
+  adminProvisionSemesterDrive: async (
+    semesterId: string,
+    payload: { offset?: number; limit?: number; student_ids?: string[] },
+    token?: string | null
+  ): Promise<SemesterDriveProvisionBatchResponse> => {
+    return request<SemesterDriveProvisionBatchResponse>(
+      `/admin/semesters/${semesterId}/provision-drive`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+        timeoutMs: 60000,
+      },
+      token
+    );
+  },
+
+  getStudentDriveFolder: async (
+    token?: string | null
+  ): Promise<StudentDriveFolderResponse> => {
+    return request<StudentDriveFolderResponse>(
+      "/students/me/drive-folder",
+      { method: "GET" },
       token
     );
   },

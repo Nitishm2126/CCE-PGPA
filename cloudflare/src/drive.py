@@ -178,8 +178,8 @@ async def refresh_access_token(
     return data["access_token"]
 
 
-async def get_or_create_folder(access_token: str, folder_name: str, parent_id: str) -> str:
-    """Locates an existing private subfolder or creates it."""
+async def get_or_create_folder_with_status(access_token: str, folder_name: str, parent_id: str) -> Tuple[str, bool]:
+    """Locates an existing private subfolder or creates it. Returns (folder_id, created_bool)."""
     safe_name = folder_name.replace("'", "\\'")
     query = (
         f"mimeType = 'application/vnd.google-apps.folder' and "
@@ -194,7 +194,7 @@ async def get_or_create_folder(access_token: str, folder_name: str, parent_id: s
         data = json.loads(content.decode("utf-8"))
         files = data.get("files", [])
         if files:
-            return files[0]["id"]
+            return files[0]["id"], False
 
     # Create folder
     body = json.dumps({
@@ -214,8 +214,14 @@ async def get_or_create_folder(access_token: str, folder_name: str, parent_id: s
     )
     if c_status in (200, 201):
         res = json.loads(c_content.decode("utf-8"))
-        return res["id"]
+        return res["id"], True
     raise ValueError(f"Failed to create Google Drive folder: HTTP {c_status}")
+
+
+async def get_or_create_folder(access_token: str, folder_name: str, parent_id: str) -> str:
+    """Locates an existing private subfolder or creates it."""
+    folder_id, _ = await get_or_create_folder_with_status(access_token, folder_name, parent_id)
+    return folder_id
 
 
 async def list_subfolders(access_token: str, parent_id: str) -> List[Dict[str, str]]:

@@ -39,6 +39,21 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
   const [showLiveProvisionModal, setShowLiveProvisionModal] = useState<boolean>(false);
   const [studentSearch, setStudentSearch] = useState<string>("");
 
+  // Coordinated Semester-Open Drive Folder Progress
+  const [semDriveProgress, setSemDriveProgress] = useState<{
+    semesterId: string;
+    semesterName: string;
+    folderName: string;
+    totalStudents: number;
+    processed: number;
+    created: number;
+    reused: number;
+    failed: number;
+    failedStudentIds: string[];
+    status: "running" | "success" | "partial_failure" | "error";
+    errorMessage?: string;
+  } | null>(null);
+
   const fetchSemesters = useCallback(async () => {
     try {
       setLoading(true);
@@ -96,6 +111,114 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
     await executeToggle(semester.id, targetStatus);
   };
 
+  const runSemesterDriveProvisioning = async (
+    semesterId: string,
+    semesterName: string,
+    retryStudentIds?: string[]
+  ) => {
+    let offset = 0;
+    let totalStudents = retryStudentIds?.length || 0;
+    let processed = 0;
+    let created = 0;
+    let reused = 0;
+    let failed = 0;
+    const failedIds: string[] = [];
+    let folderName = semesterName;
+
+    setSemDriveProgress({
+      semesterId,
+      semesterName,
+      folderName,
+      totalStudents,
+      processed: 0,
+      created: 0,
+      reused: 0,
+      failed: 0,
+      failedStudentIds: [],
+      status: "running",
+    });
+
+    try {
+      while (true) {
+        const res = await api.adminProvisionSemesterDrive(
+          semesterId,
+          retryStudentIds && retryStudentIds.length > 0
+            ? { student_ids: retryStudentIds }
+            : { offset, limit: 15 },
+          token
+        );
+        folderName = res.folder_name || folderName;
+        totalStudents = retryStudentIds?.length || res.total_students;
+        processed += res.processed_in_batch;
+        created += res.created;
+        reused += res.reused;
+        failed += res.failed;
+        if (res.failed_student_ids?.length) {
+          failedIds.push(...res.failed_student_ids);
+        }
+
+        setSemDriveProgress({
+          semesterId,
+          semesterName,
+          folderName,
+          totalStudents,
+          processed,
+          created,
+          reused,
+          failed,
+          failedStudentIds: [...failedIds],
+          status: "running",
+        });
+
+        if (!res.has_more || (retryStudentIds && retryStudentIds.length > 0)) {
+          break;
+        }
+        offset = res.next_offset;
+      }
+
+      const finalStatus = failed > 0 ? "partial_failure" : "success";
+      setSemDriveProgress({
+        semesterId,
+        semesterName,
+        folderName,
+        totalStudents,
+        processed,
+        created,
+        reused,
+        failed,
+        failedStudentIds: [...failedIds],
+        status: finalStatus,
+      });
+
+      if (failed > 0) {
+        setActionMessage({
+          type: "warning",
+          text: `${semesterName} opened, but ${failed} of ${totalStudents} Google Drive folders failed (${created} created, ${reused} reused). Use Retry Failed Folders below.`,
+        });
+      } else {
+        setActionMessage({
+          type: "success",
+          text: `${semesterName} opened and Google Drive folders prepared for all ${totalStudents} students (${created} created, ${reused} existing reused).`,
+        });
+      }
+    } catch (driveErr: unknown) {
+      const errMsg = driveErr instanceof Error ? driveErr.message : "Google Drive folder preparation failed.";
+      setSemDriveProgress((prev) =>
+        prev
+          ? {
+              ...prev,
+              status: "error",
+              errorMessage: errMsg,
+            }
+          : null
+      );
+      setActionMessage({
+        type: "error",
+        text: `${semesterName} was enabled, but Google Drive folder preparation failed: ${errMsg}`,
+      });
+    }
+  };
+
   const executeToggle = async (semesterId: string, isEnabled: boolean) => {
     try {
       setTogglingId(semesterId);
@@ -104,12 +227,14 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
       setSemesters((prev) =>
         prev.map((s) => (s.id === updated.id ? { ...s, is_enabled: updated.is_enabled } : s))
       );
-      setActionMessage({
-        type: "success",
-        text: `${updated.display_name} has been ${
-          updated.is_enabled ? "enabled for submissions" : "closed for new submissions"
-        }. Existing records remain safely preserved.`,
-      });
+      if (isEnabled) {
+        await runSemesterDriveProvisioning(updated.id, updated.display_name);
+      } else {
+        setActionMessage({
+          type: "success",
+          text: `${updated.display_name} has been closed for new submissions. Existing records remain safely preserved.`,
+        });
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to update semester status.";
       setActionMessage({ type: "error", text: msg });
@@ -220,6 +345,70 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span className="font-medium leading-relaxed">{actionMessage.text}</span>
+          </div>
+        )}
+
+        {/* Coordinated Google Drive Semester Folder Progress Card */}
+        {semDriveProgress && (
+          <div className="mt-4 rounded-xl border border-border-subtle bg-surface-elevated p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-semibold text-text-primary">
+                  {semDriveProgress.status === "running"
+                    ? `Preparing ${semDriveProgress.folderName} folders in Google Drive...`
+                    : semDriveProgress.status === "success"
+                    ? `${semDriveProgress.folderName} Drive folders ready`
+                    : `${semDriveProgress.folderName} Drive folder preparation incomplete`}
+                </p>
+                <p className="text-xs text-text-secondary mt-0.5">
+                  Processed {semDriveProgress.processed} / {semDriveProgress.totalStudents || "..."} students &bull;{" "}
+                  {semDriveProgress.created} created &bull; {semDriveProgress.reused} reused &bull;{" "}
+                  {semDriveProgress.failed} failed
+                </p>
+              </div>
+
+              {(semDriveProgress.status === "partial_failure" || semDriveProgress.status === "error") && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    runSemesterDriveProvisioning(
+                      semDriveProgress.semesterId,
+                      semDriveProgress.semesterName,
+                      semDriveProgress.failedStudentIds.length > 0
+                        ? semDriveProgress.failedStudentIds
+                        : undefined
+                    )
+                  }
+                  className="px-3 py-1.5 rounded-md bg-accent hover:bg-accent-hover text-accent-foreground text-xs font-medium cursor-pointer"
+                >
+                  Retry Failed Folders
+                </button>
+              )}
+            </div>
+
+            {semDriveProgress.totalStudents > 0 && (
+              <div className="h-2 w-full rounded-full bg-border-subtle overflow-hidden">
+                <div
+                  className={`h-full transition-all duration-300 ${
+                    semDriveProgress.failed > 0 || semDriveProgress.status === "error"
+                      ? "bg-amber-500"
+                      : "bg-accent"
+                  }`}
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.round((semDriveProgress.processed / semDriveProgress.totalStudents) * 100)
+                    )}%`,
+                  }}
+                />
+              </div>
+            )}
+
+            {semDriveProgress.errorMessage && (
+              <p className="text-xs text-rose-600 dark:text-rose-400">
+                {semDriveProgress.errorMessage}
+              </p>
+            )}
           </div>
         )}
 
@@ -423,7 +612,7 @@ export const SemesterManagementConsole: React.FC<SemesterManagementConsoleProps>
               Google Drive Semester Folder Provisioning
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Hierarchical evidence storage inside each student&apos;s folder for Semesters 1, 2, and 3.
+              Hierarchical evidence storage inside each student&apos;s folder across active semesters.
             </p>
           </div>
 

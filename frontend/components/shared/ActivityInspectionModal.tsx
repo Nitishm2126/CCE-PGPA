@@ -391,9 +391,21 @@ export const ActivityInspectionModal: React.FC<ActivityInspectionModalProps> = (
                               {isPdf ? "PDF" : isImage ? "IMG" : "DOC"}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#F5F5F5] truncate" title={file.original_filename}>
-                                {file.original_filename}
-                              </p>
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#F5F5F5] truncate" title={file.original_filename}>
+                                  {file.original_filename}
+                                </p>
+                                {file.file_category === "offer_letter" && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-accent-subtle text-accent border border-accent/25 shrink-0">
+                                    Offer Letter
+                                  </span>
+                                )}
+                                {file.file_category === "completion_certificate" && (
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                                    Completion Certificate
+                                  </span>
+                                )}
+                              </div>
                               <p className="text-[11px] text-slate-500 dark:text-[#A3A3A3] mt-0.5">
                                 {formatFileSize(file.size_bytes)} &bull; Uploaded {formatDate(file.created_at)}
                               </p>

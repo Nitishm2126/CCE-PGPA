@@ -626,13 +626,15 @@ class D1DAL:
         try:
             files = await self.query(
                 f"""SELECT id, achievement_id, provider, drive_file_id, drive_folder_id,
-                           original_filename, mime_type, size_bytes, file_category, uploaded_by, created_at
+                           original_filename, mime_type, size_bytes, file_category, document_type, uploaded_by, created_at
                     FROM achievement_files WHERE achievement_id IN ({placeholders}) ORDER BY created_at ASC""",
                 *ach_ids,
             )
             file_map: Dict[str, List[Dict[str, Any]]] = {}
             for f in files:
                 f["content_url"] = f"/api/v1/files/{f['id']}/content"
+                if f.get("document_type"):
+                    f["file_category"] = f["document_type"]
                 file_map.setdefault(f["achievement_id"], []).append(f)
         except Exception as e:
             logger.warning("Error attaching achievement files: %s", e)
@@ -756,12 +758,14 @@ class D1DAL:
         # Fetch files
         files = await self.query(
             """SELECT id, achievement_id, provider, drive_file_id, drive_folder_id,
-                      original_filename, mime_type, size_bytes, file_category, uploaded_by, created_at
+                      original_filename, mime_type, size_bytes, file_category, document_type, uploaded_by, created_at
                FROM achievement_files WHERE achievement_id = ? ORDER BY created_at ASC""",
             achievement_id,
         )
         for f in files:
             f["content_url"] = f"/api/v1/files/{f['id']}/content"
+            if f.get("document_type"):
+                f["file_category"] = f["document_type"]
         row["files"] = files
 
         # Fetch evaluated results
@@ -934,6 +938,20 @@ class D1DAL:
             return None
         if ach["status"] not in ("draft", "rejected"):
             raise ValueError(f"Achievement is already submitted (status: {ach['status']})")
+
+        # Internship requires two separate uploaded PDFs: Offer Letter and Completion Certificate
+        if (ach.get("component_slug") or "").lower() == "internship":
+            files = ach.get("files") or []
+            categories = {str(f.get("file_category") or "").lower() for f in files}
+            missing_docs = []
+            if "offer_letter" not in categories:
+                missing_docs.append("Internship Offer Letter PDF")
+            if "completion_certificate" not in categories:
+                missing_docs.append("Internship Completion Certificate PDF")
+            if missing_docs:
+                raise ValueError(
+                    f"Internship submission requires both documents: {', '.join(missing_docs)}."
+                )
 
         now = _utc_now_iso()
         await self.execute(
@@ -1487,11 +1505,27 @@ class D1DAL:
         uploaded_by: str,
     ) -> Dict[str, Any]:
         file_id = str(uuid.uuid4())
+        raw_cat = (category or "certificate").strip().lower()
+        # Preserve DB CHECK constraint on file_category ('certificate', 'photo', 'supporting_document')
+        # while storing specific document_type ('offer_letter', 'completion_certificate', etc.)
+        if raw_cat == "offer_letter":
+            db_category = "supporting_document"
+            doc_type = "offer_letter"
+        elif raw_cat == "completion_certificate":
+            db_category = "certificate"
+            doc_type = "completion_certificate"
+        elif raw_cat in ("certificate", "photo", "supporting_document"):
+            db_category = raw_cat
+            doc_type = raw_cat
+        else:
+            db_category = "supporting_document"
+            doc_type = raw_cat
+
         await self.execute(
             """INSERT INTO achievement_files (
                 id, achievement_id, provider, drive_file_id, drive_folder_id,
-                original_filename, mime_type, size_bytes, file_category, uploaded_by, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)""",
+                original_filename, mime_type, size_bytes, file_category, document_type, uploaded_by, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)""",
             file_id,
             achievement_id,
             provider,
@@ -1500,10 +1534,14 @@ class D1DAL:
             filename,
             mime_type,
             size_bytes,
-            category,
+            db_category,
+            doc_type,
             uploaded_by,
         )
-        return await self.first("SELECT * FROM achievement_files WHERE id = ?", file_id)
+        rec = await self.first("SELECT * FROM achievement_files WHERE id = ?", file_id)
+        if rec and rec.get("document_type"):
+            rec["file_category"] = rec["document_type"]
+        return rec
 
     async def get_file_by_id(self, file_id: str) -> Optional[Dict[str, Any]]:
         return await self.first("SELECT * FROM achievement_files WHERE id = ?", file_id)

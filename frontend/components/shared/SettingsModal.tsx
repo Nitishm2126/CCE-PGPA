@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { UserResponse } from "@/types/auth";
 import { api, getStoredToken } from "@/lib/api-client";
+import { StudentDriveFolderResponse } from "@/types/achievement";
 import { RoleBadge } from "@/components/RoleBadge";
 
 interface SettingsModalProps {
@@ -28,6 +29,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [statusError, setStatusError] = useState<string | null>(null);
   const [cooldownSeconds, setCooldownSeconds] = useState<number>(0);
 
+  // Student Google Drive folder state (shown only for students inside Settings)
+  const [driveFolder, setDriveFolder] = useState<StudentDriveFolderResponse | null>(null);
+  const [driveLoading, setDriveLoading] = useState<boolean>(false);
+  const [driveError, setDriveError] = useState<string | null>(null);
+
   const activeToken = token || getStoredToken();
 
   const fetchStatus = useCallback(async () => {
@@ -46,14 +52,33 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     }
   }, [activeToken]);
 
+  const fetchStudentDriveFolder = useCallback(async () => {
+    if (!activeToken || user?.role !== "student") return;
+    try {
+      setDriveLoading(true);
+      setDriveError(null);
+      const res = await api.getStudentDriveFolder(activeToken);
+      setDriveFolder(res);
+    } catch (err: unknown) {
+      setDriveError(
+        err instanceof Error ? err.message : "Unable to load your Google Drive folder."
+      );
+    } finally {
+      setDriveLoading(false);
+    }
+  }, [activeToken, user?.role]);
+
   // Fetch status whenever modal is opened
   useEffect(() => {
     if (isOpen) {
       setEmailSentMsg(null);
       setStatusError(null);
       fetchStatus();
+      if (user?.role === "student") {
+        fetchStudentDriveFolder();
+      }
     }
-  }, [isOpen, fetchStatus]);
+  }, [isOpen, fetchStatus, fetchStudentDriveFolder, user?.role]);
 
   // Handle rate-limit countdown timer
   useEffect(() => {
@@ -158,6 +183,79 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <p className="text-sm font-bold text-slate-900 dark:text-white">{user?.full_name}</p>
           <p id="settings-email-display" className="font-mono text-slate-600 dark:text-slate-300">{user?.email}</p>
         </div>
+
+        {/* Student Google Drive Folder (My Documents) — Settings Only */}
+        {user?.role === "student" && (
+          <div className="rounded-xl border border-border-subtle bg-surface-elevated p-4 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-semibold text-text-primary">My Documents</h4>
+                <p className="text-xs text-text-secondary">
+                  Personal Google Drive folder for your PGPA evidence
+                </p>
+              </div>
+              {driveFolder?.available && driveFolder.folder_url && (
+                <a
+                  href={driveFolder.folder_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-accent hover:bg-accent-hover text-accent-foreground text-xs font-medium transition-colors shrink-0"
+                >
+                  <span>Open My Drive Folder</span>
+                </a>
+              )}
+            </div>
+
+            {driveLoading ? (
+              <p className="text-xs text-text-muted">Checking your document folder...</p>
+            ) : driveError ? (
+              <div className="flex items-center justify-between gap-2 text-xs text-rose-600 dark:text-rose-400">
+                <span>{driveError}</span>
+                <button
+                  type="button"
+                  onClick={fetchStudentDriveFolder}
+                  className="px-2.5 py-1 rounded border border-border bg-surface text-text-primary hover:bg-surface-hover font-medium cursor-pointer shrink-0"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : driveFolder?.available ? (
+              <div className="space-y-1.5">
+                {driveFolder.folder_name && (
+                  <p className="text-[11px] font-mono text-text-muted truncate">
+                    {driveFolder.folder_name}
+                  </p>
+                )}
+                {driveFolder.semester_folders && driveFolder.semester_folders.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {driveFolder.semester_folders.map((sf) => (
+                      <a
+                        key={sf.semester_id}
+                        href={sf.folder_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2 py-0.5 rounded text-[11px] font-medium border border-border-subtle bg-surface text-text-secondary hover:text-accent hover:border-accent transition-colors"
+                      >
+                        {sf.folder_name}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-2 text-xs text-text-secondary">
+                <span>{driveFolder?.message || "Your document folder is being prepared."}</span>
+                <button
+                  type="button"
+                  onClick={fetchStudentDriveFolder}
+                  className="px-2.5 py-1 rounded border border-border bg-surface text-text-primary hover:bg-surface-hover font-medium cursor-pointer shrink-0"
+                >
+                  Refresh
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Email Verification Section */}
         <div className="space-y-3.5">

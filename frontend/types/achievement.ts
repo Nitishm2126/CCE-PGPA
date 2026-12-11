@@ -173,6 +173,49 @@ export interface SemesterDriveProvisionResponse {
   message: string;
 }
 
+export interface StudentDriveFolderResponse {
+  available: boolean;
+  status?: "ready" | "pending" | string;
+  message?: string;
+  folder_id?: string | null;
+  folder_name?: string | null;
+  folder_url?: string | null;
+  semester_folders?: {
+    semester_id: string;
+    semester_number: number;
+    display_name: string;
+    folder_name: string;
+    folder_id: string;
+    folder_url: string;
+  }[];
+}
+
+export interface SemesterDriveProvisionBatchResponse {
+  semester_id: string;
+  semester_number: number;
+  display_name: string;
+  folder_name: string;
+  total_students: number;
+  processed_in_batch: number;
+  offset: number;
+  next_offset: number;
+  has_more: boolean;
+  created: number;
+  reused: number;
+  failed: number;
+  failed_student_ids: string[];
+  results: {
+    student_id: string;
+    register_number: string;
+    student_name: string;
+    folder_id?: string | null;
+    folder_name: string;
+    action_taken: "CREATED" | "REUSED_EXISTING" | "FAILED";
+    error?: string;
+    success: boolean;
+  }[];
+}
+
 export interface ComponentSemesterStatusMap {
   [semesterNumber: string]: boolean;
 }

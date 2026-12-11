@@ -61,6 +61,7 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
   const [attachedFiles, setAttachedFiles] = useState<AchievementFileResponse[]>([]);
   const [newEvidenceFile, setNewEvidenceFile] = useState<File | null>(null);
+  const [newFileCategory, setNewFileCategory] = useState<string>("certificate");
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -203,7 +204,13 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
 
       // 1. If student attached a replacement or additional evidence file, upload it
       if (newEvidenceFile) {
-        await api.uploadEvidenceFile(achievement.id, newEvidenceFile);
+        const uploadCat =
+          achievement.component_slug === "internship"
+            ? newFileCategory === "offer_letter" || newFileCategory === "completion_certificate"
+              ? newFileCategory
+              : "offer_letter"
+            : "certificate";
+        await api.uploadEvidenceFile(achievement.id, newEvidenceFile, uploadCat);
       }
 
       // 2. Prepare payload based on component
@@ -810,6 +817,16 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                           <span className="font-medium text-slate-900 dark:text-[#F5F5F5] truncate" title={file.original_filename}>
                             {file.original_filename}
                           </span>
+                          {file.file_category === "offer_letter" && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-accent-subtle text-accent border border-accent/25 shrink-0">
+                              Offer Letter
+                            </span>
+                          )}
+                          {file.file_category === "completion_certificate" && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                              Completion Certificate
+                            </span>
+                          )}
                           <span className="text-[11px] text-slate-400 dark:text-[#A3A3A3] shrink-0">
                             ({(file.size_bytes / 1024).toFixed(0)} KB)
                           </span>
@@ -837,7 +854,28 @@ export const EditAchievementModal: React.FC<EditAchievementModalProps> = ({
                 )}
 
                 {/* Upload Replacement / Additional PDF */}
-                <div>
+                <div className="space-y-2">
+                  {achievement?.component_slug === "internship" && (
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-[#CFCFCF] mb-1">
+                        Document Type
+                      </label>
+                      <select
+                        value={
+                          newFileCategory === "offer_letter" || newFileCategory === "completion_certificate"
+                            ? newFileCategory
+                            : attachedFiles.some((f) => f.file_category === "offer_letter")
+                            ? "completion_certificate"
+                            : "offer_letter"
+                        }
+                        onChange={(e) => setNewFileCategory(e.target.value)}
+                        className="w-full rounded-lg border border-slate-200 dark:border-[#2e2e2e] bg-white dark:bg-[#181818] px-3 py-1.5 text-xs text-slate-900 dark:text-[#F5F5F5]"
+                      >
+                        <option value="offer_letter">Internship Offer Letter (PDF)</option>
+                        <option value="completion_certificate">Internship Completion Certificate (PDF)</option>
+                      </select>
+                    </div>
+                  )}
                   <label className="block text-xs font-medium text-slate-600 dark:text-[#CFCFCF] mb-1.5">
                     {attachedFiles.length > 0 ? "Replace or Add PDF (up to 5 MB)" : "Upload PDF (up to 5 MB)"}
                   </label>

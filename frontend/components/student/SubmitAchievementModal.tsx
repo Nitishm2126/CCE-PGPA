@@ -19,7 +19,8 @@ interface SubmitAchievementModalProps {
   onSubmit: (
     data: AchievementCreate,
     evidenceFile: File | null,
-    submitImmediately: boolean
+    submitImmediately: boolean,
+    categorizedFiles?: { file: File; category: string }[]
   ) => Promise<void>;
 }
 
@@ -32,7 +33,8 @@ export interface SubmitAchievementFormContentProps {
   onSubmit: (
     data: AchievementCreate,
     evidenceFile: File | null,
-    submitImmediately: boolean
+    submitImmediately: boolean,
+    categorizedFiles?: { file: File; category: string }[]
   ) => Promise<void>;
   onClose?: () => void;
   isModal?: boolean;
@@ -249,6 +251,14 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Internship Two-Document Upload State (Offer Letter + Completion Certificate)
+  const [offerLetterFile, setOfferLetterFile] = useState<File | null>(null);
+  const [offerLetterError, setOfferLetterError] = useState<string | null>(null);
+  const offerLetterInputRef = useRef<HTMLInputElement>(null);
+  const [completionCertFile, setCompletionCertFile] = useState<File | null>(null);
+  const [completionCertError, setCompletionCertError] = useState<string | null>(null);
+  const completionCertInputRef = useRef<HTMLInputElement>(null);
+
   // Certificate Status (Three clear options: uploaded, yet_to_receive, not_provided)
   const [certificateStatus, setCertificateStatus] = useState<"uploaded" | "yet_to_receive" | "not_provided">("uploaded");
   // Additional Remarks (Optional multiline textarea)
@@ -388,9 +398,53 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
   useEffect(() => {
     setError(null);
     setFileError(null);
+    setOfferLetterError(null);
+    setCompletionCertError(null);
     setCertificateStatus("uploaded");
     setRemarks("");
   }, [componentId]);
+
+  const validatePdfFile = (file: File, label: string): string | null => {
+    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) return `${label} must be a valid PDF file.`;
+    if (file.size > MAX_FILE_SIZE_BYTES) return `${label} exceeds the 5 MB size limit.`;
+    return null;
+  };
+
+  const handleInternshipFileSelect = (
+    kind: "offer_letter" | "completion_certificate",
+    file: File | null
+  ) => {
+    if (kind === "offer_letter") {
+      if (!file) {
+        setOfferLetterFile(null);
+        setOfferLetterError(null);
+        return;
+      }
+      const err = validatePdfFile(file, "Offer Letter");
+      if (err) {
+        setOfferLetterError(err);
+        setOfferLetterFile(null);
+        return;
+      }
+      setOfferLetterError(null);
+      setOfferLetterFile(file);
+    } else {
+      if (!file) {
+        setCompletionCertFile(null);
+        setCompletionCertError(null);
+        return;
+      }
+      const err = validatePdfFile(file, "Completion Certificate");
+      if (err) {
+        setCompletionCertError(err);
+        setCompletionCertFile(null);
+        return;
+      }
+      setCompletionCertError(null);
+      setCompletionCertFile(file);
+    }
+  };
 
   // Sync SAP points default when SAP category changes
   useEffect(() => {
@@ -866,24 +920,51 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
       setError(reason);
       return;
     }
-    if (isPdfRequired && certificateStatus === "uploaded" && submitImmediately && !evidenceFile) {
-      const evidenceName = currentSlug === "academics-gpa" ? "Semester Marksheet / Grade Sheet PDF" : "Supporting Evidence PDF";
-      setError(`${evidenceName} is required by institutional policy for ${currentComponent.name}. Please attach a valid PDF document before submitting.`);
-      setFileError(`${evidenceName} is required.`);
-      if (fileInputRef.current) {
-        fileInputRef.current.focus();
+    if (currentSlug === "internship") {
+      if (submitImmediately && !offerLetterFile) {
+        setError("Internship Offer Letter PDF is required before submitting.");
+        setOfferLetterError("Offer Letter PDF is required.");
+        offerLetterInputRef.current?.focus();
+        return;
       }
-      return;
-    }
-    if (certificateStatus === "uploaded" && fileError) {
-      setError(fileError);
-      return;
+      if (submitImmediately && !completionCertFile) {
+        setError("Internship Completion Certificate PDF is required before submitting.");
+        setCompletionCertError("Completion Certificate PDF is required.");
+        completionCertInputRef.current?.focus();
+        return;
+      }
+      if (offerLetterError || completionCertError) {
+        setError(offerLetterError || completionCertError);
+        return;
+      }
+    } else {
+      if (isPdfRequired && certificateStatus === "uploaded" && submitImmediately && !evidenceFile) {
+        const evidenceName = currentSlug === "academics-gpa" ? "Semester Marksheet / Grade Sheet PDF" : "Supporting Evidence PDF";
+        setError(`${evidenceName} is required by institutional policy for ${currentComponent.name}. Please attach a valid PDF document before submitting.`);
+        setFileError(`${evidenceName} is required.`);
+        if (fileInputRef.current) {
+          fileInputRef.current.focus();
+        }
+        return;
+      }
+      if (certificateStatus === "uploaded" && fileError) {
+        setError(fileError);
+        return;
+      }
     }
 
     try {
       setIsSubmitting(true);
       setError(null);
-      const willUploadFile = certificateStatus === "uploaded" && Boolean(evidenceFile);
+      const categorizedFiles: { file: File; category: string }[] = [];
+      if (currentSlug === "internship") {
+        if (offerLetterFile) categorizedFiles.push({ file: offerLetterFile, category: "offer_letter" });
+        if (completionCertFile) categorizedFiles.push({ file: completionCertFile, category: "completion_certificate" });
+      }
+      const willUploadFile =
+        currentSlug === "internship"
+          ? categorizedFiles.length > 0
+          : certificateStatus === "uploaded" && Boolean(evidenceFile);
       setSubmissionStep(
         willUploadFile
           ? submitImmediately
@@ -895,7 +976,15 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
       );
 
       const payload = buildPayload();
-      await onSubmit(payload, willUploadFile ? evidenceFile : null, submitImmediately);
+      if (currentSlug === "internship") {
+        payload.certificate_status = "uploaded";
+      }
+      await onSubmit(
+        payload,
+        currentSlug === "internship" ? null : (willUploadFile ? evidenceFile : null),
+        submitImmediately,
+        currentSlug === "internship" ? categorizedFiles : undefined
+      );
       if (onClose) {
         onClose();
       } else {
@@ -913,6 +1002,10 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
   const resetForm = () => {
     setEvidenceFile(null);
     setFileError(null);
+    setOfferLetterFile(null);
+    setOfferLetterError(null);
+    setCompletionCertFile(null);
+    setCompletionCertError(null);
     setError(null);
     setRemarks("");
     setCertificateStatus("uploaded");
@@ -2358,8 +2451,215 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
         </div>
 
         {/* ==================================================================== */}
-        {/* Section 3 — Supporting Evidence (Three Clear Options)               */}
+        {/* Section 3 — Supporting Evidence (Internship Dual PDF vs Standard)     */}
         {/* ==================================================================== */}
+        {currentSlug === "internship" ? (
+          <div className="space-y-4 pt-3">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-subtle">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-subtle text-accent text-xs font-semibold shrink-0">
+                  3
+                </span>
+                <h3 className="text-sm font-semibold text-text-primary uppercase tracking-wide">
+                  Internship Documents
+                </h3>
+              </div>
+              <span className="text-xs font-medium text-text-secondary">
+                Both PDFs required (up to 5 MB each)
+              </span>
+            </div>
+
+            {/* Document 1 — Internship Offer Letter */}
+            <div className="rounded-lg border border-border-subtle bg-surface-elevated p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="internship-offer-letter-input"
+                  className="text-sm font-semibold text-text-primary"
+                >
+                  1. Offer Letter <span className="text-rose-600">*</span>
+                </label>
+                <span
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium border ${
+                    offerLetterFile
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
+                      : offerLetterError
+                      ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800"
+                      : "bg-surface text-text-secondary border-border-subtle"
+                  }`}
+                >
+                  {isSubmitting && offerLetterFile
+                    ? "Uploading..."
+                    : offerLetterFile
+                    ? "Ready"
+                    : offerLetterError
+                    ? "Failed"
+                    : "Pending"}
+                </span>
+              </div>
+
+              <input
+                ref={offerLetterInputRef}
+                id="internship-offer-letter-input"
+                type="file"
+                accept=".pdf,application/pdf"
+                disabled={isSubmitting}
+                onChange={(e) => {
+                  const f = e.target.files?.[0] || null;
+                  handleInternshipFileSelect("offer_letter", f);
+                }}
+                className="hidden"
+              />
+
+              {!offerLetterFile ? (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => offerLetterInputRef.current?.click()}
+                  className="w-full rounded-md border border-dashed border-border hover:border-accent bg-surface px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-medium text-text-primary">
+                      Upload Offer Letter PDF
+                    </p>
+                    <p className="text-[11px] text-text-muted mt-0.5">
+                      Official internship offer letter (PDF only, max 5 MB)
+                    </p>
+                  </div>
+                  <span className="px-3 py-1.5 rounded bg-accent text-accent-foreground text-xs font-medium shrink-0">
+                    Choose PDF
+                  </span>
+                </button>
+              ) : (
+                <div className="flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-surface px-3.5 py-2.5">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-text-primary truncate">
+                      {offerLetterFile.name}
+                    </p>
+                    <p className="text-[11px] text-text-muted">
+                      {formatFileSize(offerLetterFile.size)} &bull; Offer Letter PDF
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => offerLetterInputRef.current?.click()}
+                      className="px-2.5 py-1 rounded border border-border text-xs font-medium text-text-primary hover:bg-surface-hover cursor-pointer"
+                    >
+                      Replace
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => handleInternshipFileSelect("offer_letter", null)}
+                      className="px-2.5 py-1 rounded border border-rose-200 dark:border-rose-900/60 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              )}
+              {offerLetterError && (
+                <p className="text-xs text-rose-600 dark:text-rose-400">{offerLetterError}</p>
+              )}
+            </div>
+
+            {/* Document 2 — Internship Completion Certificate */}
+            <div className="rounded-lg border border-border-subtle bg-surface-elevated p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="internship-completion-cert-input"
+                  className="text-sm font-semibold text-text-primary"
+                >
+                  2. Completion Certificate <span className="text-rose-600">*</span>
+                </label>
+                <span
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium border ${
+                    completionCertFile
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
+                      : completionCertError
+                      ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800"
+                      : "bg-surface text-text-secondary border-border-subtle"
+                  }`}
+                >
+                  {isSubmitting && completionCertFile
+                    ? "Uploading..."
+                    : completionCertFile
+                    ? "Ready"
+                    : completionCertError
+                    ? "Failed"
+                    : "Pending"}
+                </span>
+              </div>
+
+              <input
+                ref={completionCertInputRef}
+                id="internship-completion-cert-input"
+                type="file"
+                accept=".pdf,application/pdf"
+                disabled={isSubmitting}
+                onChange={(e) => {
+                  const f = e.target.files?.[0] || null;
+                  handleInternshipFileSelect("completion_certificate", f);
+                }}
+                className="hidden"
+              />
+
+              {!completionCertFile ? (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => completionCertInputRef.current?.click()}
+                  className="w-full rounded-md border border-dashed border-border hover:border-accent bg-surface px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-medium text-text-primary">
+                      Upload Completion Certificate PDF
+                    </p>
+                    <p className="text-[11px] text-text-muted mt-0.5">
+                      Official internship completion certificate (PDF only, max 5 MB)
+                    </p>
+                  </div>
+                  <span className="px-3 py-1.5 rounded bg-accent text-accent-foreground text-xs font-medium shrink-0">
+                    Choose PDF
+                  </span>
+                </button>
+              ) : (
+                <div className="flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-surface px-3.5 py-2.5">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-text-primary truncate">
+                      {completionCertFile.name}
+                    </p>
+                    <p className="text-[11px] text-text-muted">
+                      {formatFileSize(completionCertFile.size)} &bull; Completion Certificate PDF
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => completionCertInputRef.current?.click()}
+                      className="px-2.5 py-1 rounded border border-border text-xs font-medium text-text-primary hover:bg-surface-hover cursor-pointer"
+                    >
+                      Replace
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => handleInternshipFileSelect("completion_certificate", null)}
+                      className="px-2.5 py-1 rounded border border-rose-200 dark:border-rose-900/60 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              )}
+              {completionCertError && (
+                <p className="text-xs text-rose-600 dark:text-rose-400">{completionCertError}</p>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="space-y-3 pt-3">
           <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-[#292929]">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 dark:bg-[#5DD62C]/20 text-[#2a6113] dark:text-[#5DD62C] text-xs font-bold shrink-0">
@@ -2616,6 +2916,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
             </div>
           )}
         </div>
+        )}
 
         {/* Additional Remarks */}
         <div className="space-y-2.5 pt-2">
@@ -2711,7 +3012,7 @@ export const SubmitAchievementFormContent: React.FC<FormContentProps> = ({
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                   </svg>
-                  <span>Submit for Verification</span>
+                  <span>{currentSlug === "internship" ? "Submit Internship Documents" : "Submit for Verification"}</span>
                 </>
               )}
             </button>

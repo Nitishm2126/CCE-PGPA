@@ -391,7 +391,8 @@ export default function StudentDashboardPage() {
   const handleCreateAchievement = async (
     data: AchievementCreate,
     evidenceFile: File | null,
-    submitImmediately: boolean
+    submitImmediately: boolean,
+    categorizedFiles?: { file: File; category: string }[]
   ) => {
     if (!token) return;
 
@@ -400,7 +401,32 @@ export default function StudentDashboardPage() {
     let uploadSucceeded = false;
     let uploadErrorMsg: string | null = null;
 
-    if (evidenceFile) {
+    if (categorizedFiles && categorizedFiles.length > 0) {
+      const uploadedCategories: string[] = [];
+      for (const item of categorizedFiles) {
+        try {
+          await api.uploadEvidenceFile(created.id, item.file, item.category, token);
+          uploadedCategories.push(item.category);
+          uploadSucceeded = true;
+        } catch (uploadErr: unknown) {
+          const docLabel =
+            item.category === "offer_letter"
+              ? "Offer Letter"
+              : item.category === "completion_certificate"
+              ? "Completion Certificate"
+              : item.category;
+          const reason = uploadErr instanceof Error ? uploadErr.message : "Upload failed";
+          await loadAchievements();
+          const savedNote =
+            uploadedCategories.length > 0
+              ? ` (${uploadedCategories.join(", ")} already saved)`
+              : "";
+          throw new Error(
+            `Draft was saved${savedNote}, but ${docLabel} upload failed: ${reason}. Open the draft to retry uploading ${docLabel}.`
+          );
+        }
+      }
+    } else if (evidenceFile) {
       try {
         await api.uploadEvidenceFile(created.id, evidenceFile, "certificate", token);
         uploadSucceeded = true;
