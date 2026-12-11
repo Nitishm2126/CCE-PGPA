@@ -1,112 +1,124 @@
-# CCE-PGPA Cloudflare Migration Workspace (Stage 1 Foundation)
+# CCE-PGPA Portal — Cloudflare Workers & D1 Platform
 
 **Academic Institution:** Department of Computer and Communication Engineering (CCE), Sri Sairam Engineering College  
-**System Reference:** CCE Achieve PGPA Student Achievement Management System  
-**Stage:** Stage 1 Foundation Established (Isolated Staging Environment)  
-**Permanent Evidence Storage:** Google Drive (All certificate & photo file binaries)  
-**Permanent Database Engine:** Cloudflare D1 (All structured records, metadata & OAuth tokens)
+**System:** CCE-PGPA Student Performance & General Achievement Management System  
+**Frontend (Production):** `https://cce-pgpa.vercel.app` (Next.js)  
+**Backend (Production):** `https://cce-pgpa-prod.nitishms007.workers.dev` (Cloudflare Python Worker)  
+**Permanent Evidence Storage:** Google Drive (Certificates, Offer Letters, Marksheets & Photos)  
+**Permanent Database Engine:** Cloudflare D1 (Structured records, metadata, folder mappings & encrypted OAuth credentials)
 
 ---
 
-## 1. Overview & Cloudflare Architecture
+## 1. Architecture Overview
 
-This workspace establishes the isolated Cloudflare foundation for migrating the CCE-PGPA portal to Cloudflare's serverless edge infrastructure.
+The CCE-PGPA Portal runs on a serverless edge architecture separating frontend delivery, backend compute, relational metadata storage, and binary evidence storage:
 
-### Target Architecture:
-- **Compute:** Cloudflare Python Workers (Pyodide WebAssembly runtime)
-- **Database:** Cloudflare D1 (Serverless SQLite engine, APAC region)
-- **Evidence File Binaries:** **Google Drive Cloud Storage** (Permanent storage location for all student certificates, marksheet PDFs, and photos)
-- **Frontend Hosting:** Cloudflare Pages / Workers Static Assets (Next.js client export)
+- **Frontend:** Next.js App Router (`frontend/`), supporting Student, Faculty Mentor, HOD, and Admin portals in Light and Dark themes.
+- **Compute:** Cloudflare Python Workers (Pyodide WebAssembly runtime) with in-isolate TTL caching (`src/cache_utils.py`) for non-PII catalog and aggregate reads.
+- **Database:** Cloudflare D1 (SQLite engine, APAC region) bound as `env.DB`.
+- **Authentication:** Firebase Authentication (RS256 ID token verification) exchanged for stateless HS256 Worker session JWTs, with strict server-side role enforcement.
+- **Evidence Storage:** Google Drive Cloud Storage via OAuth 2.0 (`drive.file` scope), with Fernet-encrypted refresh tokens stored in D1. All evidence files remain private and are served only through authenticated backend proxy routes.
 
 ---
 
-## 2. Configured Staging Resources
+## 2. Configured Cloudflare Resources
 
-| Resource Type | Resource Identifier | Binding Name | Status |
-| :--- | :--- | :--- | :--- |
-| **Cloudflare Worker** | `cce-pgpa-staging` | — | **Live at:** `https://cce-pgpa-staging.nitishms007.workers.dev` |
-| **Cloudflare D1 Database** | `cce-pgpa-db-staging`<br>(ID: `712c3d22-e6ab-4257-90eb-976626a8511a`) | `env.DB` | **19 Tables Provisioned (APAC Region)** |
-| **Evidence Storage** | **Google Drive Cloud Storage** | — | **Permanent evidence repository** (D1 stores metadata & OAuth tokens only) |
+| Environment | Worker Name | Worker URL | D1 Database | D1 Database ID |
+| :--- | :--- | :--- | :--- | :--- |
+| **Production** | `cce-pgpa-prod` | `https://cce-pgpa-prod.nitishms007.workers.dev` | `cce-pgpa-db-prod` | `81a64842-37d3-470b-99cd-63131df95819` |
+| **Staging** | `cce-pgpa-staging` | `https://cce-pgpa-staging.nitishms007.workers.dev` | `cce-pgpa-db-staging` | `712c3d22-e6ab-4257-90eb-976626a8511a` |
 
 ---
 
 ## 3. Directory Layout
 
-```
-E:\Projects\CCE-PGPA-Cloudflare/
+```text
+cloudflare/
 ├── src/
-│   └── main.py                     # Native Cloudflare Python Worker with D1 & Google Drive probes
+│   ├── main.py                      # Worker entrypoint, routing & auth/file handlers
+│   ├── dal.py                       # Core D1 Data Access Layer
+│   ├── drive.py                     # Google Drive OAuth & folder/file API helpers
+│   ├── security.py                  # JWT, PBKDF2, Fernet encryption & Firebase verification
+│   ├── cache_utils.py               # In-isolate TTL cache with mutation invalidation
+│   ├── grading_engine.py            # PGPA A1/GPA & component rubric calculations
+│   ├── point_settings.py            # Configurable component point rules
+│   ├── report_generator.py          # Excel (.xlsx) & PDF report generation
+│   ├── events_dal.py / events_routes.py
+│   ├── notifications_dal.py / notifications_routes.py
+│   ├── component_requests_dal.py / component_requests_routes.py
+│   ├── templates_dal.py
+│   └── firebase_admin_auth.py
 ├── migrations/
-│   └── 0001_initial_schema.sql     # Full 19-table relational schema for D1 (includes OAuth & folder mappings)
+│   ├── 0001_initial_schema.sql
+│   ├── 0003_events_and_forms.sql
+│   ├── 0004_advanced_events_and_forms.sql
+│   ├── 0005_templates_and_notifications.sql
+│   ├── 0006_integrated_event_notifications.sql
+│   ├── 0007_phase3_events_drive_and_lifecycle.sql
+│   ├── 0008_google_forms_settings.sql
+│   ├── 0009_component_submission_requests.sql
+│   ├── 0010_performance_indexes.sql
+│   └── 0011_internship_document_type.sql
 ├── tests/
-│   └── test_staging_endpoints.py   # Automated verification test suite
-├── .dev.vars                       # Local development secrets template
-├── .env.example                    # Staging configuration reference
-├── pyproject.toml                  # Python project metadata and tooling
-├── wrangler.toml                   # Cloudflare Wrangler configuration
-└── README.md                       # Stage 1 documentation and runbook
+│   ├── test_performance_optimizations.py
+│   └── test_drive_and_internship.py
+├── .env.example
+├── pyproject.toml
+├── wrangler.toml
+└── README.md
 ```
 
 ---
 
-## 4. Live Staging Endpoints
+## 4. Key API Endpoints
 
-The staging worker is deployed and accessible at:
-
-| Endpoint | Method | Purpose | Verified Output |
-| :--- | :--- | :--- | :--- |
-| `/` | `GET` | Service metadata & runtime information | HTTP 200, status `online`, storage `google_drive` |
-| `/api/v1/health` | `GET` | Live D1 connectivity & storage probe | HTTP 200, D1 status `connected`, storage `google_drive` |
-| `/api/v1/d1-probe` | `GET` | Schema integrity probe across all 19 tables | HTTP 200, 19 tables verified (including OAuth & Drive folders) |
-
----
-
-## 5. Google Drive Integration Architecture & Requirements
-
-1. **Storage Mandate:**
-   - Certificate and photo binaries reside exclusively in Google Drive.
-   - Cloudflare D1 stores only structured file metadata in `achievement_files` (`drive_file_id`, `drive_folder_id`, `original_filename`, `mime_type`, `size_bytes`, `file_category`).
-2. **OAuth 2.0 Web Server Flow:**
-   - Personal institutional Gmail account authorizes access via Google OAuth 2.0 consent screen.
-   - Offline refresh tokens are stored encrypted in the D1 `oauth_credentials` table.
-3. **Semester Subfolder Hierarchy:**
-   - Mapped persistently in `student_semester_folders` (Student Root $\rightarrow$ Semester 1..8 subfolders).
-4. **Security & Privacy:**
-   - Files are uploaded with private access to the CCE Drive. Open public links are prohibited.
-   - File viewing is proxied through the backend `/api/v1/files/{file_id}/content` enforcing role verification (Student ownership, Mentor mentee assignment, or HOD department oversight).
+| Endpoint | Method | Purpose |
+| :--- | :--- | :--- |
+| `/` | `GET` | Service metadata & runtime status |
+| `/api/v1/d1-probe` | `GET` | D1 connectivity & schema table verification |
+| `/api/v1/auth/firebase/session` | `POST` | Verify Firebase ID token & issue role-scoped session JWT |
+| `/api/v1/auth/me` | `GET` | Retrieve authenticated user profile & accessible portals |
+| `/api/v1/auth/logout` | `POST` | Revoke active session token |
+| `/api/v1/students/me/drive-folder` | `GET` | Return authenticated student's verified Google Drive folder & semester links |
+| `/api/v1/achievements/{id}/files` | `GET`, `POST` | List or upload categorized PDF/image evidence (`offer_letter`, `completion_certificate`, `certificate`) into semester Drive folders |
+| `/api/v1/files/{file_id}/content` | `GET` | Role-verified private Google Drive evidence proxy |
+| `/api/v1/admin/semesters/{id}/provision-drive` | `POST` | Idempotent batched creation/reuse of `Semester N` folders across all students in Drive |
+| `/api/v1/admin/semesters/drive-audit` | `GET` | Dynamic Drive semester folder audit report |
 
 ---
 
-## 6. Development & Deployment Commands
+## 5. Google Drive & Internship Storage Model
+
+1. **Student & Semester Folder Hierarchy:**
+   - Each student has a dedicated root folder (`{REGISTER_NUMBER}_{NAME}`) containing `Semester 1` .. `Semester 8` subfolders mapped in `student_semester_folders`.
+   - When an Admin opens a semester in Semester Management, the portal automatically provisions that semester's subfolder across all students idempotently with progress tracking and failed-only retry.
+   - Students can access their own verified Google Drive folder exclusively from **Settings -> My Documents**.
+2. **Internship Dual Document Uploads:**
+   - Internship submissions require two separate PDFs: **Offer Letter** (`document_type = 'offer_letter'`) and **Completion Certificate** (`document_type = 'completion_certificate'`).
+   - Both files are uploaded to the student's corresponding semester Drive folder and displayed separately to Mentors and HODs during inspection.
+3. **Security & Privacy:**
+   - All Drive files remain private; direct public Drive file links and OAuth credentials are never exposed to the browser.
+
+---
+
+## 6. Development, Testing & Deployment Commands
 
 ### Local Development
 ```bash
 npx wrangler dev
 ```
 
-### Staging Database Schema Migrations
+### Run Backend Unit Tests
 ```bash
-# Apply schema to remote staging D1 database
-npx wrangler d1 execute cce-pgpa-db-staging --remote --file=migrations/0001_initial_schema.sql
-
-# Inspect tables on remote D1 database
-npx wrangler d1 execute cce-pgpa-db-staging --remote --command="SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
+pytest tests/test_performance_optimizations.py tests/test_drive_and_internship.py -v
 ```
 
-### Staging Edge Deployment
+### Database Migrations (Production)
 ```bash
-npx wrangler deploy
+npx wrangler d1 execute cce-pgpa-db-prod --env production --remote --file=migrations/0011_internship_document_type.sql
 ```
 
-### Automated Staging Verification Tests
+### Deploy Production Worker
 ```bash
-py -3.12 tests/test_staging_endpoints.py
+npx wrangler deploy --env production
 ```
-
----
-
-## 7. Security & Invariant Rules
-- The original production project (`E:\Projects\pgpa web-app`) is strictly **read-only**.
-- No production data or credentials have been copied or migrated.
-- Cloudflare R2 is **not required and not activated**.
-- All production operations on Render, Vercel, and Google Drive continue without interruption.
